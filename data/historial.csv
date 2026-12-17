@@ -1,0 +1,19 @@
+fecha,hora,competicion,partido,pick,cuota,stake,casa,estado,marcador,unidades,fixtureId,msg_id,pick_txt
+2026-12-14,,Serie A,Juventus - Monza,Gana Juventus + Más de 1.5,1.56,4,winamax.es,fallo,1-2,-4.00,,,
+2026-12-14,,EFL Cup,Hull City - Tottenham,Menos de 2.5,1.88,3,winamax.es,acierto,2-0,2.64,,,
+2026-12-14,,Varias,Combinada,Combinada,1.95,4,winamax.es,acierto,,3.80,,,
+2026-12-14,,LaLiga 2,Eldense - Andorra,Menos de 6.5 tarjetas,1.60,3,winamax.es,acierto,1-2,1.80,,,
+2026-12-14,,LaLiga,Espanyol - Celta,1X,1.47,4,winamax.es,acierto,1-1,1.88,,,
+2026-12-14,,Serie A,Atalanta - Genoa,Menos de 3.5 tarjetas,1.62,3,winamax.es,acierto,3-0,1.86,,,
+2026-12-14,,EFL Cup,Hull City - Tottenham,1X,1.98,3,winamax.es,acierto,2-0,2.94,,,
+2026-12-16,19:00,Copa del Rey,Castellón - Albacete,Ambos marcan: No,2.00,4,winamax.es,fallo,3-1,-4.00,,,
+2026-12-16,21:00,EFL Cup,Liverpool - Bournemouth,Más de 2.5,1.52,4,winamax.es,acierto,4-2,2.08,,,
+2026-12-16,19:00,Copa del Rey,Girona - Alavés,Menos de 3.5,1.37,4,winamax.es,acierto,0-3,1.48,,,
+2026-12-16,19:00,Copa del Rey,Reus - Real Sociedad,Más de 2.5,1.43,3,winamax.es,acierto,1-2,1.29,,,
+2026-12-17,21:00,Conference League,Atalanta - Mjallby,Más de 2.5,1.29,4,winamax.es,pendiente,,,,,"Más de 2,5 goles"
+2026-12-17,21:00,Conference League,Ajax - Getafe,1,1.48,3,winamax.es,pendiente,,,,,Gana el Ajax
+2026-12-17,21:00,Conference League,Panathinaikos - Brighton,Ambos marcan: No,2.15,2,winamax.es,pendiente,,,,,Ambos marcan: NO
+2026-12-17,21:00,Copa del Rey,Granada - Athletic Bilbao,Local marca,1.52,3,winamax.es,pendiente,,,,,Granada marca
+2026-12-17,19:00,Copa del Rey,Andorra - Tenerife,Visitante marca,1.56,2,winamax.es,pendiente,,,,,Tenerife marca
+2026-12-17,19:00,Copa del Rey,Cadiz - Sporting Gijon,Ambos marcan: No,1.92,2,winamax.es,pendiente,,,,,Ambos marcan: NO
+2026-12-17,21:00,Conference League + Conference League,Atalanta - Mjallby + Ajax - Getafe,Más de 2.5 + 1,1.91,2,winamax.es,pendiente,,,,,"Combinada: Atalanta más de 2,5 + gana el Ajax"
