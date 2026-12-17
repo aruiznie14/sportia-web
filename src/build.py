@@ -139,8 +139,7 @@ GATE_JS = """
 
 def page(path, title, desc, body, canonical=None):
     msg = DGOJ[hash(path) % len(DGOJ)]
-    depth = path.count("/")
-    pre = "../" * depth
+    pre = "/"
     doc = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
@@ -151,15 +150,15 @@ def page(path, title, desc, body, canonical=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<header><div class="wrap nav"><a class="brand" href="{pre}index.html"><img src="{pre}assets/img/mark.png" alt="">SPORTIA</a>
-<nav class="menu"><a href="{pre}pronosticos/index.html">Pronósticos</a><a href="{pre}historico.html">Histórico</a>
-<a href="{pre}metodo.html">Método</a><a href="{pre}casas-de-apuestas.html">Casas de apuestas</a><a href="{pre}guias/index.html">Guías</a></nav>
+<header><div class="wrap nav"><a class="brand" href="/"><img src="{pre}assets/img/mark.png" alt="">SPORTIA</a>
+<nav class="menu"><a href="/pronosticos/">Pronósticos</a><a href="/historico/">Histórico</a>
+<a href="/metodo/">Método</a><a href="/casas-de-apuestas/">Casas de apuestas</a><a href="/guias/">Guías</a></nav>
 <a class="btn" href="{TG}" target="_blank" rel="noopener">Telegram gratis</a></div></header>
 <main>{body}</main>
 <footer><div class="wrap"><div class="cols">
 <div><div class="brand"><img src="{pre}assets/img/mark.png" alt="">SPORTIA</div><p style="margin-top:10px">Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo, xG y ataque contra defensa.</p></div>
-<div><b>Secciones</b><br><a href="{pre}pronosticos/index.html">Pronósticos de hoy</a><br><a href="{pre}historico.html">Histórico de resultados</a><br><a href="{pre}metodo.html">El método Sportia</a><br><a href="{pre}autor/alejandro-ruiz.html">Equipo editorial</a></div>
-<div><b>Legal</b><br><a href="{pre}juego-responsable.html">Juego responsable</a><br><a href="{pre}aviso-legal.html">Aviso legal</a><br><a href="{pre}privacidad.html">Privacidad y cookies</a></div>
+<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/autor/alejandro-ruiz/">Equipo editorial</a></div>
+<div><b>Legal</b><br><a href="/juego-responsable/">Juego responsable</a><br><a href="/aviso-legal/">Aviso legal</a><br><a href="/privacidad/">Privacidad y cookies</a></div>
 <div><b>Síguenos</b><br><a href="{TG}">Telegram</a><br><a href="{IG}">Instagram</a></div></div>
 <div class="rg"><span class="b18">+18</span><span>Contenido informativo para mayores de 18 años. Las apuestas conllevan riesgo de pérdida. Juega solo en operadores con licencia en España. Ayuda: <a href="https://www.juegoseguro.es">juegoseguro.es</a> · <a href="https://www.ordenacionjuego.es">ordenacionjuego.es</a></span></div>
 <p style="margin-top:14px">© {dt.date.today().year} Sportia Picks.</p></div></footer>
@@ -219,7 +218,7 @@ def chart(curve):
 # ---------------- páginas ----------------
 def build():
     rows, done, s = load()
-    comps = "".join(f'<img src="assets/img/lg/{LOGO[k]}.png" alt="{k}" title="{k}">' for k in HOME_COMPS)
+    comps = "".join(f'<img src="/assets/img/lg/{LOGO[k]}.png" alt="{k}" title="{k}">' for k in HOME_COMPS)
     hoy = s["pendientes"]
     page("index.html", "Sportia Picks · Pronósticos de fútbol con datos",
          "Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo, xG y ataque contra defensa. Histórico público con todos los aciertos y fallos.",
@@ -228,20 +227,20 @@ def build():
 <a class="btn" href="{TG}" target="_blank" rel="noopener">Recibe los picks gratis en Telegram</a>
 <div class="comps">{comps}</div>{kpis(s)}</div></section>
 <div class="wrap"><h2>Pronósticos <span class="accent">en juego</span></h2>
-{pick_cards(hoy, '') if hoy else '<p>Hoy todavía no hay pronósticos publicados. Llegan cada día al <a href="' + TG + '">canal de Telegram</a>.</p>'}
-<h2>Últimos <span class="accent">resultados</span></h2>{pick_cards(done, '', 9)}
-<p style="margin-top:18px"><a class="btn" href="historico.html">Ver el histórico completo</a></p>
+{pick_cards(hoy, '/') if hoy else '<p>Hoy todavía no hay pronósticos publicados. Llegan cada día al <a href="' + TG + '">canal de Telegram</a>.</p>'}
+<h2>Últimos <span class="accent">resultados</span></h2>{pick_cards(done, '/', 9)}
+<p style="margin-top:18px"><a class="btn" href="/historico/">Ver el histórico completo</a></p>
 <h2>El método <span class="accent">Sportia</span></h2>
 <div class="steps"><div class="step"><div class="n">01</div><h3>Los últimos 11</h3><p>Cada equipo, en el mismo escenario: sus últimos 11 partidos en casa o fuera.</p></div>
 <div class="step"><div class="n">02</div><h3>Lo que mereció</h3><p>Los goles esperados (xG) separan la suerte del rendimiento real.</p></div>
 <div class="step"><div class="n">03</div><h3>Ataque contra defensa</h3><p>Lo que genera uno frente a lo que concede el otro.</p></div>
 <div class="step"><div class="n">04</div><h3>Sin ventaja, no hay pick</h3><p>Si los números no dan una ventaja clara, el partido no se toca.</p></div></div></div>""", canonical="")
 
-    trs = "".join(f"""<tr data-e="{r['estado'] or 'pendiente'}"><td>{r['fecha'][8:]}/{r['fecha'][5:7]}/{r['fecha'][2:4]}</td><td>{comp_logo(r['competicion'], '').replace('<img', '<img style="width:20px;height:20px;background:#fff;border-radius:5px;padding:2px;vertical-align:middle;margin-right:6px"')}{e(r['competicion'])}</td>
+    trs = "".join(f"""<tr data-e="{r['estado'] or 'pendiente'}"><td>{r['fecha'][8:]}/{r['fecha'][5:7]}/{r['fecha'][2:4]}</td><td>{comp_logo(r['competicion'], '/').replace('<img', '<img style="width:20px;height:20px;background:#fff;border-radius:5px;padding:2px;vertical-align:middle;margin-right:6px"')}{e(r['competicion'])}</td>
 <td><b>{e(r['partido'])}</b>{('<br><span style="color:#A9B1E6">' + e(r['marcador']) + '</span>') if r.get('marcador') else ''}</td><td>{e(r['txt'])}</td><td>{fnum(r['cuota_f'])}</td><td>{int(r['stake_f'])}</td>
 <td>{ {'acierto': '<span class="tag ok">Acierto</span>', 'fallo': '<span class="tag ko">Fallo</span>'}.get(r['estado'], '<span class="tag pe">Pendiente</span>') }</td>
 <td class="{'pos' if r['u'] >= 0 else 'neg'}">{fnum(r['u'], sign=True) if r['estado'] in ('acierto', 'fallo') else '—'}</td></tr>""" for r in rows)
-    page("historico.html", "Histórico de pronósticos · Sportia Picks",
+    page("historico/index.html", "Histórico de pronósticos · Sportia Picks",
          "Todos los pronósticos de Sportia Picks con su resultado, cuota, stake y unidades. Transparencia total: aciertos y fallos.",
          f"""<div class="wrap"><h1 style="margin-top:48px">Histórico <span class="accent">completo</span></h1>
 <p style="color:#dfe3ff;max-width:720px;margin-top:12px">Todos los pronósticos publicados, sin borrar ninguno. Unidades: 1 u = 1 % del bank. Beneficio = stake × (cuota − 1) si acierta; −stake si falla. Actualizado el {fecha_larga(dt.date.today().isoformat())}.</p>
@@ -250,7 +249,7 @@ def build():
 <div style="overflow-x:auto"><table><thead><tr><th>Fecha</th><th>Competición</th><th>Partido</th><th>Pick</th><th>Cuota</th><th>Stake</th><th>Estado</th><th>Unidades</th></tr></thead><tbody>{trs}</tbody></table></div></div>
 <script>document.querySelectorAll('.filters button').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.filters button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('tbody tr').forEach(function(t){{t.style.display=(f==='all'||t.dataset.e===f)?'':'none'}})}}}})</script>""")
 
-    page("metodo.html", "El método Sportia · Cómo analizamos cada partido",
+    page("metodo/index.html", "El método Sportia · Cómo analizamos cada partido",
          "Así analizamos los partidos en Sportia: los últimos 11 partidos de cada equipo, goles esperados (xG), ataque contra defensa y una regla de oro: sin ventaja no hay pronóstico.",
          f"""<div class="wrap prose"><h1 style="margin-top:48px">El método <span class="accent">Sportia</span></h1>
 <p>En Sportia no hay corazonadas. Cada pronóstico sale de un proceso fijo que aplicamos a todos los partidos, de cualquier competición.</p>
@@ -259,10 +258,10 @@ def build():
 <h2>03 · Ataque contra defensa</h2><p>Cruzamos lo que genera un equipo con lo que concede su rival: goles, ocasiones, córners y tarjetas. Ahí aparecen los partidos de muchos goles, los de portería a cero y los que se juegan con el freno de mano.</p>
 <h2>04 · El precio justo</h2><p>Comparamos nuestra probabilidad con la de las casas de referencia del mercado. Solo publicamos un pick cuando la cuota disponible está a la altura de lo que dicen los datos.</p>
 <h2>05 · Sin ventaja, no hay pick</h2><p>Si los números no dan una ventaja clara, el partido no se toca. Hay días con pocos pronósticos, o ninguno: también es parte del método.</p>
-<h2>Gestión del stake</h2><p>Cada pick lleva un <b>stake del 1 al 10</b> según la confianza. Llevamos la contabilidad en unidades y la publicamos entera en el <a href="historico.html">histórico</a>.</p>
+<h2>Gestión del stake</h2><p>Cada pick lleva un <b>stake del 1 al 10</b> según la confianza. Llevamos la contabilidad en unidades y la publicamos entera en el <a href="/historico/">histórico</a>.</p>
 <p><a class="btn" href="{TG}">Recibe los picks en Telegram</a></p></div>""")
 
-    page("autor/alejandro-ruiz.html", "Alejandro Ruiz · Editor de Sportia Picks",
+    page("autor/alejandro-ruiz/index.html", "Alejandro Ruiz · Editor de Sportia Picks",
          "Alejandro Ruiz, editor de Sportia Picks. Más de siete años en el sector del iGaming, especializado en contenido y análisis de fútbol.",
          """<div class="wrap prose"><h1 style="margin-top:48px">Alejandro <span class="accent">Ruiz</span></h1>
 <p><b>Editor y redactor de Sportia Picks.</b></p>
@@ -274,11 +273,11 @@ def build():
          "Pronósticos de fútbol para hoy con datos: LaLiga, Premier League, Serie A, Champions, Copa del Rey y más. Análisis de los últimos 11 partidos de cada equipo.",
          f"""<div class="wrap"><h1 style="margin-top:48px">Pronósticos <span class="accent">de hoy</span></h1>
 <p style="color:#dfe3ff;max-width:720px;margin:12px 0 22px">Los pronósticos del día con su análisis. Se publican cada mañana en el canal de Telegram y aquí.</p>
-<div class="comps" style="margin-bottom:24px">{comps.replace('src="assets', 'src="../assets')}</div>
-{pick_cards(hoy, '../') if hoy else '<p>Hoy todavía no hay pronósticos publicados.</p>'}
-<h2>Resultados recientes</h2>{pick_cards(done, '../', 6)}</div>""")
+<div class="comps" style="margin-bottom:24px">{comps}</div>
+{pick_cards(hoy, '/') if hoy else '<p>Hoy todavía no hay pronósticos publicados.</p>'}
+<h2>Resultados recientes</h2>{pick_cards(done, '/', 6)}</div>""")
 
-    page("casas-de-apuestas.html", "Casas de apuestas legales en España · Sportia Picks",
+    page("casas-de-apuestas/index.html", "Casas de apuestas legales en España · Sportia Picks",
          "Casas de apuestas con licencia de la DGOJ en España: cómo comprobar la licencia, qué mirar en una casa y nuestras recomendaciones.",
          """<div class="wrap prose"><h1 style="margin-top:48px">Casas de apuestas <span class="accent">legales en España</span></h1>
 <p>En España solo pueden operar las casas con licencia de la <b>Dirección General de Ordenación del Juego (DGOJ)</b>. Antes de registrarte en cualquiera, comprueba que aparece en el <a href="https://www.ordenacionjuego.es/operadores-juego/operadores-licencia/operadores">listado oficial de operadores con licencia</a> y que su web muestra el sello de "Juego seguro".</p>
@@ -295,25 +294,25 @@ def build():
 <h2>Qué es una cuota y cómo se lee</h2><p>La cuota decimal indica cuánto se devuelve por cada euro: una cuota de 1,50 devuelve 1,50 € por euro (0,50 € de beneficio). Su inversa es la probabilidad que le da la casa: 1 / 1,50 = 66,7 %. Si nuestros datos ven más probable el resultado de lo que dice la cuota, ahí hay valor.</p>
 <h2>Qué es el stake</h2><p>El stake mide la confianza en un pronóstico, del 1 al 10. En Sportia 1 unidad equivale al 1 % del bank: un stake 3 supone arriesgar el 3 %. Así una mala racha nunca te saca del juego.</p>
 <h2>Qué es el xG (goles esperados)</h2><p>El xG asigna a cada disparo la probabilidad de acabar en gol según su posición, el tipo de remate y la jugada. Sumando el xG de un partido sabes cuántos goles "mereció" cada equipo, más allá del marcador.</p>
-<h2>Cómo gestionar un bank</h2><ul><li>Define un bank que puedas permitirte perder y no lo amplíes para recuperar pérdidas.</li><li>Apuesta siempre en unidades, nunca por impulso.</li><li>Lleva un registro de todo, igual que hacemos en nuestro <a href="../historico.html">histórico</a>.</li></ul>
+<h2>Cómo gestionar un bank</h2><ul><li>Define un bank que puedas permitirte perder y no lo amplíes para recuperar pérdidas.</li><li>Apuesta siempre en unidades, nunca por impulso.</li><li>Lleva un registro de todo, igual que hacemos en nuestro <a href="/historico/">histórico</a>.</li></ul>
 <p>Si sientes que el juego deja de ser un entretenimiento, pide ayuda en <a href="https://www.juegoseguro.es">juegoseguro.es</a>.</p></div>""")
 
-    page("juego-responsable.html", "Juego responsable · Sportia Picks", "Información sobre juego responsable, riesgos del juego y dónde pedir ayuda.",
+    page("juego-responsable/index.html", "Juego responsable · Sportia Picks", "Información sobre juego responsable, riesgos del juego y dónde pedir ayuda.",
          """<div class="wrap prose"><h1 style="margin-top:48px">Juego <span class="accent">responsable</span></h1>
 <p>Sportia es un proyecto informativo de análisis de fútbol para <b>mayores de 18 años</b>. Apostar conlleva riesgo de perder dinero: según la DGOJ, la probabilidad de ser un jugador que pierde dinero es del 75 % y las pérdidas del total de jugadores superan en 4 veces sus ganancias.</p>
 <ul><li>Apuesta solo dinero que puedas permitirte perder.</li><li>Fija límites de depósito y tiempo en tu casa de apuestas.</li><li>Nunca intentes recuperar pérdidas apostando más.</li><li>Si el juego te genera ansiedad o problemas, para y pide ayuda.</li></ul>
 <p>Recursos: <a href="https://www.juegoseguro.es">www.juegoseguro.es</a> · Registro General de Interdicciones de Acceso al Juego (RGIAJ) en <a href="https://www.ordenacionjuego.es">ordenacionjuego.es</a>.</p></div>""")
-    page("aviso-legal.html", "Aviso legal · Sportia Picks", "Aviso legal de Sportia Picks.",
+    page("aviso-legal/index.html", "Aviso legal · Sportia Picks", "Aviso legal de Sportia Picks.",
          """<div class="wrap prose"><h1 style="margin-top:48px">Aviso <span class="accent">legal</span></h1>
 <p>Sportia Picks es un sitio web informativo sobre análisis de fútbol. Los pronósticos publicados son opiniones basadas en datos y no garantizan ningún resultado. Contenido dirigido exclusivamente a mayores de 18 años.</p>
 <p>Este sitio puede contener enlaces a operadores de juego con licencia en España. Sportia Picks no organiza ni explota juegos de azar.</p>
 <p>Contacto: <a href="https://t.me/sportia_contacto">@sportia_contacto</a>.</p></div>""")
-    page("privacidad.html", "Privacidad y cookies · Sportia Picks", "Política de privacidad y cookies de Sportia Picks.",
+    page("privacidad/index.html", "Privacidad y cookies · Sportia Picks", "Política de privacidad y cookies de Sportia Picks.",
          """<div class="wrap prose"><h1 style="margin-top:48px">Privacidad <span class="accent">y cookies</span></h1>
 <p>Este sitio no recoge datos personales mediante formularios. Solo guarda en tu navegador una preferencia local (que has confirmado ser mayor de edad) para no repetirte el aviso de edad. No usamos cookies publicitarias ni de seguimiento.</p></div>""")
 
     # SEO
-    urls = ["", "historico.html", "metodo.html", "pronosticos/", "casas-de-apuestas.html", "guias/", "autor/alejandro-ruiz.html", "juego-responsable.html"]
+    urls = ["", "historico/", "metodo/", "pronosticos/", "casas-de-apuestas/", "guias/", "autor/alejandro-ruiz/", "juego-responsable/"]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{dt.date.today().isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
