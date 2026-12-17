@@ -123,6 +123,7 @@ GATE_JS = """
 <script>
 (function(){
  var msgs=%s, m=msgs[Math.floor(Math.random()*msgs.length)];
+ try{ if(sessionStorage.getItem('sp_seen')==='1') return; sessionStorage.setItem('sp_seen','1'); }catch(e){}
  try{ if(localStorage.getItem('sp_age_ok')==='1'){ showRisk(); return; } }catch(e){}
  var g=document.getElementById('gate');
  g.querySelector('.risk').textContent=m; g.style.display='flex';
