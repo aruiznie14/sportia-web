@@ -430,15 +430,15 @@ def build():
 
     # ---------- Sobre Sportia ----------
     page("sobre-sportia/index.html", "Sobre Sportia Picks: quiénes somos y cómo trabajamos",
-         "Sportia Picks es un proyecto independiente de pronósticos de fútbol con datos. Quién está detrás, cómo trabajamos, cómo se financia y cómo contactar.",
+         "Sportia Picks es un proyecto independiente de pronósticos de fútbol con datos. El equipo que está detrás, cómo trabajamos, cómo se financia y cómo contactar.",
          f"""<div class="wrap prose"><h1 style="margin-top:20px">Sobre <span class="accent">Sportia Picks</span></h1>
 {byline()}
-<p>Sportia Picks es un proyecto independiente de pronósticos de fútbol que <b>elige cada pick con datos y publica todos los resultados</b>, aciertos y fallos. Lo dirige <a href="/autor/alejandro-ruiz/">Alejandro Ruiz</a>.</p>
+<p>Sportia Picks es un proyecto independiente de pronósticos de fútbol que <b>elige cada pick con datos y publica todos los resultados</b>, aciertos y fallos. Detrás hay un equipo pequeño que analiza, revisa y publica cada pick, con <a href="/autor/alejandro-ruiz/">Alejandro Ruiz</a> como editor.</p>
 <div class="box"><p><b>Los datos no mienten. Nosotros tampoco.</b></p></div>
 <h2>Por qué existe</h2>
 <p>Hay canales de pronósticos que enseñan los aciertos y borran los fallos. Sportia hace lo contrario: cada pick sale con su cuota y su stake, y su resultado se publica en respuesta al pick y en el <a href="/historico/">histórico</a>.</p>
 <h2>Cómo trabajamos</h2>
-<p>Un sistema revisa cada mañana los partidos de 15 competiciones y propone los que pasan los filtros del <a href="/metodo/">método</a>. Alejandro revisa cada propuesta y solo se publica lo que él aprueba. Si un pick no se publica, no entra en el histórico.</p>
+<p>Un sistema revisa cada mañana los partidos de 15 competiciones y propone los que pasan los filtros del <a href="/metodo/">método</a>. El equipo revisa cada propuesta y solo se publica lo que aprueba. Si un pick no se publica, no entra en el histórico.</p>
 <h2>Dónde estamos</h2>
 <p>Los picks se publican en el <a href="/telegram/">canal de Telegram</a>. En <a href="{IG}">Instagram</a> solo hay fútbol y datos, sin cuotas ni apuestas. Esta web reúne el método, el histórico, las guías y las previas.</p>
 <h2>Cómo se financia</h2>
@@ -452,11 +452,11 @@ def build():
 
     # ---------- Autor ----------
     page("autor/alejandro-ruiz/index.html", "Alejandro Ruiz, editor de Sportia Picks",
-         "Alejandro Ruiz, editor de Sportia Picks. Revisa cada pronóstico antes de publicarlo y se encarga de que el histórico sea completo y verificable.",
+         "Alejandro Ruiz, editor de Sportia Picks. Coordina al equipo que revisa cada pronóstico y se encarga de que el histórico sea completo y verificable.",
          f"""<div class="wrap prose"><h1 style="margin-top:20px">Alejandro <span class="accent">Ruiz</span></h1>
 <p><b>Editor de Sportia Picks.</b> {e(AUTHOR_BIO)}</p>
 <h2>Qué hace en Sportia</h2>
-<p>Revisa cada pick que propone el sistema y decide cuáles se publican: solo salen los que pasan los cuatro filtros del <a href="/metodo/">método Sportia</a>. También firma las guías y las previas de esta web.</p>
+<p>Coordina al equipo de Sportia, que revisa cada pick que propone el sistema y decide cuáles se publican: solo salen los que pasan los cuatro filtros del <a href="/metodo/">método Sportia</a>. También firma las guías y las previas de esta web.</p>
 <p>Se encarga de que el <a href="/historico/">histórico de pronósticos</a> esté completo: hoy son {s['picks']} picks resueltos, con {s['aciertos']} aciertos y {s['picks'] - s['aciertos']} fallos.</p>
 <h2>Contacto</h2><p><a href="https://t.me/sportia_contacto">@sportia_contacto</a> en Telegram.</p></div>""",
          crumbs=[("Sobre Sportia", "/sobre-sportia/"), ("Alejandro Ruiz", "/autor/alejandro-ruiz/")],
