@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Descarga de football-data.co.uk el calendario (fixtures.csv) y los partidos de LaLiga (SP1) y Premier (E0) de esta temporada y la anterior
-y los guarda recortados en data/ligas/<código>_<temporada>.csv para la tabla de los últimos 11 de los hubs.
+y los guarda recortados en data/ligas/<código>_<temporada>.csv para la tabla de los últimos 11 de los hubs
+y las cuotas de Bet365 y bwin de la comparativa de casas.
 Uso: python3 src/fetch_ligas.py  (lo ejecuta cada día la tarea de las 12:27 antes de build.py)."""
 import csv, datetime as dt, io, os, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIGAS = ["SP1", "E0"]
 COLS = ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HC", "AC", "HY", "AY"]
+# Cuotas 1X2 de cierre de Bet365, bwin, la media y la mejor del mercado: margen de cada casa en /casas-de-apuestas/.
+CUOTAS = [f"{c}C{x}" for c in ("B365", "BW", "Avg", "Max") for x in "HDA"]
+COLS += CUOTAS
+FIX = ["Div", "Date", "Time", "HomeTeam", "AwayTeam"] + [f"{c}{x}" for c in ("B365", "BW", "Avg", "Max") for x in "HDA"]
 
 
 def temporadas(hoy):
@@ -42,9 +47,9 @@ def main():
         rows = [r for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace"))) if r.get("Div") in LIGAS]
         with open(os.path.join(out, "fixtures.csv"), "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
-            w.writerow(["Div", "Date", "Time", "HomeTeam", "AwayTeam"])
+            w.writerow(FIX)
             for r in rows:
-                w.writerow([r.get(k, "") for k in ("Div", "Date", "Time", "HomeTeam", "AwayTeam")])
+                w.writerow([r.get(k, "") for k in FIX])
         print(f"Calendario: {len(rows)} partidos")
     except Exception as ex:
         print(f"Calendario: no descargado ({ex})")
