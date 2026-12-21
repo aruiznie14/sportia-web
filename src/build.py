@@ -4,8 +4,9 @@ Lee data/historial.csv (y data/hoy.json si existe) y escribe las páginas HTML e
 Uso: python3 src/build.py"""
 import csv, re, datetime as dt, html, json, os, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from guias import guias
+from guias import guias, ampliar
 from hubs import HUBS, partidos, tabla_equipos
+import contenido
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://sportiapicks.com"
@@ -19,7 +20,7 @@ LOGO = {"LaLiga": "esp.1", "Premier League": "eng.1", "Serie A": "ita.1", "Bunde
         "Champions League": "uefa.champions", "Europa League": "uefa.europa", "Copa del Rey": "esp.copa_del_rey",
         "Conference League": "uefa.europa.conf", "EFL Cup": "eng.league_cup", "FA Cup": "eng.fa", "Coppa Italia": "ita.coppa_italia",
         "LaLiga 2": "esp.2", "DFB Pokal": "ger.dfb_pokal", "Coupe de France": "fra.coupe_de_france", "Liga Portugal": "por.1", "Eredivisie": "ned.1"}
-HOME_COMPS = ["LaLiga", "Premier League", "Serie A", "Bundesliga", "Ligue 1", "Champions League", "Europa League", "Copa del Rey"]
+HOME_COMPS = contenido.COMPETICIONES  # las que tienen logo; el sistema analiza 32
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
 
@@ -108,8 +109,11 @@ td{padding:10px 8px;border-bottom:1px solid #1c2160;vertical-align:top}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .step{background:var(--navy2);border-left:6px solid var(--lime);border-radius:14px;padding:20px}
 .step .n{font-family:'Archivo Black';color:var(--lime);font-size:38px}
-.comps{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
-.comps img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}
+.comps{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.comps img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:12px;padding:6px}
+.complist{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:0!important;margin:16px 0}
+.complist li{display:flex;align-items:center;gap:10px;background:var(--navy2);border:2px solid #232a7a;border-radius:12px;padding:8px 12px;margin:0!important;font-size:15px!important}
+.complist img{width:28px;height:28px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
 .byline{color:var(--lav);font-size:14px;margin:10px 0 0}.byline a{color:var(--lav);text-decoration:underline}
 .box{background:var(--navy2);border:2px solid #232a7a;border-left:6px solid var(--lime);border-radius:14px;padding:18px 20px;margin:22px 0}
 .box.warn{border-left-color:var(--pink)}.box p{margin:6px 0}
@@ -328,7 +332,8 @@ def build():
          f"""<section class="hero"><div class="wrap"><h1>Pronósticos de fútbol<br><span class="accent">con datos</span>, no con el corazón</h1>
 <p>Analizamos los <b>últimos 11 partidos</b> de cada equipo en su escenario, la forma de los últimos 6 y las medias de la temporada. Y lo publicamos todo: aciertos y fallos.</p>
 <a class="btn" href="{TG}" target="_blank" rel="noopener">Recibe los picks gratis en Telegram</a>
-<div class="comps">{comps}</div>{kpis(s)}</div></section>
+<div class="comps">{comps}</div>
+<p style="font-size:15px;color:#A9B1E6;margin:12px 0 0">Y así hasta {contenido.N_COMPETICIONES} competiciones: ligas, copas y torneos europeos. <a href="/pronosticos/">Ver todas</a>.</p>{kpis(s)}</div></section>
 <div class="wrap"><h2>Pronósticos <span class="accent">en juego</span></h2>
 {pick_cards(hoy, '/') if hoy else '<p>Hoy todavía no hay pronósticos publicados. Llegan cada día al <a href="' + TG + '">canal de Telegram</a>.</p>'}
 <h2>Últimos <span class="accent">resultados</span></h2>{pick_cards(done, '/', 9)}
@@ -352,6 +357,7 @@ def build():
     comp_rows = "".join(f"""<tr><td>{e(k)}</td><td>{v['n']}</td><td>{v['ok']} de {v['n']}</td><td class="{'pos' if v['u'] >= 0 else 'neg'}">{fnum(v['u'], sign=True)} u</td><td>{fnum(v['u'] / v['st'] * 100 if v['st'] else 0, 1, True)} %</td></tr>"""
                         for k, v in sorted(by_comp.items(), key=lambda kv: (-kv[1]['n'], kv[0])))
     desde = fecha_larga(min(r["fecha"] for r in done)) if done else ""
+    hist_html, hist_faq = contenido.historico_extra(done, s, fnum, e, fecha_larga)
     page("historico/index.html", "Histórico de pronósticos: aciertos y fallos | Sportia",
          f"Histórico de pronósticos de Sportia: {s['picks']} picks resueltos, {fnum(s['units'], sign=True)} u y yield del {fnum(s['yield'], 1, True)} %. Cada pick con cuota, stake y resultado, sin borrar fallos.",
          f"""<div class="wrap"><h1 style="margin-top:20px">Histórico <span class="accent">de pronósticos</span></h1>
@@ -361,14 +367,16 @@ def build():
 <h2>Rendimiento por competición</h2>
 <div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Competición</th><th>Picks</th><th>Aciertos</th><th>Unidades</th><th>Yield</th></tr></thead><tbody>{comp_rows}</tbody></table></div>
 <p style="color:#dfe3ff;max-width:760px">Con tan pocos picks por competición, una tabla así cambia mucho con cada resultado. La miramos de verdad a partir de unos 50 picks.</p>
+{hist_html}
 <h2>Todos los picks</h2><div class="filters"><button class="on" data-f="all">Todos</button><button data-f="acierto">Aciertos</button><button data-f="fallo">Fallos</button><button data-f="pendiente">Pendientes</button></div>
 <div style="overflow-x:auto"><table id="picks"><thead><tr><th>Fecha</th><th>Competición</th><th>Partido</th><th>Pick</th><th>Cuota</th><th>Stake</th><th>Estado</th><th>Unidades</th></tr></thead><tbody>{trs}</tbody></table></div>
 <div class="prose"><h2>Cómo contamos cada pick</h2>
 <p>Las cuentas son en unidades: <b>1 u = 100 €</b>. Si el pick acierta, suma stake × (cuota − 1); si falla, resta el stake entero. Un stake 3/10 a cuota 1,88 que acierta suma <b>+2,64 u</b>; si falla, <b>−3,00 u</b>.</p>
 <p>La cuota es la de <b>Winamax</b> en el momento de publicar el pick, o la de Codere o bwin si Winamax no tiene ese mercado. Solo entra en el histórico lo que se publica en el <a href="/telegram/">canal de Telegram</a>, y el resultado se marca cuando acaba el partido.</p>
-<p>Los criterios para elegir cada pick están en <a href="/metodo/">el método Sportia</a>. Cuando los datos fallan, no nos escondemos: el fallo se apunta aquí igual que un acierto.</p></div></div>
+<p>Los criterios para elegir cada pick están en <a href="/metodo/">el método Sportia</a>. Cuando los datos fallan, no nos escondemos: el fallo se apunta aquí igual que un acierto.</p>
+{contenido._faq_html(hist_faq, e) if hist_faq else ''}</div></div>
 <script>document.querySelectorAll('.filters button').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.filters button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('#picks tbody tr').forEach(function(t){{t.style.display=(f==='all'||t.dataset.e===f)?'':'none'}})}}}})</script>""",
-         crumbs=[("Histórico", "/historico/")], schema=[webpage("historico/", "Histórico de pronósticos")])
+         crumbs=[("Histórico", "/historico/")], schema=[webpage("historico/", "Histórico de pronósticos")] + ([contenido.faq_schema(hist_faq)] if hist_faq else []))
 
     # ---------- Método ----------
     page("metodo/index.html", "Método Sportia: cómo analizamos cada partido",
@@ -411,6 +419,8 @@ def build():
               ("¿Cuántos picks hay al día?", "Como máximo 5. Si ningún partido pasa los filtros del método, ese día no hay pick."),
               ("¿Qué cuota se publica?", "La de Winamax en el momento de publicar; si no tiene el mercado, la de Codere o bwin."),
               ("¿Se borran los fallos?", "No. Cada resultado se publica en respuesta a su pick y se apunta en el histórico de la web.")]
+    tg_html, tg_faq_extra = contenido.telegram_extra(done, s, fnum, e)
+    tg_faq += tg_faq_extra
     page("telegram/index.html", "Canal de Telegram de pronósticos gratis | Sportia",
          f"Canal de Telegram de pronósticos gratis: hasta 5 picks al día con datos, resultados de cada pick y balance. {s['picks']} picks resueltos y {fnum(s['units'], sign=True)} u en el histórico.",
          f"""<div class="wrap prose"><h1 style="margin-top:20px">Canal de Telegram de <span class="accent">pronósticos gratis</span></h1>
@@ -427,6 +437,7 @@ def build():
 <p>Cada pick dice el partido, el mercado, la cuota de Winamax y el stake sobre 10. Lo que pasa después también se publica: estos son los últimos resultados.</p>
 </div><div class="wrap">{pick_cards(done, '/', 3)}</div><div class="wrap prose">
 <p>Todo lo que sale en el canal queda en el <a href="/historico/">histórico de pronósticos</a>, aciertos y fallos.</p>
+{tg_html}
 <h2>Preguntas frecuentes</h2><div class="faq">{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in tg_faq)}</div>
 <p>Para cualquier otra duda, escribe a <a href="https://t.me/sportia_contacto">@sportia_contacto</a> en Telegram.</p></div>""",
          crumbs=[("Telegram", "/telegram/")],
@@ -480,6 +491,7 @@ def build():
                    f'<span class="{"pos" if u >= 0 else "neg"}">{fnum(u, sign=True)} u</span></b>, con un yield del {fnum(u / st * 100 if st else 0, 1, True)} %.'
                    if cd else f"Todavía no hay picks de {h['nombre']} resueltos en el histórico: los primeros aparecerán aquí en cuanto se publiquen.")
         ms = partidos(ROOT, h["fd"])
+        hub_html, hub_faq = contenido.hub_extra(h, ms, rows, done, hoy_d, fnum, e, fecha_larga)
         tabla = ""
         if ms:
             t = tabla_equipos(ms, temp_desde)
@@ -505,19 +517,24 @@ def build():
 {pick_cards(cp, '/') if cp else '<p style="color:#dfe3ff">Ahora mismo no hay picks de ' + e(h['nombre']) + ' en juego. Llegan cada día al <a href="/telegram/">canal de Telegram</a> y se publican aquí.</p>'}
 {('<h2>Últimos resultados</h2>' + pick_cards(cd, '/', 6)) if cd else ''}
 {tabla}
-<div class="prose"><h2>Cómo elegimos los picks de {e(h['nombre'])}</h2>
+<div class="prose">{hub_html}<h2>Cómo elegimos los picks de {e(h['nombre'])}</h2>
 <p>Un partido de {e(h['nombre'])} solo tiene pick si los dos equipos lo cumplen en al menos 7 de sus últimos 11 y 4 de sus últimos 6, y si los datos lo ven al menos 5 puntos más probable que la cuota de Winamax. Los cuatro filtros están en <a href="/metodo/">el método Sportia</a>.</p>
+{contenido._faq_html(hub_faq, e)}
 <p>Más: <a href="/pronosticos/">pronósticos de hoy de todas las competiciones</a> · <a href="/historico/">histórico de pronósticos</a> · <a href="/guias/{g_slug}/">guía de {g_txt}</a>.</p></div></div>""",
              crumbs=[("Pronósticos", "/pronosticos/"), (h["nombre"], f"/pronosticos/{h['slug']}/")],
-             schema=[webpage(f"pronosticos/{h['slug']}/", f"Pronósticos {h['nombre']}")])
+             schema=[webpage(f"pronosticos/{h['slug']}/", f"Pronósticos {h['nombre']}"), contenido.faq_schema(hub_faq)])
 
+    pron_html, pron_faq = contenido.pronosticos_extra(rows, done, HUB_URL, lambda c: comp_logo(c, "/"), fnum, e)
     page("pronosticos/index.html", "Pronósticos de fútbol para hoy · Sportia Picks",
-         "Pronósticos de fútbol para hoy con datos: LaLiga, Premier League, Serie A, Champions, Copa del Rey y más. Análisis de los últimos 11 partidos de cada equipo.",
+         f"Pronósticos de fútbol para hoy con datos de {contenido.N_COMPETICIONES} competiciones: LaLiga, Premier, Serie A, Champions, copas y ligas secundarias. Hasta 5 picks al día con cuota y stake.",
          f"""<div class="wrap"><h1 style="margin-top:20px">Pronósticos <span class="accent">de hoy</span></h1>
-<p style="color:#dfe3ff;max-width:720px;margin:12px 0 22px">Los pronósticos del día con su análisis. Se publican cada mañana en el canal de Telegram y aquí.</p>
+{byline()}
+<p style="color:#dfe3ff;max-width:720px;margin:12px 0 22px">Los pronósticos de fútbol de hoy salen de <b>los últimos 11 partidos de cada equipo en su escenario</b>, la forma de los últimos 6 y las medias. Hasta 5 picks al día, con la cuota de Winamax y el stake, publicados a las 12:30 h en el canal de Telegram y aquí.</p>
 <div class="comps" style="margin-bottom:24px">{comps}</div>
 {pick_cards(hoy, '/') if hoy else '<p>Hoy todavía no hay pronósticos publicados.</p>'}
-<h2>Resultados recientes</h2>{pick_cards(done, '/', 6)}</div>""", crumbs=[("Pronósticos", "/pronosticos/")])
+<h2>Resultados recientes</h2>{pick_cards(done, '/', 6)}
+{pron_html}</div>""", crumbs=[("Pronósticos", "/pronosticos/")],
+         schema=[webpage("pronosticos/", "Pronósticos de fútbol para hoy"), contenido.faq_schema(pron_faq)])
 
     page("casas-de-apuestas/index.html", "Casas de apuestas legales en España · Sportia Picks",
          "Casas de apuestas con licencia de la DGOJ en España: cómo comprobar la licencia, qué mirar en una casa y nuestras recomendaciones.",
@@ -531,7 +548,7 @@ def build():
 <h2>Nuestras recomendaciones</h2><p>Estamos preparando las fichas de análisis de cada casa con licencia. Mientras tanto, en nuestros pronósticos indicamos siempre la cuota de referencia en el momento de la publicación.</p></div>""", crumbs=[("Casas de apuestas", "/casas-de-apuestas/")])
 
     # ---------- Guías (plantilla común) ----------
-    GUIAS = guias(rows, done, s, fnum, e, fecha_larga)
+    GUIAS = ampliar(guias(rows, done, s, fnum, e, fecha_larga), {h["nombre"]: partidos(ROOT, h["fd"]) for h in HUBS if h["fd"]}, s, done, fnum, e, fecha_larga)
     TITULOS = {"que-es-una-cuota": "Qué es una cuota y cómo se lee"}
     TITULOS.update({g["slug"]: g["crumb"] for g in GUIAS})
     for g in GUIAS:
