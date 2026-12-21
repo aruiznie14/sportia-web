@@ -433,12 +433,12 @@ def build():
          "Sportia Picks es un proyecto independiente de pronósticos de fútbol con datos. El equipo que está detrás, cómo trabajamos, cómo se financia y cómo contactar.",
          f"""<div class="wrap prose"><h1 style="margin-top:20px">Sobre <span class="accent">Sportia Picks</span></h1>
 {byline()}
-<p>Sportia Picks es un proyecto independiente de pronósticos de fútbol que <b>elige cada pick con datos y publica todos los resultados</b>, aciertos y fallos. Detrás hay un equipo pequeño que analiza, revisa y publica cada pick, con <a href="/autor/alejandro-ruiz/">Alejandro Ruiz</a> como editor.</p>
+<p>Sportia Picks es un proyecto independiente de pronósticos de fútbol que <b>elige cada pick con datos y publica todos los resultados</b>, aciertos y fallos. Detrás hay un <b>equipo de analistas profesionales</b> que estudia los datos de cada partido y busca errores en las cuotas: partidos en los que la casa paga más de lo que dicen los números. <a href="/autor/alejandro-ruiz/">Alejandro Ruiz</a> es el editor.</p>
 <div class="box"><p><b>Los datos no mienten. Nosotros tampoco.</b></p></div>
 <h2>Por qué existe</h2>
 <p>Hay canales de pronósticos que enseñan los aciertos y borran los fallos. Sportia hace lo contrario: cada pick sale con su cuota y su stake, y su resultado se publica en respuesta al pick y en el <a href="/historico/">histórico</a>.</p>
 <h2>Cómo trabajamos</h2>
-<p>Un sistema revisa cada mañana los partidos de 15 competiciones y propone los que pasan los filtros del <a href="/metodo/">método</a>. El equipo revisa cada propuesta y solo se publica lo que aprueba. Si un pick no se publica, no entra en el histórico.</p>
+<p>Un sistema revisa cada mañana los partidos de 15 competiciones y propone los que pasan los filtros del <a href="/metodo/">método</a>. Los analistas del equipo revisan cada propuesta, comparan su probabilidad con la cuota y solo publican lo que aprueban. Si un pick no se publica, no entra en el histórico.</p>
 <h2>Dónde estamos</h2>
 <p>Los picks se publican en el <a href="/telegram/">canal de Telegram</a>. En <a href="{IG}">Instagram</a> solo hay fútbol y datos, sin cuotas ni apuestas. Esta web reúne el método, el histórico, las guías y las previas.</p>
 <h2>Cómo se financia</h2>
@@ -452,11 +452,11 @@ def build():
 
     # ---------- Autor ----------
     page("autor/alejandro-ruiz/index.html", "Alejandro Ruiz, editor de Sportia Picks",
-         "Alejandro Ruiz, editor de Sportia Picks. Coordina al equipo que revisa cada pronóstico y se encarga de que el histórico sea completo y verificable.",
+         "Alejandro Ruiz, editor de Sportia Picks. Coordina al equipo de analistas que revisa cada pronóstico y se encarga de que el histórico sea completo y verificable.",
          f"""<div class="wrap prose"><h1 style="margin-top:20px">Alejandro <span class="accent">Ruiz</span></h1>
 <p><b>Editor de Sportia Picks.</b> {e(AUTHOR_BIO)}</p>
 <h2>Qué hace en Sportia</h2>
-<p>Coordina al equipo de Sportia, que revisa cada pick que propone el sistema y decide cuáles se publican: solo salen los que pasan los cuatro filtros del <a href="/metodo/">método Sportia</a>. También firma las guías y las previas de esta web.</p>
+<p>Coordina al equipo de analistas de Sportia, que revisa cada pick que propone el sistema y decide cuáles se publican: solo salen los que pasan los cuatro filtros del <a href="/metodo/">método Sportia</a>. También firma las guías y las previas de esta web.</p>
 <p>Se encarga de que el <a href="/historico/">histórico de pronósticos</a> esté completo: hoy son {s['picks']} picks resueltos, con {s['aciertos']} aciertos y {s['picks'] - s['aciertos']} fallos.</p>
 <h2>Contacto</h2><p><a href="https://t.me/sportia_contacto">@sportia_contacto</a> en Telegram.</p></div>""",
          crumbs=[("Sobre Sportia", "/sobre-sportia/"), ("Alejandro Ruiz", "/autor/alejandro-ruiz/")],
@@ -485,11 +485,87 @@ def build():
     page("guias/index.html", "Guías de apuestas deportivas · Sportia Picks",
          "Guías para entender las apuestas deportivas con cabeza: qué es una cuota, qué es el stake, qué es el xG y cómo gestionar un bank.",
          """<div class="wrap prose"><h1 style="margin-top:20px">Guías <span class="accent">Sportia</span></h1>
-<h2>Qué es una cuota y cómo se lee</h2><p>La cuota decimal indica cuánto se devuelve por cada euro: una cuota de 1,50 devuelve 1,50 € por euro (0,50 € de beneficio). Su inversa es la probabilidad que le da la casa: 1 / 1,50 = 66,7 %. Si nuestros datos ven más probable el resultado de lo que dice la cuota, ahí hay valor.</p>
+<h2>Qué es una cuota y cómo se lee</h2><p>La cuota dice cuánto cobras por cada euro si aciertas: 1,50 devuelve 1,50 € por euro, 0,50 € de beneficio. Su inversa es la probabilidad que le da la casa. <a href="/guias/que-es-una-cuota/">Guía completa: qué es una cuota, cómo se calcula y errores habituales</a>.</p>
 <h2>Qué es el stake</h2><p>El stake mide la confianza en un pronóstico, del 1 al 10. En Sportia 1 unidad equivale a 100 €: un stake 3 supone 300 €. Así una mala racha nunca te saca del juego.</p>
 <h2>Qué es el xG (goles esperados)</h2><p>El xG asigna a cada disparo la probabilidad de acabar en gol según su posición, el tipo de remate y la jugada. Sumando el xG de un partido sabes cuántos goles "mereció" cada equipo, más allá del marcador.</p>
 <h2>Cómo gestionar un bank</h2><ul><li>Define un bank que puedas permitirte perder y no lo amplíes para recuperar pérdidas.</li><li>Apuesta siempre en unidades, nunca por impulso.</li><li>Lleva un registro de todo, igual que hacemos en nuestro <a href="/historico/">histórico</a>.</li></ul>
 <p>Si sientes que el juego deja de ser un entretenimiento, pide ayuda en <a href="https://www.juegoseguro.es">juegoseguro.es</a>.</p></div>""", crumbs=[("Guías", "/guias/")])
+    # ---------- Guía: Qué es una cuota ----------
+    def find(partido, pick_start):
+        for r in done:
+            if r["partido"].startswith(partido) and r["txt"].startswith(pick_start):
+                return r
+    ej = [x for x in (find("Hull City - Tottenham", "Menos de 2.5"), find("Liverpool - Bournemouth", "Más de 2.5"),
+                      find("Castellón - Albacete", "Ambos marcan"), find("Juventus - Monza", "Gana Juventus")) if x]
+    ej_rows = "".join(f"""<tr><td>{r['fecha'][8:]}/{r['fecha'][5:7]}</td><td><b>{e(r['partido'])}</b> ({e(r['marcador'])})</td><td>{e(r['txt'])}</td><td>{fnum(r['cuota_f'])}</td><td>{int(r['stake_f'])}/10 · {int(r['stake_f'] * 100)} €</td>
+<td class="{'pos' if r['u'] >= 0 else 'neg'}">{fnum(r['u'], sign=True)} u</td></tr>""" for r in ej)
+    hull = ej[0] if ej else None
+    rango = [r for r in done if 1.50 <= r["cuota_f"] <= 2.20]
+    faq_c = [("¿Qué es una cuota de 2,00?", "Es una cuota que duplica lo apostado: con 10 € recuperas 20 €, de los que 10 € son beneficio. Equivale a una probabilidad del 50 %."),
+             ("¿Qué cuota es buena?", "La que paga más de lo que dicen los datos. Una cuota de 1,60 es buena si el resultado ocurre un 70 % de las veces, y una de 3,00 es mala si solo ocurre un 25 %."),
+             ("¿Una cuota baja es una apuesta segura?", "No. Una cuota de 1,30 sigue fallando casi una de cada cuatro veces según la propia casa (un 23 %), y un fallo con stake alto borra varios aciertos."),
+             ("¿Por qué cambian las cuotas antes del partido?", "Porque la casa las ajusta con el dinero que entra y con las noticias: alineaciones, lesiones o rotaciones. Por eso en Sportia damos la cuota del momento de publicar.")]
+    page("guias/que-es-una-cuota/index.html", "Qué es una cuota en apuestas y cómo se lee | Sportia",
+         "Qué es una cuota en apuestas: cuánto cobras por cada euro y qué probabilidad esconde. Cómo calcularla, ejemplos reales del histórico y errores habituales.",
+         f"""<div class="wrap prose"><h1 style="margin-top:20px">Qué es una <span class="accent">cuota</span> y cómo se lee</h1>
+{byline()}
+<p>Una cuota es el número que dice <b>cuánto cobras por cada euro apostado si aciertas</b>, con lo apostado incluido. Una cuota de 1,80 devuelve 1,80 € por euro: 0,80 € de beneficio. Su inversa, 1 / 1,80, es la probabilidad que le da la casa: un 55,6 %.</p>
+<div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Cuota</th><th>Cobras con 100 €</th><th>Beneficio</th><th>Probabilidad según la casa</th></tr></thead><tbody>
+<tr><td>1,25</td><td>125 €</td><td>25 €</td><td>80,0 %</td></tr>
+<tr><td>1,50</td><td>150 €</td><td>50 €</td><td>66,7 %</td></tr>
+<tr><td>1,80</td><td>180 €</td><td>80 €</td><td>55,6 %</td></tr>
+<tr><td>2,00</td><td>200 €</td><td>100 €</td><td>50,0 %</td></tr>
+<tr><td>2,50</td><td>250 €</td><td>150 €</td><td>40,0 %</td></tr>
+<tr><td>4,00</td><td>400 €</td><td>300 €</td><td>25,0 %</td></tr></tbody></table></div>
+<p>Cuanto más baja es la cuota, más probable ve la casa ese resultado y menos paga por él. La cuota no dice lo que va a pasar: dice lo que la casa cree que va a pasar, más su margen.</p>
+
+<h2>Una cuota real: Hull City - Tottenham a 1,88</h2>
+{f'''<p>El {fecha_larga(hull['fecha'])} publicamos <b>menos de 2,5 goles en el Hull City - Tottenham a cuota {fnum(hull['cuota_f'])}</b>, con stake {int(hull['stake_f'])}/10. Con 1 u = 100 €, eran {int(hull['stake_f'] * 100)} € en juego. Acabó {e(hull['marcador'])}: se cobraron {fnum(hull['stake_f'] * 100 * hull['cuota_f'], 0)} €, es decir, <b>{fnum(hull['u'], sign=True)} u</b> de beneficio.</p>''' if hull else ''}
+<p>Estos son algunos picks del <a href="/historico/">histórico de pronósticos</a>, con lo que dio cada cuota. Los fallos también cuentan: ahí la cuota da igual, se pierde el stake entero.</p>
+<div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Fecha</th><th>Partido</th><th>Pick</th><th>Cuota</th><th>Stake</th><th>Resultado</th></tr></thead><tbody>{ej_rows}</tbody></table></div>
+
+<h2>Cómo se calcula lo que cobras</h2>
+<p>Con una cuota decimal, la que se usa en España, bastan tres operaciones:</p>
+<ul><li><b>Lo que cobras</b> = apuesta × cuota. 50 € a 1,80 son 90 €.</li>
+<li><b>El beneficio</b> = apuesta × (cuota − 1). Esos mismos 50 € dejan 40 €.</li>
+<li><b>La probabilidad que da la casa</b> = 1 / cuota × 100. A 1,80, un 55,6 %.</li></ul>
+<p>La tercera es la que importa para decidir. Si tus datos ven el resultado más probable que la casa, la cuota paga de más. Si lo ven menos probable, paga de menos aunque parezca alta.</p>
+
+<h2>El margen: por qué la casa siempre gana un poco</h2>
+<p>Si sumas las probabilidades de todos los resultados de un mercado, <b>siempre pasan del 100 %</b>. Lo que sobra es el margen de la casa. Imagina un «más/menos de 2,5 goles» con las dos opciones a 1,90: cada una da un 52,6 %, y juntas suman un 105,3 %.</p>
+<p>Ese 5,3 % de más es lo que la casa se queda a la larga. Por eso dos casas pueden dar cuotas distintas para el mismo partido, y por eso conviene compararlas: la diferencia entre 1,85 y 1,95, repetida en cientos de apuestas, decide si un año acaba en positivo o en negativo.</p>
+
+<h2>Cuota decimal, fraccionaria y americana</h2>
+<p>En España las casas con licencia muestran la cuota decimal. En webs británicas o estadounidenses verás los otros dos formatos, que dicen lo mismo de otra forma:</p>
+<div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Decimal</th><th>Fraccionaria</th><th>Americana</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td>1,50</td><td>1/2</td><td>−200</td><td>Arriesgas 2 para ganar 1</td></tr>
+<tr><td>2,00</td><td>1/1</td><td>+100</td><td>Arriesgas 1 para ganar 1</td></tr>
+<tr><td>3,00</td><td>2/1</td><td>+200</td><td>Arriesgas 1 para ganar 2</td></tr></tbody></table></div>
+<p>La fraccionaria da solo el beneficio, sin lo apostado. La americana con signo menos dice cuánto hay que apostar para ganar 100; con signo más, cuánto ganas apostando 100.</p>
+
+<h2>Errores habituales con las cuotas</h2>
+<h3>Pensar que una cuota baja no falla</h3>
+<p>La Juventus - Monza estaba a 1,56 y acabó 1-2: <b>−4,00 u</b>. A 1,56, la propia casa le daba un 36 % de opciones a que fallara. Por eso en Sportia no publicamos cuotas de 1,35 o menos salvo excepción: un fallo se come el beneficio de muchos aciertos.</p>
+<h3>Confundir lo que cobras con lo que ganas</h3>
+<p>Una cuota de 1,50 no te hace ganar 1,50 € por euro, sino 0,50 €. Parece obvio, pero es la cuenta que más se olvida al mirar una combinada.</p>
+<h3>Buscar cuotas altas por ser altas</h3>
+<p>Una cuota de 4,00 solo vale la pena si el resultado pasa más de un 25 % de las veces. Si pasa un 15 %, es una mala apuesta aunque el premio sea grande.</p>
+<h3>Juntar picks en combinadas sin mirar el margen</h3>
+<p>En una combinada las cuotas se multiplican, pero los márgenes también. Dos picks a 1,90 dan una cuota de 3,61, y la casa cobra su margen dos veces.</p>
+
+<h2>Cómo usamos la cuota en el método Sportia</h2>
+<p>Cada pick pasa una prueba: los datos tienen que verlo <b>al menos 5 puntos más probable que la cuota</b>. Si Winamax paga 1,80 (55,6 %) y los últimos 11 y los últimos 6 apuntan a un 61 %, se publica. Si apuntan a un 58 %, no.</p>
+<p>Publicamos entre 1,50 y 2,20, con la cuota de Winamax o, si no tiene el mercado, la de Codere o bwin. De los {s['picks']} picks resueltos del histórico, {len(rango)} están en ese rango, y la cuota media es de <b>{fnum(s['cuota_media'])}</b>. Los filtros completos están en <a href="/metodo/">el método Sportia</a>.</p>
+
+<h2>Preguntas frecuentes</h2><div class="faq">{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq_c)}</div>
+<p>Sigue con las otras guías: <a href="/guias/">qué es el stake y cómo gestionar un bank</a>. Y si quieres ver cuotas reales cada día, están en el <a href="/telegram/">canal de Telegram de Sportia</a>.</p></div>""",
+         crumbs=[("Guías", "/guias/"), ("Qué es una cuota", "/guias/que-es-una-cuota/")],
+         schema=[{"@type": "Article", "@id": SITE + "/guias/que-es-una-cuota/#article", "headline": "Qué es una cuota y cómo se lee",
+                  "url": SITE + "/guias/que-es-una-cuota/", "inLanguage": "es-ES", "author": {"@id": AUTHOR["@id"]},
+                  "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-12-21", "dateModified": dt.date.today().isoformat()},
+                 AUTHOR,
+                 {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_c]}])
+
 
     page("casino/index.html", "Casinos online legales en España · Sportia Picks",
          "Casinos online con licencia de la DGOJ en España: cómo comprobar la licencia y qué mirar antes de jugar.",
@@ -517,7 +593,7 @@ def build():
 
     # SEO
     # Sitemap: solo páginas de contenido. Las legales no entran (arquitectura) y /casino/ entrará cuando tenga contenido.
-    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/", "casas-de-apuestas/", "guias/", "autor/alejandro-ruiz/"]
+    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/", "casas-de-apuestas/", "guias/", "guias/que-es-una-cuota/", "autor/alejandro-ruiz/"]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{dt.date.today().isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
