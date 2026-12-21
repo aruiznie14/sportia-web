@@ -4,6 +4,7 @@ Lee data/historial.csv (y data/hoy.json si existe) y escribe las páginas HTML e
 Uso: python3 src/build.py"""
 import csv, re, datetime as dt, html, json, os, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from casas import construir as casas_construir, sitemap_urls as casas_sitemap
 from guias import guias
 from hubs import HUBS, partidos, tabla_equipos
 from previas import calendario, previa, previas_publicadas
@@ -160,7 +161,8 @@ GATE_JS = """
 # Menú según la arquitectura: silo de apuestas (Pronósticos, Casas, Guías), silo de casino y marca (Histórico, Método).
 MENU = [("Pronósticos", "/pronosticos/", [("Pronósticos de hoy", "/pronosticos/"), ("LaLiga", "/pronosticos/laliga/"),
                                           ("Premier League", "/pronosticos/premier-league/"), ("Champions League", "/pronosticos/champions-league/")]),
-        ("Casas de apuestas", "/casas-de-apuestas/", []),
+        ("Casas de apuestas", "/casas-de-apuestas/", [("Comparativa de casas", "/casas-de-apuestas/"), ("Winamax", "/casas-de-apuestas/winamax/"),
+                                                      ("Codere", "/casas-de-apuestas/codere/"), ("bwin", "/casas-de-apuestas/bwin/")]),
         ("Guías", "/guias/", []),
         ("Casino", "/casino/", [("Casinos online en España", "/casino/")]),
         ("Histórico", "/historico/", []),
@@ -535,16 +537,8 @@ def build():
 {("<h2>Previas de los próximos días</h2><ul style=\"padding-left:22px\">" + "".join(f'<li style="color:#dfe3ff;margin:8px 0"><a href="/{u}">Pronóstico {e(pa["h"])} vs {e(pa["a"])}</a> · {e(hb["nombre"])} · {pa["k"].strftime("%d/%m %H:%M")} h</li>' for hb, pa, u in sorted(todas_previas, key=lambda x: x[1]["k"])) + "</ul>") if todas_previas else ""}
 <h2>Resultados recientes</h2>{pick_cards(done, '/', 6)}</div>""", crumbs=[("Pronósticos", "/pronosticos/")])
 
-    page("casas-de-apuestas/index.html", "Casas de apuestas legales en España · Sportia Picks",
-         "Casas de apuestas con licencia de la DGOJ en España: cómo comprobar la licencia, qué mirar en una casa y nuestras recomendaciones.",
-         """<div class="wrap prose"><h1 style="margin-top:20px">Casas de apuestas <span class="accent">legales en España</span></h1>
-<p>En España solo pueden operar las casas con licencia de la <b>Dirección General de Ordenación del Juego (DGOJ)</b>. Antes de registrarte en cualquiera, comprueba que aparece en el <a href="https://www.ordenacionjuego.es/operadores-juego/operadores-licencia/operadores">listado oficial de operadores con licencia</a> y que su web muestra el sello de "Juego seguro".</p>
-<h2>Qué mirar en una casa de apuestas</h2><ul>
-<li><b>Licencia DGOJ</b> visible en la web (dominio .es).</li>
-<li><b>Cuotas</b>: una diferencia de pocas centésimas, repetida en cientos de apuestas, cambia el resultado final.</li>
-<li><b>Mercados de fútbol</b>: goles, córners, tarjetas, jugadores…</li>
-<li><b>Herramientas de juego responsable</b>: límites de depósito, autoexclusión y registro de actividad.</li></ul>
-<h2>Nuestras recomendaciones</h2><p>Estamos preparando las fichas de análisis de cada casa con licencia. Mientras tanto, en nuestros pronósticos indicamos siempre la cuota de referencia en el momento de la publicación.</p></div>""", crumbs=[("Casas de apuestas", "/casas-de-apuestas/")])
+    # Comparativa y fichas de casas: contenido y datos en src/casas.py
+    casas_construir(page, rows, done, fnum, e, fecha_larga, byline, SITE, AUTHOR, ROOT)
 
     # ---------- Guías (plantilla común) ----------
     GUIAS = guias(rows, done, s, fnum, e, fecha_larga)
@@ -681,7 +675,7 @@ def build():
 
     # SEO
     # Sitemap: solo páginas de contenido. Las legales no entran (arquitectura) y /casino/ entrará cuando tenga contenido.
-    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/"] + [f"pronosticos/{h['slug']}/" for h in HUBS] + ["casas-de-apuestas/", "guias/", "guias/que-es-una-cuota/"] + [f"guias/{g['slug']}/" for g in GUIAS] + ["autor/alejandro-ruiz/"] + previas_publicadas(ROOT)
+    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/"] + [f"pronosticos/{h['slug']}/" for h in HUBS] + ["casas-de-apuestas/"] + casas_sitemap() + ["guias/", "guias/que-es-una-cuota/"] + [f"guias/{g['slug']}/" for g in GUIAS] + ["autor/alejandro-ruiz/"] + previas_publicadas(ROOT)
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{dt.date.today().isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
