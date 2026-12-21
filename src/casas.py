@@ -27,6 +27,10 @@ AVISO_COMISION = "Sportia puede recibir una comisión si te registras a través 
 CASAS = [
     {
         "slug": "winamax", "nombre": "Winamax", "web": "https://www.winamax.es", "afiliado": None, "prueba": None,
+        # Datos reales de los correos de Winamax de Alejandro (cuenta abierta el 13-01-2026). Falta la retirada.
+        "medido": {"fecha": "2026-01-13", "pasos": [("20:29", "Correo de bienvenida y confirmación de la cuenta"),
+                                                     ("20:34", "Depósito confirmado, 5 minutos después"),
+                                                     ("21:39", "Documentos validados, unos 70 minutos después del registro")]},
         "titular": "Winamax, S.A.", "empresa": "Winamax, S.A.",
         "sede": "Domicilio social en París (Rue de Grenelle, 136 bis) y representación en España en el Paseo de la Castellana, 39, Madrid",
         "licencias": "Licencias generales de Apuestas y Otros juegos y singulares de Apuestas deportivas de contrapartida y Póquer. "
@@ -41,7 +45,7 @@ CASAS = [
                  "Revisa la documentación en 72 horas como máximo, según su propia FAQ.",
                  "App para iPhone, iPad y Android, además de la versión web."],
         "contras": ["No muestra los números de licencia en su web; hay que buscarlos en el registro de la DGOJ.",
-                    "Hasta que envías el DNI o NIE no puedes retirar ni depositar más de 150 € en total.",
+                    "Hasta que envías el DNI o NIE no puedes retirar ni depositar más de 150 € en total. Se evita mandándolo nada más registrarte: a nosotros nos lo validaron en unos 70 minutos.",
                     "El cash out no se ofrece en mercados de goleadores, asistencias, tiros o pases, ni en apuestas con devolución si hay empate."],
         "intro": ["Winamax nació como sala de póker en Francia y en España opera con licencia de la DGOJ desde la empresa Winamax, S.A. "
                   "En Sportia es la casa de referencia: cuando publicamos un pick, la cuota que aparece en Telegram y en el "
@@ -57,7 +61,7 @@ CASAS = [
         "registro": ["Entra en winamax.es y pulsa «Registrarse».",
                      "Rellena tus datos personales con el mismo nombre y DNI o NIE que tu cuenta bancaria.",
                      "Activa la cuenta desde el email que te envían. Si no llega, mira en la carpeta de spam.",
-                     "Envía una copia del DNI o NIE desde tu perfil o a soporte@winamax.es. Sin ella no puedes retirar ni depositar más de 150 € en total.",
+                     "Envía una copia del DNI o NIE desde tu perfil o a soporte@winamax.es en el mismo momento. Sin ella no puedes retirar ni depositar más de 150 € en total; a nosotros nos la validaron en unos 70 minutos.",
                      "Fija tus límites de depósito antes del primer ingreso."],
         "faq": [("¿Winamax es legal en España?", "Sí. Winamax, S.A. figura en el buscador de operadores con licencia de la DGOJ con el dominio winamax.es y tiene licencia de apuestas deportivas de contrapartida."),
                 ("¿Cuánto tarda Winamax en verificar la cuenta?", "Según su FAQ, un máximo de 72 horas desde que envías los documentos. Hasta entonces no puedes retirar ni depositar más de 150 € en total."),
@@ -344,6 +348,11 @@ def construir(page, rows, done, fnum, e, fecha_larga, byline, SITE, AUTHOR, ROOT
                      + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{d}</td></tr>" for a, b, d in c["pagos"]) + "</tbody></table>"
                      "<p>La diferencia importante está en cobrar: Bizum y Paysafecard solo sirven para meter dinero, y PayPal solo para sacar si entraste por PayPal.</p>")
         prueba = ""
+        if c.get("medido") and not p:
+            m = c["medido"]
+            prueba = (f"<h2>Lo que ya hemos medido</h2><p>Abrimos la cuenta el {fecha_larga(m['fecha'])}. Estos son los tiempos según los correos de la propia casa:</p><ul>"
+                      + "".join(f"<li><b>{h}</b> · {e(t)}.</li>" for h, t in m["pasos"])
+                      + "</ul><p>Falta la retirada y la atención al cliente; con ellas cerraremos la prueba y la nota.</p>")
         if p:
             prueba = (f"<h2>Nuestra prueba</h2><p>La hice el {fecha_larga(p['fecha'])} con una cuenta nueva.</p><ul>"
                       f"<li><b>Registro:</b> {p['registro_min']} minutos.</li><li><b>Verificación:</b> {e(p['verificacion'])}.</li>"
