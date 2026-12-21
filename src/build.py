@@ -2,7 +2,9 @@
 """Generador de sportiapicks.com (web estática para GitHub Pages).
 Lee data/historial.csv (y data/hoy.json si existe) y escribe las páginas HTML en la raíz del repo.
 Uso: python3 src/build.py"""
-import csv, datetime as dt, html, json, os, zlib
+import csv, re, datetime as dt, html, json, os, sys, zlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from guias import guias
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://sportiapicks.com"
@@ -482,14 +484,38 @@ def build():
 <li><b>Herramientas de juego responsable</b>: límites de depósito, autoexclusión y registro de actividad.</li></ul>
 <h2>Nuestras recomendaciones</h2><p>Estamos preparando las fichas de análisis de cada casa con licencia. Mientras tanto, en nuestros pronósticos indicamos siempre la cuota de referencia en el momento de la publicación.</p></div>""", crumbs=[("Casas de apuestas", "/casas-de-apuestas/")])
 
-    page("guias/index.html", "Guías de apuestas deportivas · Sportia Picks",
-         "Guías para entender las apuestas deportivas con cabeza: qué es una cuota, qué es el stake, qué es el xG y cómo gestionar un bank.",
-         """<div class="wrap prose"><h1 style="margin-top:20px">Guías <span class="accent">Sportia</span></h1>
-<h2>Qué es una cuota y cómo se lee</h2><p>La cuota dice cuánto cobras por cada euro si aciertas: 1,50 devuelve 1,50 € por euro, 0,50 € de beneficio. Su inversa es la probabilidad que le da la casa. <a href="/guias/que-es-una-cuota/">Guía completa: qué es una cuota, cómo se calcula y errores habituales</a>.</p>
-<h2>Qué es el stake</h2><p>El stake mide la confianza en un pronóstico, del 1 al 10. En Sportia 1 unidad equivale a 100 €: un stake 3 supone 300 €. Así una mala racha nunca te saca del juego.</p>
-<h2>Qué es el xG (goles esperados)</h2><p>El xG asigna a cada disparo la probabilidad de acabar en gol según su posición, el tipo de remate y la jugada. Sumando el xG de un partido sabes cuántos goles "mereció" cada equipo, más allá del marcador.</p>
-<h2>Cómo gestionar un bank</h2><ul><li>Define un bank que puedas permitirte perder y no lo amplíes para recuperar pérdidas.</li><li>Apuesta siempre en unidades, nunca por impulso.</li><li>Lleva un registro de todo, igual que hacemos en nuestro <a href="/historico/">histórico</a>.</li></ul>
-<p>Si sientes que el juego deja de ser un entretenimiento, pide ayuda en <a href="https://www.juegoseguro.es">juegoseguro.es</a>.</p></div>""", crumbs=[("Guías", "/guias/")])
+    # ---------- Guías (plantilla común) ----------
+    GUIAS = guias(rows, done, s, fnum, e, fecha_larga)
+    TITULOS = {"que-es-una-cuota": "Qué es una cuota y cómo se lee"}
+    TITULOS.update({g["slug"]: g["crumb"] for g in GUIAS})
+    for g in GUIAS:
+        url = f"guias/{g['slug']}/"
+        rel = " · ".join(f'<a href="/guias/{r}/">{e(TITULOS[r])}</a>' for r in g["related"])
+        faq = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in g["faq"])
+        page(url + "index.html", g["title"], g["desc"],
+             f"""<div class="wrap prose"><h1 style="margin-top:20px">{g['h1']}</h1>
+{byline()}
+{g['body']}
+<h2>Preguntas frecuentes</h2><div class="faq">{faq}</div>
+<p>Más guías: {rel}. Los picks del día, con su cuota y su stake, llegan al <a href="/telegram/">canal de Telegram de Sportia</a>.</p></div>""",
+             crumbs=[("Guías", "/guias/"), (g["crumb"], "/" + url)],
+             schema=[{"@type": "Article", "@id": f"{SITE}/{url}#article", "headline": re.sub("<[^>]+>", "", g["h1"]),
+                      "url": f"{SITE}/{url}", "inLanguage": "es-ES", "author": {"@id": AUTHOR["@id"]},
+                      "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-12-21", "dateModified": dt.date.today().isoformat()},
+                     AUTHOR,
+                     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]}])
+
+    lista = [("que-es-una-cuota", "Qué es una cuota y cómo se lee", "Cuánto cobras por cada euro y qué probabilidad esconde cada cuota.")] + \
+            [(g["slug"], re.sub("<[^>]+>", "", g["h1"]), g["desc"].split(":")[1].strip() if ":" in g["desc"] else g["desc"]) for g in GUIAS]
+    tarjetas = "".join(f'<a class="card" href="/guias/{sl}/" style="display:block;color:#fff"><h3 style="font-size:18px">{e(t)}</h3><p style="color:#dfe3ff;margin-top:8px;font-size:15px">{e(d[:1].upper() + d[1:])}</p></a>' for sl, t, d in lista)
+    page("guias/index.html", "Guías de apuestas deportivas con datos | Sportia",
+         "Guías de apuestas deportivas: qué es una cuota, el stake, la gestión del bank, ambos marcan, más/menos goles, hándicap asiático y xG, con ejemplos reales.",
+         f"""<div class="wrap"><h1 style="margin-top:20px">Guías de <span class="accent">apuestas deportivas</span></h1>
+{byline()}
+<p style="color:#dfe3ff;max-width:760px;margin:14px 0 26px">Siete guías para entender las apuestas deportivas con datos: <b>qué significa cada cuota, cuánto apostar y cómo funcionan los mercados</b> que más publicamos. Todas usan picks reales del <a href="/historico/">histórico</a>, aciertos y fallos.</p>
+<div class="cards">{tarjetas}</div>
+<p style="color:#dfe3ff;margin-top:26px">Si sientes que el juego deja de ser un entretenimiento, pide ayuda en <a href="https://www.juegoseguro.es">juegoseguro.es</a>.</p></div>""",
+         crumbs=[("Guías", "/guias/")])
     # ---------- Guía: Qué es una cuota ----------
     def find(partido, pick_start):
         for r in done:
@@ -558,7 +584,7 @@ def build():
 <p>Publicamos entre 1,50 y 2,20, con la cuota de Winamax o, si no tiene el mercado, la de Codere o bwin. De los {s['picks']} picks resueltos del histórico, {len(rango)} están en ese rango, y la cuota media es de <b>{fnum(s['cuota_media'])}</b>. Los filtros completos están en <a href="/metodo/">el método Sportia</a>.</p>
 
 <h2>Preguntas frecuentes</h2><div class="faq">{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq_c)}</div>
-<p>Sigue con las otras guías: <a href="/guias/">qué es el stake y cómo gestionar un bank</a>. Y si quieres ver cuotas reales cada día, están en el <a href="/telegram/">canal de Telegram de Sportia</a>.</p></div>""",
+<p>Sigue con las guías de <a href="/guias/que-es-el-stake/">qué es el stake</a> y <a href="/guias/gestion-del-bank/">cómo gestionar un bank</a>. Y si quieres ver cuotas reales cada día, están en el <a href="/telegram/">canal de Telegram de Sportia</a>.</p></div>""",
          crumbs=[("Guías", "/guias/"), ("Qué es una cuota", "/guias/que-es-una-cuota/")],
          schema=[{"@type": "Article", "@id": SITE + "/guias/que-es-una-cuota/#article", "headline": "Qué es una cuota y cómo se lee",
                   "url": SITE + "/guias/que-es-una-cuota/", "inLanguage": "es-ES", "author": {"@id": AUTHOR["@id"]},
@@ -593,7 +619,7 @@ def build():
 
     # SEO
     # Sitemap: solo páginas de contenido. Las legales no entran (arquitectura) y /casino/ entrará cuando tenga contenido.
-    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/", "casas-de-apuestas/", "guias/", "guias/que-es-una-cuota/", "autor/alejandro-ruiz/"]
+    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/", "casas-de-apuestas/", "guias/", "guias/que-es-una-cuota/"] + [f"guias/{g['slug']}/" for g in GUIAS] + ["autor/alejandro-ruiz/"]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{dt.date.today().isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
