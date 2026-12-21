@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sportia Picks · Pronósticos de fútbol con datos</title><meta name="description" content="Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo, xG y ataque contra defensa. Histórico público con todos los aciertos y fallos.">
+<title>Sportia Picks · Pronósticos de fútbol con datos</title><meta name="description" content="Pronósticos de fútbol con datos: los últimos 11 partidos de cada equipo en su escenario, la forma reciente y las medias. Histórico público con aciertos y fallos.">
 <link rel="canonical" href="https://sportiapicks.com/">
-<meta property="og:title" content="Sportia Picks · Pronósticos de fútbol con datos"><meta property="og:description" content="Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo, xG y ataque contra defensa. Histórico público con todos los aciertos y fallos.">
+<meta property="og:title" content="Sportia Picks · Pronósticos de fútbol con datos"><meta property="og:description" content="Pronósticos de fútbol con datos: los últimos 11 partidos de cada equipo en su escenario, la forma reciente y las medias. Histórico público con aciertos y fallos.">
 <meta property="og:image" content="https://sportiapicks.com/assets/img/mark.png"><meta name="theme-color" content="#030529">
 <link rel="icon" href="/assets/img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +56,11 @@ td{padding:10px 8px;border-bottom:1px solid #1c2160;vertical-align:top}
 .step .n{font-family:'Archivo Black';color:var(--lime);font-size:38px}
 .comps{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
 .comps img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}
+.byline{color:var(--lav);font-size:14px;margin:10px 0 0}.byline a{color:var(--lav);text-decoration:underline}
+.box{background:var(--navy2);border:2px solid #232a7a;border-left:6px solid var(--lime);border-radius:14px;padding:18px 20px;margin:22px 0}
+.box.warn{border-left-color:var(--pink)}.box p{margin:6px 0}
+.tbl{margin:18px 0}.tbl th{position:static}
+.faq h3{font-family:Inter,sans-serif;text-transform:none;font-size:18px;margin-top:22px}
 .chart{background:var(--navy2);border:2px solid #232a7a;border-radius:18px;padding:16px}
 footer{margin-top:72px;border-top:1px solid #1c2160;padding:36px 0;color:var(--lav);font-size:14px}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
@@ -82,7 +87,7 @@ footer a{color:#dfe3ff}
 <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
 <a class="btn" href="https://t.me/sportiapicks" target="_blank" rel="noopener">Telegram gratis</a></div></header>
 <main><section class="hero"><div class="wrap"><h1>Pronósticos de fútbol<br><span class="accent">con datos</span>, no con el corazón</h1>
-<p>Analizamos los <b>últimos 11 partidos</b> de cada equipo, los goles esperados (xG) y el cruce entre ataque y defensa. Y lo publicamos todo: aciertos y fallos.</p>
+<p>Analizamos los <b>últimos 11 partidos</b> de cada equipo en su escenario, la forma de los últimos 6 y las medias de la temporada. Y lo publicamos todo: aciertos y fallos.</p>
 <a class="btn" href="https://t.me/sportiapicks" target="_blank" rel="noopener">Recibe los picks gratis en Telegram</a>
 <div class="comps"><img src="/assets/img/lg/esp.1.png" alt="LaLiga" title="LaLiga"><img src="/assets/img/lg/eng.1.png" alt="Premier League" title="Premier League"><img src="/assets/img/lg/ita.1.png" alt="Serie A" title="Serie A"><img src="/assets/img/lg/ger.1.png" alt="Bundesliga" title="Bundesliga"><img src="/assets/img/lg/fra.1.png" alt="Ligue 1" title="Ligue 1"><img src="/assets/img/lg/uefa.champions.png" alt="Champions League" title="Champions League"><img src="/assets/img/lg/uefa.europa.png" alt="Europa League" title="Europa League"><img src="/assets/img/lg/esp.copa_del_rey.png" alt="Copa del Rey" title="Copa del Rey"></div><div class="kpis">
 <div class="kpi"><div class="l">Beneficio acumulado</div><div class="v pos">+11,77 u</div></div>
@@ -126,14 +131,15 @@ footer a{color:#dfe3ff}
 <div class="m">Espanyol - Celta · 1-1</div><div class="p">1X</div>
 <div class="meta"><span>Cuota 1,47 · Stake 4/10</span><span><span class="tag ok">✓ Acierto</span> · <b class="pos">+1,88 u</b></span></div></div></div>
 <p style="margin-top:18px"><a class="btn" href="/historico/">Ver el histórico completo</a></p>
+<p style="margin-top:26px"><a href="/metodo/">Cómo funciona el método Sportia</a> · <a href="/telegram/">Qué recibes en el canal de Telegram</a></p>
 <h2>El método <span class="accent">Sportia</span></h2>
-<div class="steps"><div class="step"><div class="n">01</div><h3>Los últimos 11</h3><p>Cada equipo, en el mismo escenario: sus últimos 11 partidos en casa o fuera.</p></div>
-<div class="step"><div class="n">02</div><h3>Lo que mereció</h3><p>Los goles esperados (xG) separan la suerte del rendimiento real.</p></div>
-<div class="step"><div class="n">03</div><h3>Ataque contra defensa</h3><p>Lo que genera uno frente a lo que concede el otro.</p></div>
-<div class="step"><div class="n">04</div><h3>Sin ventaja, no hay pick</h3><p>Si los números no dan una ventaja clara, el partido no se toca.</p></div></div></div></main>
+<div class="steps"><div class="step"><div class="n">01</div><h3>Los últimos 11</h3><p>Cada equipo en su escenario: el local en casa y el visitante fuera. Los dos tienen que cumplir el pick en al menos 7 de 11.</p></div>
+<div class="step"><div class="n">02</div><h3>La forma</h3><p>Los últimos 6 partidos confirman que la tendencia sigue viva: al menos 4 de 6.</p></div>
+<div class="step"><div class="n">03</div><h3>Las medias</h3><p>Temporada entera y últimos 6. El rival tiene que acompañar: si el pick es «marca», el otro encaja al menos 1 gol de media.</p></div>
+<div class="step"><div class="n">04</div><h3>Sin ventaja, no hay pick</h3><p>Los datos tienen que ver el pick al menos 5 puntos más probable que la cuota. Si no, el partido no se toca.</p></div></div></div></div></main>
 <footer><div class="wrap"><div class="cols">
-<div><div class="brand"><img src="/assets/img/mark.png" alt="">SPORTIA</div><p style="margin-top:10px">Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo, xG y ataque contra defensa.</p></div>
-<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/guias/">Guías de apuestas</a><br><a href="/casino/">Casino online</a><br><a href="/autor/alejandro-ruiz/">Equipo editorial</a></div>
+<div><div class="brand"><img src="/assets/img/mark.png" alt="">SPORTIA</div><p style="margin-top:10px">Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo en su escenario, la forma de los últimos 6 y las medias de la temporada.</p></div>
+<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/guias/">Guías de apuestas</a><br><a href="/casino/">Casino online</a><br><a href="/telegram/">Canal de Telegram</a><br><a href="/sobre-sportia/">Sobre Sportia</a><br><a href="/autor/alejandro-ruiz/">Alejandro Ruiz, editor</a></div>
 <div><b>Legal</b><br><a href="/juego-responsable/">Juego responsable</a><br><a href="/aviso-legal/">Aviso legal</a><br><a href="/privacidad/">Privacidad y cookies</a></div>
 <div><b>Síguenos</b><br><a href="https://t.me/sportiapicks">Telegram</a><br><a href="https://instagram.com/sportiapicks">Instagram</a></div></div>
 <div class="rg"><span class="b18">+18</span><span>Contenido informativo para mayores de 18 años. Las apuestas conllevan riesgo de pérdida. Juega solo en operadores con licencia en España. Ayuda: <a href="https://www.juegoseguro.es">juegoseguro.es</a> · <a href="https://www.ordenacionjuego.es">ordenacionjuego.es</a></span></div>

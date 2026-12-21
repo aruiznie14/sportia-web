@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>El método Sportia · Cómo analizamos cada partido</title><meta name="description" content="Así analizamos los partidos en Sportia: los últimos 11 partidos de cada equipo, goles esperados (xG), ataque contra defensa y una regla de oro: sin ventaja no hay pronóstico.">
+<title>Método Sportia: cómo analizamos cada partido</title><meta name="description" content="El método Sportia: últimos 11 partidos de cada equipo en su escenario (7 de 11), forma de los últimos 6 (4 de 6), medias y 5 puntos de ventaja sobre la cuota.">
 <link rel="canonical" href="https://sportiapicks.com/metodo/">
-<meta property="og:title" content="El método Sportia · Cómo analizamos cada partido"><meta property="og:description" content="Así analizamos los partidos en Sportia: los últimos 11 partidos de cada equipo, goles esperados (xG), ataque contra defensa y una regla de oro: sin ventaja no hay pronóstico.">
+<meta property="og:title" content="Método Sportia: cómo analizamos cada partido"><meta property="og:description" content="El método Sportia: últimos 11 partidos de cada equipo en su escenario (7 de 11), forma de los últimos 6 (4 de 6), medias y 5 puntos de ventaja sobre la cuota.">
 <meta property="og:image" content="https://sportiapicks.com/assets/img/mark.png"><meta name="theme-color" content="#030529">
 <link rel="icon" href="/assets/img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +56,11 @@ td{padding:10px 8px;border-bottom:1px solid #1c2160;vertical-align:top}
 .step .n{font-family:'Archivo Black';color:var(--lime);font-size:38px}
 .comps{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
 .comps img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}
+.byline{color:var(--lav);font-size:14px;margin:10px 0 0}.byline a{color:var(--lav);text-decoration:underline}
+.box{background:var(--navy2);border:2px solid #232a7a;border-left:6px solid var(--lime);border-radius:14px;padding:18px 20px;margin:22px 0}
+.box.warn{border-left-color:var(--pink)}.box p{margin:6px 0}
+.tbl{margin:18px 0}.tbl th{position:static}
+.faq h3{font-family:Inter,sans-serif;text-transform:none;font-size:18px;margin-top:22px}
 .chart{background:var(--navy2);border:2px solid #232a7a;border-radius:18px;padding:16px}
 footer{margin-top:72px;border-top:1px solid #1c2160;padding:36px 0;color:var(--lav);font-size:14px}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
@@ -76,23 +81,45 @@ footer a{color:#dfe3ff}
 .menu.open{display:flex}.dd .sub{position:static;border:0;padding:4px 0 0 12px;min-width:0}.nav .btn{padding:8px 12px;font-size:14px;white-space:nowrap;box-shadow:3px 3px 0 var(--pink);margin-left:auto}.burger{order:3}}
 @media(max-width:760px){th:nth-child(2),td:nth-child(2){display:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://sportiapicks.com/#org", "name": "Sportia Picks", "url": "https://sportiapicks.com/", "logo": "https://sportiapicks.com/assets/img/mark.png", "sameAs": ["https://t.me/sportiapicks", "https://instagram.com/sportiapicks"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://sportiapicks.com/"}, {"@type": "ListItem", "position": 2, "name": "Método", "item": "https://sportiapicks.com/metodo/"}]}]}</script></head><body>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://sportiapicks.com/#org", "name": "Sportia Picks", "url": "https://sportiapicks.com/", "logo": "https://sportiapicks.com/assets/img/mark.png", "sameAs": ["https://t.me/sportiapicks", "https://instagram.com/sportiapicks"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://sportiapicks.com/"}, {"@type": "ListItem", "position": 2, "name": "Método", "item": "https://sportiapicks.com/metodo/"}]}, {"@type": "WebPage", "@id": "https://sportiapicks.com/metodo/#webpage", "url": "https://sportiapicks.com/metodo/", "name": "El método Sportia", "inLanguage": "es-ES", "isPartOf": {"@id": "https://sportiapicks.com/#website"}, "author": {"@id": "https://sportiapicks.com/autor/alejandro-ruiz/#person"}, "publisher": {"@id": "https://sportiapicks.com/#org"}, "dateModified": "2026-12-21"}]}</script></head><body>
 <header><div class="wrap nav"><a class="brand" href="/"><img src="/assets/img/mark.png" alt="">SPORTIA</a>
 <nav class="menu" id="menu" aria-label="Menú principal"><a href="/pronosticos/">Pronósticos</a><a href="/casas-de-apuestas/">Casas de apuestas</a><a href="/guias/">Guías</a><a href="/casino/">Casino</a><a href="/historico/">Histórico</a><a href="/metodo/" aria-current="page">Método</a></nav>
 <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
 <a class="btn" href="https://t.me/sportiapicks" target="_blank" rel="noopener">Telegram gratis</a></div></header>
 <main><nav class="crumbs wrap" aria-label="Migas de pan"><ol><li><a href="/">Inicio</a></li><li aria-current="page">Método</li></ol></nav><div class="wrap prose"><h1 style="margin-top:20px">El método <span class="accent">Sportia</span></h1>
-<p>En Sportia no hay corazonadas. Cada pronóstico sale de un proceso fijo que aplicamos a todos los partidos, de cualquier competición.</p>
-<h2>01 · Los últimos 11</h2><p>Analizamos los <b>últimos 11 partidos</b> de cada equipo <b>en el mismo escenario</b>: los del local en su estadio y los del visitante fuera de casa. Once partidos son suficientes para ver una tendencia y lo bastante recientes para que reflejen el equipo de hoy, no el de hace seis meses.</p>
-<h2>02 · Lo que mereció (xG)</h2><p>El marcador engaña. Un 1-0 con 0,4 goles esperados no es lo mismo que con 2,5. Usamos el <b>xG</b> (goles esperados) para detectar equipos que rinden mejor —o peor— de lo que dicen sus resultados.</p>
-<h2>03 · Ataque contra defensa</h2><p>Cruzamos lo que genera un equipo con lo que concede su rival: goles, ocasiones, córners y tarjetas. Ahí aparecen los partidos de muchos goles, los de portería a cero y los que se juegan con el freno de mano.</p>
-<h2>04 · El precio justo</h2><p>Comparamos nuestra probabilidad con la de las casas de referencia del mercado. Solo publicamos un pick cuando la cuota disponible está a la altura de lo que dicen los datos.</p>
-<h2>05 · Sin ventaja, no hay pick</h2><p>Si los números no dan una ventaja clara, el partido no se toca. Hay días con pocos pronósticos, o ninguno: también es parte del método.</p>
-<h2>Gestión del stake</h2><p>Cada pick lleva un <b>stake del 1 al 10</b> según la confianza. Llevamos la contabilidad en unidades y la publicamos entera en el <a href="/historico/">histórico</a>.</p>
-<p><a class="btn" href="https://t.me/sportiapicks">Recibe los picks en Telegram</a></p></div></main>
+<p class="byline">Por <a href="/autor/alejandro-ruiz/">Alejandro Ruiz</a> · Actualizado el 21 de diciembre de 2026</p>
+<p>El método Sportia publica un pick solo si <b>los dos equipos lo respaldan en al menos 7 de sus últimos 11 partidos</b> en su escenario y en 4 de sus últimos 6, y si los datos lo ven al menos 5 puntos más probable que la cuota. Si falta uno de los cuatro filtros, no hay pick.</p>
+<div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Filtro</th><th>Qué miramos</th><th>Mínimo para publicar</th></tr></thead><tbody>
+<tr><td><b>1. Los últimos 11</b></td><td>Local en casa, visitante fuera</td><td>7 de 11 en los dos equipos</td></tr>
+<tr><td><b>2. La forma</b></td><td>Últimos 6 partidos de cada equipo</td><td>4 de 6 en los dos equipos</td></tr>
+<tr><td><b>3. Las medias</b></td><td>Temporada entera y últimos 6</td><td>El rival acompaña al pick</td></tr>
+<tr><td><b>4. La ventaja</b></td><td>Probabilidad de los datos frente a la de la cuota</td><td>5 puntos o más</td></tr></tbody></table></div>
+
+<h2>Los últimos 11, cada uno en su escenario</h2>
+<p>Miramos los <b>últimos 11 partidos del local en su estadio y los 11 del visitante fuera</b>. Un equipo que gana 8 de 11 en casa puede ganar 2 de 11 a domicilio, y mezclarlo todo esconde justo lo que importa.</p>
+<p>Los dos equipos tienen que cumplir el pick en al menos 7 de esos 11. Si el pick es «más de 2,5 goles», hacen falta 7 partidos con 3 goles o más en casa del local y otros 7 fuera del visitante.</p>
+
+<h2>La forma: 4 de los últimos 6</h2>
+<p>Los últimos 6 dicen si la tendencia sigue viva. Un 8 de 11 que viene de 1 de 6 es un equipo que ya ha cambiado: entrenador nuevo, lesiones o calendario. Pedimos al menos 4 de 6 a cada equipo.</p>
+
+<h2>Las medias: el rival tiene que acompañar</h2>
+<p>Comparamos las medias de goles, córners y tarjetas de la temporada entera y de los últimos 6. No basta con que un equipo marque mucho: si el pick es «marca el local», el visitante tiene que encajar <b>al menos 1 gol por partido de media</b>.</p>
+
+<h2>Sin 5 puntos de ventaja, no hay pick</h2>
+<p>Pasamos la cuota a probabilidad: una cuota de 1,80 equivale a un 55,6 %. Si los datos le dan al pick un 61 %, hay <b>5,4 puntos de ventaja</b> y se publica. Con un 58 %, no.</p>
+<p>Por eso hay días con pocos picks, o con ninguno. El máximo es 5 al día.</p>
+
+<h2>Cuotas, stake y unidades</h2>
+<p>Usamos siempre la cuota de <b>Winamax</b>; si no tiene el mercado, la de Codere o bwin. Publicamos picks entre <b>1,50 y 2,20</b>: por debajo de 1,35 no sale nada salvo excepción, porque un solo fallo borra varios aciertos.</p>
+<p>El stake va de <b>2/10 a 4/10</b> según la probabilidad que ven los datos, y 1 u = 100 €. Tras un fallo no se sube el stake para recuperar: el siguiente pick lleva el que le toca por sus datos.</p>
+<div class="box warn"><p><b>Ojo:</b> el método filtra partidos, no garantiza resultados. Hay picks que cumplen los cuatro filtros y fallan, y salen en el <a href="/historico/">histórico</a> igual que los aciertos.</p></div>
+
+<h2>De dónde salen los datos</h2>
+<p>Los partidos de las dos últimas temporadas salen de football-data.co.uk, y los resultados, córners y tarjetas, de ESPN. Cada día revisamos las 15 competiciones con más partidos de una lista de 32, también las secundarias, que es donde la cuota suele tardar más en ajustarse.</p>
+<p>Esto no es opinión. Es estadística. Los picks llegan cada día al <a href="/telegram/">canal de Telegram de Sportia</a> y se apuntan en el <a href="/historico/">histórico de pronósticos</a>.</p></div></main>
 <footer><div class="wrap"><div class="cols">
-<div><div class="brand"><img src="/assets/img/mark.png" alt="">SPORTIA</div><p style="margin-top:10px">Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo, xG y ataque contra defensa.</p></div>
-<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/guias/">Guías de apuestas</a><br><a href="/casino/">Casino online</a><br><a href="/autor/alejandro-ruiz/">Equipo editorial</a></div>
+<div><div class="brand"><img src="/assets/img/mark.png" alt="">SPORTIA</div><p style="margin-top:10px">Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo en su escenario, la forma de los últimos 6 y las medias de la temporada.</p></div>
+<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/guias/">Guías de apuestas</a><br><a href="/casino/">Casino online</a><br><a href="/telegram/">Canal de Telegram</a><br><a href="/sobre-sportia/">Sobre Sportia</a><br><a href="/autor/alejandro-ruiz/">Alejandro Ruiz, editor</a></div>
 <div><b>Legal</b><br><a href="/juego-responsable/">Juego responsable</a><br><a href="/aviso-legal/">Aviso legal</a><br><a href="/privacidad/">Privacidad y cookies</a></div>
 <div><b>Síguenos</b><br><a href="https://t.me/sportiapicks">Telegram</a><br><a href="https://instagram.com/sportiapicks">Instagram</a></div></div>
 <div class="rg"><span class="b18">+18</span><span>Contenido informativo para mayores de 18 años. Las apuestas conllevan riesgo de pérdida. Juega solo en operadores con licencia en España. Ayuda: <a href="https://www.juegoseguro.es">juegoseguro.es</a> · <a href="https://www.ordenacionjuego.es">ordenacionjuego.es</a></span></div>
