@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Descarga de football-data.co.uk los partidos de LaLiga (SP1) y Premier (E0) de esta temporada y la anterior
+"""Descarga de football-data.co.uk el calendario (fixtures.csv) y los partidos de LaLiga (SP1) y Premier (E0) de esta temporada y la anterior
 y los guarda recortados en data/ligas/<código>_<temporada>.csv para la tabla de los últimos 11 de los hubs.
 Uso: python3 src/fetch_ligas.py  (lo ejecuta cada día la tarea de las 12:27 antes de build.py)."""
 import csv, datetime as dt, io, os, sys, urllib.request
@@ -36,7 +36,20 @@ def main():
                 for r in rows:
                     w.writerow([r.get(k, "") for k in COLS])
             print(f"{c} {t}: {len(rows)} partidos")
-    sys.exit(1 if fallos == len(LIGAS) * 2 else 0)
+    # Calendario de próximos partidos (para las previas)
+    try:
+        raw = urllib.request.urlopen(urllib.request.Request("https://www.football-data.co.uk/fixtures.csv", headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read()
+        rows = [r for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace"))) if r.get("Div") in LIGAS]
+        with open(os.path.join(out, "fixtures.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["Div", "Date", "Time", "HomeTeam", "AwayTeam"])
+            for r in rows:
+                w.writerow([r.get(k, "") for k in ("Div", "Date", "Time", "HomeTeam", "AwayTeam")])
+        print(f"Calendario: {len(rows)} partidos")
+    except Exception as ex:
+        print(f"Calendario: no descargado ({ex})")
+        fallos += 1
+    sys.exit(1 if fallos == len(LIGAS) * 2 + 1 else 0)
 
 
 if __name__ == "__main__":
