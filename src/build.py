@@ -107,6 +107,11 @@ td{padding:10px 8px;border-bottom:1px solid #1c2160;vertical-align:top}
 .step .n{font-family:'Archivo Black';color:var(--lime);font-size:38px}
 .comps{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
 .comps img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}
+.byline{color:var(--lav);font-size:14px;margin:10px 0 0}.byline a{color:var(--lav);text-decoration:underline}
+.box{background:var(--navy2);border:2px solid #232a7a;border-left:6px solid var(--lime);border-radius:14px;padding:18px 20px;margin:22px 0}
+.box.warn{border-left-color:var(--pink)}.box p{margin:6px 0}
+.tbl{margin:18px 0}.tbl th{position:static}
+.faq h3{font-family:Inter,sans-serif;text-transform:none;font-size:18px;margin-top:22px}
 .chart{background:var(--navy2);border:2px solid #232a7a;border-radius:18px;padding:16px}
 footer{margin-top:72px;border-top:1px solid #1c2160;padding:36px 0;color:var(--lav);font-size:14px}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
@@ -166,6 +171,22 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Sportia Picks", 
        "logo": SITE + "/assets/img/mark.png", "sameAs": [TG, IG]}
 AUTHOR = {"@type": "Person", "@id": SITE + "/autor/alejandro-ruiz/#person", "name": "Alejandro Ruiz",
           "url": SITE + "/autor/alejandro-ruiz/", "worksFor": {"@id": SITE + "/#org"}}
+
+
+# Bio confirmada por Alejandro (21-12-2026). Sin la frase de exjugador de fútbol.
+AUTHOR_BIO = ("Lleva desde 2019 en el sector del juego online, en operador y en afiliación, "
+              "especializado en contenido y SEO para el mercado español.")
+
+
+def byline():
+    return (f'<p class="byline">Por <a href="/autor/alejandro-ruiz/">Alejandro Ruiz</a> · '
+            f'Actualizado el {fecha_larga(dt.date.today().isoformat())}</p>')
+
+
+def webpage(url, name):
+    return {"@type": "WebPage", "@id": f"{SITE}/{url}#webpage", "url": f"{SITE}/{url}", "name": name,
+            "inLanguage": "es-ES", "isPartOf": {"@id": SITE + "/#website"}, "author": {"@id": AUTHOR["@id"]},
+            "publisher": {"@id": SITE + "/#org"}, "dateModified": dt.date.today().isoformat()}
 
 
 def url_of(path):
@@ -232,8 +253,8 @@ def page(path, title, desc, body, canonical=None, crumbs=None, schema=None):
 <a class="btn" href="{TG}" target="_blank" rel="noopener">Telegram gratis</a></div></header>
 <main>{breadcrumbs(crumbs)}{body}</main>
 <footer><div class="wrap"><div class="cols">
-<div><div class="brand"><img src="{pre}assets/img/mark.png" alt="">SPORTIA</div><p style="margin-top:10px">Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo, xG y ataque contra defensa.</p></div>
-<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/guias/">Guías de apuestas</a><br><a href="/casino/">Casino online</a><br><a href="/autor/alejandro-ruiz/">Equipo editorial</a></div>
+<div><div class="brand"><img src="{pre}assets/img/mark.png" alt="">SPORTIA</div><p style="margin-top:10px">Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo en su escenario, la forma de los últimos 6 y las medias de la temporada.</p></div>
+<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/guias/">Guías de apuestas</a><br><a href="/casino/">Casino online</a><br><a href="/telegram/">Canal de Telegram</a><br><a href="/sobre-sportia/">Sobre Sportia</a><br><a href="/autor/alejandro-ruiz/">Alejandro Ruiz, editor</a></div>
 <div><b>Legal</b><br><a href="/juego-responsable/">Juego responsable</a><br><a href="/aviso-legal/">Aviso legal</a><br><a href="/privacidad/">Privacidad y cookies</a></div>
 <div><b>Síguenos</b><br><a href="{TG}">Telegram</a><br><a href="{IG}">Instagram</a></div></div>
 <div class="rg"><span class="b18">+18</span><span>Contenido informativo para mayores de 18 años. Las apuestas conllevan riesgo de pérdida. Juega solo en operadores con licencia en España. Ayuda: <a href="https://www.juegoseguro.es">juegoseguro.es</a> · <a href="https://www.ordenacionjuego.es">ordenacionjuego.es</a></span></div>
@@ -298,53 +319,149 @@ def build():
     comps = "".join(f'<img src="/assets/img/lg/{LOGO[k]}.png" alt="{k}" title="{k}">' for k in HOME_COMPS)
     hoy = s["pendientes"]
     page("index.html", "Sportia Picks · Pronósticos de fútbol con datos",
-         "Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo, xG y ataque contra defensa. Histórico público con todos los aciertos y fallos.",
+         "Pronósticos de fútbol con datos: los últimos 11 partidos de cada equipo en su escenario, la forma reciente y las medias. Histórico público con aciertos y fallos.",
          f"""<section class="hero"><div class="wrap"><h1>Pronósticos de fútbol<br><span class="accent">con datos</span>, no con el corazón</h1>
-<p>Analizamos los <b>últimos 11 partidos</b> de cada equipo, los goles esperados (xG) y el cruce entre ataque y defensa. Y lo publicamos todo: aciertos y fallos.</p>
+<p>Analizamos los <b>últimos 11 partidos</b> de cada equipo en su escenario, la forma de los últimos 6 y las medias de la temporada. Y lo publicamos todo: aciertos y fallos.</p>
 <a class="btn" href="{TG}" target="_blank" rel="noopener">Recibe los picks gratis en Telegram</a>
 <div class="comps">{comps}</div>{kpis(s)}</div></section>
 <div class="wrap"><h2>Pronósticos <span class="accent">en juego</span></h2>
 {pick_cards(hoy, '/') if hoy else '<p>Hoy todavía no hay pronósticos publicados. Llegan cada día al <a href="' + TG + '">canal de Telegram</a>.</p>'}
 <h2>Últimos <span class="accent">resultados</span></h2>{pick_cards(done, '/', 9)}
 <p style="margin-top:18px"><a class="btn" href="/historico/">Ver el histórico completo</a></p>
+<p style="margin-top:26px"><a href="/metodo/">Cómo funciona el método Sportia</a> · <a href="/telegram/">Qué recibes en el canal de Telegram</a></p>
 <h2>El método <span class="accent">Sportia</span></h2>
-<div class="steps"><div class="step"><div class="n">01</div><h3>Los últimos 11</h3><p>Cada equipo, en el mismo escenario: sus últimos 11 partidos en casa o fuera.</p></div>
-<div class="step"><div class="n">02</div><h3>Lo que mereció</h3><p>Los goles esperados (xG) separan la suerte del rendimiento real.</p></div>
-<div class="step"><div class="n">03</div><h3>Ataque contra defensa</h3><p>Lo que genera uno frente a lo que concede el otro.</p></div>
-<div class="step"><div class="n">04</div><h3>Sin ventaja, no hay pick</h3><p>Si los números no dan una ventaja clara, el partido no se toca.</p></div></div></div>""", canonical="")
+<div class="steps"><div class="step"><div class="n">01</div><h3>Los últimos 11</h3><p>Cada equipo en su escenario: el local en casa y el visitante fuera. Los dos tienen que cumplir el pick en al menos 7 de 11.</p></div>
+<div class="step"><div class="n">02</div><h3>La forma</h3><p>Los últimos 6 partidos confirman que la tendencia sigue viva: al menos 4 de 6.</p></div>
+<div class="step"><div class="n">03</div><h3>Las medias</h3><p>Temporada entera y últimos 6. El rival tiene que acompañar: si el pick es «marca», el otro encaja al menos 1 gol de media.</p></div>
+<div class="step"><div class="n">04</div><h3>Sin ventaja, no hay pick</h3><p>Los datos tienen que ver el pick al menos 5 puntos más probable que la cuota. Si no, el partido no se toca.</p></div></div></div></div>""", canonical="")
 
     trs = "".join(f"""<tr data-e="{r['estado'] or 'pendiente'}"><td>{r['fecha'][8:]}/{r['fecha'][5:7]}/{r['fecha'][2:4]}</td><td>{comp_logo(r['competicion'], '/').replace('<img', '<img style="width:20px;height:20px;background:#fff;border-radius:5px;padding:2px;vertical-align:middle;margin-right:6px"')}{e(r['competicion'])}</td>
 <td><b>{e(r['partido'])}</b>{('<br><span style="color:#A9B1E6">' + e(r['marcador']) + '</span>') if r.get('marcador') else ''}</td><td>{e(r['txt'])}</td><td>{fnum(r['cuota_f'])}</td><td>{int(r['stake_f'])}</td>
 <td>{ {'acierto': '<span class="tag ok">Acierto</span>', 'fallo': '<span class="tag ko">Fallo</span>'}.get(r['estado'], '<span class="tag pe">Pendiente</span>') }</td>
 <td class="{'pos' if r['u'] >= 0 else 'neg'}">{fnum(r['u'], sign=True) if r['estado'] in ('acierto', 'fallo') else '—'}</td></tr>""" for r in rows)
-    page("historico/index.html", "Histórico de pronósticos · Sportia Picks",
-         "Todos los pronósticos de Sportia Picks con su resultado, cuota, stake y unidades. Transparencia total: aciertos y fallos.",
-         f"""<div class="wrap"><h1 style="margin-top:20px">Histórico <span class="accent">completo</span></h1>
-<p style="color:#dfe3ff;max-width:720px;margin-top:12px">Todos los pronósticos publicados, sin borrar ninguno. Unidades: 1 u = 100 €. Beneficio = stake × (cuota − 1) si acierta; −stake si falla. Actualizado el {fecha_larga(dt.date.today().isoformat())}.</p>
-{kpis(s)}<h2>Evolución</h2>{chart(s['curve'])}
+    # ---------- Histórico ----------
+    by_comp = {}
+    for r in done:
+        c = by_comp.setdefault(r["competicion"], {"n": 0, "ok": 0, "u": 0.0, "st": 0.0})
+        c["n"] += 1; c["ok"] += r["estado"] == "acierto"; c["u"] += r["u"]; c["st"] += r["stake_f"]
+    comp_rows = "".join(f"""<tr><td>{e(k)}</td><td>{v['n']}</td><td>{v['ok']} de {v['n']}</td><td class="{'pos' if v['u'] >= 0 else 'neg'}">{fnum(v['u'], sign=True)} u</td><td>{fnum(v['u'] / v['st'] * 100 if v['st'] else 0, 1, True)} %</td></tr>"""
+                        for k, v in sorted(by_comp.items(), key=lambda kv: (-kv[1]['n'], kv[0])))
+    desde = fecha_larga(min(r["fecha"] for r in done)) if done else ""
+    page("historico/index.html", "Histórico de pronósticos: aciertos y fallos | Sportia",
+         f"Histórico de pronósticos de Sportia: {s['picks']} picks resueltos, {fnum(s['units'], sign=True)} u y yield del {fnum(s['yield'], 1, True)} %. Cada pick con cuota, stake y resultado, sin borrar fallos.",
+         f"""<div class="wrap"><h1 style="margin-top:20px">Histórico <span class="accent">de pronósticos</span></h1>
+{byline()}
+<p style="color:#dfe3ff;max-width:760px;margin-top:14px">En el histórico de pronósticos de Sportia van <b>{s['picks']} picks resueltos desde el {desde}: {s['aciertos']} aciertos y {s['picks'] - s['aciertos']} fallos</b>. Cada uno con su cuota, su stake y las unidades que ganó o perdió, sin borrar ninguno.</p>
+{kpis(s)}<h2>Evolución del beneficio</h2>{chart(s['curve'])}
+<h2>Rendimiento por competición</h2>
+<div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Competición</th><th>Picks</th><th>Aciertos</th><th>Unidades</th><th>Yield</th></tr></thead><tbody>{comp_rows}</tbody></table></div>
+<p style="color:#dfe3ff;max-width:760px">Con tan pocos picks por competición, una tabla así cambia mucho con cada resultado. La miramos de verdad a partir de unos 50 picks.</p>
 <h2>Todos los picks</h2><div class="filters"><button class="on" data-f="all">Todos</button><button data-f="acierto">Aciertos</button><button data-f="fallo">Fallos</button><button data-f="pendiente">Pendientes</button></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Fecha</th><th>Competición</th><th>Partido</th><th>Pick</th><th>Cuota</th><th>Stake</th><th>Estado</th><th>Unidades</th></tr></thead><tbody>{trs}</tbody></table></div></div>
-<script>document.querySelectorAll('.filters button').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.filters button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('tbody tr').forEach(function(t){{t.style.display=(f==='all'||t.dataset.e===f)?'':'none'}})}}}})</script>""", crumbs=[("Histórico", "/historico/")])
+<div style="overflow-x:auto"><table id="picks"><thead><tr><th>Fecha</th><th>Competición</th><th>Partido</th><th>Pick</th><th>Cuota</th><th>Stake</th><th>Estado</th><th>Unidades</th></tr></thead><tbody>{trs}</tbody></table></div>
+<div class="prose"><h2>Cómo contamos cada pick</h2>
+<p>Las cuentas son en unidades: <b>1 u = 100 €</b>. Si el pick acierta, suma stake × (cuota − 1); si falla, resta el stake entero. Un stake 3/10 a cuota 1,88 que acierta suma <b>+2,64 u</b>; si falla, <b>−3,00 u</b>.</p>
+<p>La cuota es la de <b>Winamax</b> en el momento de publicar el pick, o la de Codere o bwin si Winamax no tiene ese mercado. Solo entra en el histórico lo que se publica en el <a href="/telegram/">canal de Telegram</a>, y el resultado se marca cuando acaba el partido.</p>
+<p>Los criterios para elegir cada pick están en <a href="/metodo/">el método Sportia</a>. Cuando los datos fallan, no nos escondemos: el fallo se apunta aquí igual que un acierto.</p></div></div>
+<script>document.querySelectorAll('.filters button').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.filters button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('#picks tbody tr').forEach(function(t){{t.style.display=(f==='all'||t.dataset.e===f)?'':'none'}})}}}})</script>""",
+         crumbs=[("Histórico", "/historico/")], schema=[webpage("historico/", "Histórico de pronósticos")])
 
-    page("metodo/index.html", "El método Sportia · Cómo analizamos cada partido",
-         "Así analizamos los partidos en Sportia: los últimos 11 partidos de cada equipo, goles esperados (xG), ataque contra defensa y una regla de oro: sin ventaja no hay pronóstico.",
+    # ---------- Método ----------
+    page("metodo/index.html", "Método Sportia: cómo analizamos cada partido",
+         "El método Sportia: últimos 11 partidos de cada equipo en su escenario (7 de 11), forma de los últimos 6 (4 de 6), medias y 5 puntos de ventaja sobre la cuota.",
          f"""<div class="wrap prose"><h1 style="margin-top:20px">El método <span class="accent">Sportia</span></h1>
-<p>En Sportia no hay corazonadas. Cada pronóstico sale de un proceso fijo que aplicamos a todos los partidos, de cualquier competición.</p>
-<h2>01 · Los últimos 11</h2><p>Analizamos los <b>últimos 11 partidos</b> de cada equipo <b>en el mismo escenario</b>: los del local en su estadio y los del visitante fuera de casa. Once partidos son suficientes para ver una tendencia y lo bastante recientes para que reflejen el equipo de hoy, no el de hace seis meses.</p>
-<h2>02 · Lo que mereció (xG)</h2><p>El marcador engaña. Un 1-0 con 0,4 goles esperados no es lo mismo que con 2,5. Usamos el <b>xG</b> (goles esperados) para detectar equipos que rinden mejor —o peor— de lo que dicen sus resultados.</p>
-<h2>03 · Ataque contra defensa</h2><p>Cruzamos lo que genera un equipo con lo que concede su rival: goles, ocasiones, córners y tarjetas. Ahí aparecen los partidos de muchos goles, los de portería a cero y los que se juegan con el freno de mano.</p>
-<h2>04 · El precio justo</h2><p>Comparamos nuestra probabilidad con la de las casas de referencia del mercado. Solo publicamos un pick cuando la cuota disponible está a la altura de lo que dicen los datos.</p>
-<h2>05 · Sin ventaja, no hay pick</h2><p>Si los números no dan una ventaja clara, el partido no se toca. Hay días con pocos pronósticos, o ninguno: también es parte del método.</p>
-<h2>Gestión del stake</h2><p>Cada pick lleva un <b>stake del 1 al 10</b> según la confianza. Llevamos la contabilidad en unidades y la publicamos entera en el <a href="/historico/">histórico</a>.</p>
-<p><a class="btn" href="{TG}">Recibe los picks en Telegram</a></p></div>""", crumbs=[("Método", "/metodo/")])
+{byline()}
+<p>El método Sportia publica un pick solo si <b>los dos equipos lo respaldan en al menos 7 de sus últimos 11 partidos</b> en su escenario y en 4 de sus últimos 6, y si los datos lo ven al menos 5 puntos más probable que la cuota. Si falta uno de los cuatro filtros, no hay pick.</p>
+<div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Filtro</th><th>Qué miramos</th><th>Mínimo para publicar</th></tr></thead><tbody>
+<tr><td><b>1. Los últimos 11</b></td><td>Local en casa, visitante fuera</td><td>7 de 11 en los dos equipos</td></tr>
+<tr><td><b>2. La forma</b></td><td>Últimos 6 partidos de cada equipo</td><td>4 de 6 en los dos equipos</td></tr>
+<tr><td><b>3. Las medias</b></td><td>Temporada entera y últimos 6</td><td>El rival acompaña al pick</td></tr>
+<tr><td><b>4. La ventaja</b></td><td>Probabilidad de los datos frente a la de la cuota</td><td>5 puntos o más</td></tr></tbody></table></div>
 
-    page("autor/alejandro-ruiz/index.html", "Alejandro Ruiz · Editor de Sportia Picks",
-         "Alejandro Ruiz, editor de Sportia Picks. Más de siete años en el sector del iGaming, especializado en contenido y análisis de fútbol.",
-         """<div class="wrap prose"><h1 style="margin-top:20px">Alejandro <span class="accent">Ruiz</span></h1>
-<p><b>Editor y redactor de Sportia Picks.</b></p>
-<p>Alejandro lleva desde 2019 trabajando en el sector del juego online, tanto en operador como en afiliación, especializado en contenido y SEO para el mercado español. Exjugador de fútbol en categorías semiprofesionales, supervisa la metodología de Sportia y revisa los análisis antes de su publicación.</p>
-<p>En Sportia se encarga de que cada pronóstico siga el método (últimos 11 partidos, xG y ataque contra defensa) y de que el histórico sea completo y verificable.</p>
-<p>Contacto: <a href="https://t.me/sportia_contacto">@sportia_contacto</a> en Telegram.</p></div>""", crumbs=[("Autor", "/autor/alejandro-ruiz/")], schema=[dict(AUTHOR, jobTitle="Editor", description="Editor y redactor de Sportia Picks.")])
+<h2>Los últimos 11, cada uno en su escenario</h2>
+<p>Miramos los <b>últimos 11 partidos del local en su estadio y los 11 del visitante fuera</b>. Un equipo que gana 8 de 11 en casa puede ganar 2 de 11 a domicilio, y mezclarlo todo esconde justo lo que importa.</p>
+<p>Los dos equipos tienen que cumplir el pick en al menos 7 de esos 11. Si el pick es «más de 2,5 goles», hacen falta 7 partidos con 3 goles o más en casa del local y otros 7 fuera del visitante.</p>
+
+<h2>La forma: 4 de los últimos 6</h2>
+<p>Los últimos 6 dicen si la tendencia sigue viva. Un 8 de 11 que viene de 1 de 6 es un equipo que ya ha cambiado: entrenador nuevo, lesiones o calendario. Pedimos al menos 4 de 6 a cada equipo.</p>
+
+<h2>Las medias: el rival tiene que acompañar</h2>
+<p>Comparamos las medias de goles, córners y tarjetas de la temporada entera y de los últimos 6. No basta con que un equipo marque mucho: si el pick es «marca el local», el visitante tiene que encajar <b>al menos 1 gol por partido de media</b>.</p>
+
+<h2>Sin 5 puntos de ventaja, no hay pick</h2>
+<p>Pasamos la cuota a probabilidad: una cuota de 1,80 equivale a un 55,6 %. Si los datos le dan al pick un 61 %, hay <b>5,4 puntos de ventaja</b> y se publica. Con un 58 %, no.</p>
+<p>Por eso hay días con pocos picks, o con ninguno. El máximo es 5 al día.</p>
+
+<h2>Cuotas, stake y unidades</h2>
+<p>Usamos siempre la cuota de <b>Winamax</b>; si no tiene el mercado, la de Codere o bwin. Publicamos picks entre <b>1,50 y 2,20</b>: por debajo de 1,35 no sale nada salvo excepción, porque un solo fallo borra varios aciertos.</p>
+<p>El stake va de <b>2/10 a 4/10</b> según la probabilidad que ven los datos, y 1 u = 100 €. Tras un fallo no se sube el stake para recuperar: el siguiente pick lleva el que le toca por sus datos.</p>
+<div class="box warn"><p><b>Ojo:</b> el método filtra partidos, no garantiza resultados. Hay picks que cumplen los cuatro filtros y fallan, y salen en el <a href="/historico/">histórico</a> igual que los aciertos.</p></div>
+
+<h2>De dónde salen los datos</h2>
+<p>Los partidos de las dos últimas temporadas salen de football-data.co.uk, y los resultados, córners y tarjetas, de ESPN. Cada día revisamos las 15 competiciones con más partidos de una lista de 32, también las secundarias, que es donde la cuota suele tardar más en ajustarse.</p>
+<p>Esto no es opinión. Es estadística. Los picks llegan cada día al <a href="/telegram/">canal de Telegram de Sportia</a> y se apuntan en el <a href="/historico/">histórico de pronósticos</a>.</p></div>""",
+         crumbs=[("Método", "/metodo/")], schema=[webpage("metodo/", "El método Sportia")])
+
+    # ---------- Telegram ----------
+    tg_faq = [("¿El canal de Telegram es gratis?", "Sí. Los picks, los resultados y el balance se publican gratis en el canal."),
+              ("¿Cuántos picks hay al día?", "Como máximo 5. Si ningún partido pasa los filtros del método, ese día no hay pick."),
+              ("¿Qué cuota se publica?", "La de Winamax en el momento de publicar; si no tiene el mercado, la de Codere o bwin."),
+              ("¿Se borran los fallos?", "No. Cada resultado se publica en respuesta a su pick y se apunta en el histórico de la web.")]
+    page("telegram/index.html", "Canal de Telegram de pronósticos gratis | Sportia",
+         f"Canal de Telegram de pronósticos gratis: hasta 5 picks al día con datos, resultados de cada pick y balance. {s['picks']} picks resueltos y {fnum(s['units'], sign=True)} u en el histórico.",
+         f"""<div class="wrap prose"><h1 style="margin-top:20px">Canal de Telegram de <span class="accent">pronósticos gratis</span></h1>
+{byline()}
+<p>El canal de Telegram de Sportia publica <b>gratis hasta 5 pronósticos de fútbol al día</b>, con su cuota y su stake, y el resultado de cada uno en cuanto acaba el partido. Llevamos {s['picks']} picks resueltos y <b class="{'pos' if s['units'] >= 0 else 'neg'}">{fnum(s['units'], sign=True)} u</b>.</p>
+<p><a class="btn" href="{TG}" target="_blank" rel="noopener">Entrar en t.me/sportiapicks</a></p>
+<h2>Qué llega al canal cada día</h2>
+<div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Cuándo</th><th>Qué</th></tr></thead><tbody>
+<tr><td>Por la mañana</td><td>Los buenos días, con el balance del día anterior</td></tr>
+<tr><td>12:30 h (hora peninsular)</td><td>Los picks del día: partido, mercado, cuota y stake</td></tr>
+<tr><td>Al acabar cada partido</td><td>✅ ACIERTO o ❌ FALLO, con el marcador y las unidades, en respuesta al pick</td></tr></tbody></table></div>
+<p>Los picks de la mañana pasan antes por los filtros del <a href="/metodo/">método Sportia</a>: últimos 11, últimos 6, medias y 5 puntos de ventaja sobre la cuota.</p>
+<h2>Un pick, tal como sale en el canal</h2>
+<p>Cada pick dice el partido, el mercado, la cuota de Winamax y el stake sobre 10. Lo que pasa después también se publica: estos son los últimos resultados.</p>
+</div><div class="wrap">{pick_cards(done, '/', 3)}</div><div class="wrap prose">
+<p>Todo lo que sale en el canal queda en el <a href="/historico/">histórico de pronósticos</a>, aciertos y fallos.</p>
+<h2>Preguntas frecuentes</h2><div class="faq">{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in tg_faq)}</div>
+<p>Para cualquier otra duda, escribe a <a href="https://t.me/sportia_contacto">@sportia_contacto</a> en Telegram.</p></div>""",
+         crumbs=[("Telegram", "/telegram/")],
+         schema=[webpage("telegram/", "Canal de Telegram de pronósticos gratis"),
+                 {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in tg_faq]}])
+
+    # ---------- Sobre Sportia ----------
+    page("sobre-sportia/index.html", "Sobre Sportia Picks: quiénes somos y cómo trabajamos",
+         "Sportia Picks es un proyecto independiente de pronósticos de fútbol con datos. El equipo que está detrás, cómo trabajamos, cómo se financia y cómo contactar.",
+         f"""<div class="wrap prose"><h1 style="margin-top:20px">Sobre <span class="accent">Sportia Picks</span></h1>
+{byline()}
+<p>Sportia Picks es un proyecto independiente de pronósticos de fútbol que <b>elige cada pick con datos y publica todos los resultados</b>, aciertos y fallos. Detrás hay un equipo pequeño que analiza, revisa y publica cada pick, con <a href="/autor/alejandro-ruiz/">Alejandro Ruiz</a> como editor.</p>
+<div class="box"><p><b>Los datos no mienten. Nosotros tampoco.</b></p></div>
+<h2>Por qué existe</h2>
+<p>Hay canales de pronósticos que enseñan los aciertos y borran los fallos. Sportia hace lo contrario: cada pick sale con su cuota y su stake, y su resultado se publica en respuesta al pick y en el <a href="/historico/">histórico</a>.</p>
+<h2>Cómo trabajamos</h2>
+<p>Un sistema revisa cada mañana los partidos de 15 competiciones y propone los que pasan los filtros del <a href="/metodo/">método</a>. El equipo revisa cada propuesta y solo se publica lo que aprueba. Si un pick no se publica, no entra en el histórico.</p>
+<h2>Dónde estamos</h2>
+<p>Los picks se publican en el <a href="/telegram/">canal de Telegram</a>. En <a href="{IG}">Instagram</a> solo hay fútbol y datos, sin cuotas ni apuestas. Esta web reúne el método, el histórico, las guías y las previas.</p>
+<h2>Cómo se financia</h2>
+<p>Sportia se financiará con enlaces de afiliación a casas de apuestas y casinos con licencia en España. Cuando los haya, irán marcados y la página lo avisará. El pick nunca depende de la casa: si otra paga más, se dice.</p>
+<h2>Contacto</h2>
+<p>Escríbenos a <a href="https://t.me/sportia_contacto">@sportia_contacto</a> en Telegram.</p>
+<p>Sportia es solo para mayores de 18 años. Si el juego deja de ser un entretenimiento, lee nuestra página de <a href="/juego-responsable/">juego responsable</a>.</p></div>""",
+         crumbs=[("Sobre Sportia", "/sobre-sportia/")],
+         schema=[{"@type": "AboutPage", "@id": SITE + "/sobre-sportia/#webpage", "url": SITE + "/sobre-sportia/", "name": "Sobre Sportia Picks",
+                  "about": {"@id": SITE + "/#org"}, "inLanguage": "es-ES"}])
+
+    # ---------- Autor ----------
+    page("autor/alejandro-ruiz/index.html", "Alejandro Ruiz, editor de Sportia Picks",
+         "Alejandro Ruiz, editor de Sportia Picks. Coordina al equipo que revisa cada pronóstico y se encarga de que el histórico sea completo y verificable.",
+         f"""<div class="wrap prose"><h1 style="margin-top:20px">Alejandro <span class="accent">Ruiz</span></h1>
+<p><b>Editor de Sportia Picks.</b> {e(AUTHOR_BIO)}</p>
+<h2>Qué hace en Sportia</h2>
+<p>Coordina al equipo de Sportia, que revisa cada pick que propone el sistema y decide cuáles se publican: solo salen los que pasan los cuatro filtros del <a href="/metodo/">método Sportia</a>. También firma las guías y las previas de esta web.</p>
+<p>Se encarga de que el <a href="/historico/">histórico de pronósticos</a> esté completo: hoy son {s['picks']} picks resueltos, con {s['aciertos']} aciertos y {s['picks'] - s['aciertos']} fallos.</p>
+<h2>Contacto</h2><p><a href="https://t.me/sportia_contacto">@sportia_contacto</a> en Telegram.</p></div>""",
+         crumbs=[("Sobre Sportia", "/sobre-sportia/"), ("Alejandro Ruiz", "/autor/alejandro-ruiz/")],
+         schema=[dict(AUTHOR, jobTitle="Editor de Sportia Picks", description=AUTHOR_BIO),
+                 {"@type": "ProfilePage", "url": SITE + "/autor/alejandro-ruiz/", "mainEntity": {"@id": AUTHOR["@id"]}}])
 
     page("pronosticos/index.html", "Pronósticos de fútbol para hoy · Sportia Picks",
          "Pronósticos de fútbol para hoy con datos: LaLiga, Premier League, Serie A, Champions, Copa del Rey y más. Análisis de los últimos 11 partidos de cada equipo.",
@@ -400,7 +517,7 @@ def build():
 
     # SEO
     # Sitemap: solo páginas de contenido. Las legales no entran (arquitectura) y /casino/ entrará cuando tenga contenido.
-    urls = ["", "historico/", "metodo/", "pronosticos/", "casas-de-apuestas/", "guias/", "autor/alejandro-ruiz/"]
+    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/", "casas-de-apuestas/", "guias/", "autor/alejandro-ruiz/"]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{dt.date.today().isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
