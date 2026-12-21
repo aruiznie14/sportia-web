@@ -309,3 +309,142 @@ def guias(rows, done, s, fnum, e, fecha_larga):
 <p>El <a href="/metodo/">método Sportia</a> no usa el xG en sus filtros: trabaja con <b>goles, córners y tarjetas reales</b> de los últimos 11 partidos de cada equipo en su escenario, la forma de los últimos 6 y las medias de la temporada. Para mercados como <a href="/guias/mas-menos-goles/">más/menos goles</a>, lo que se cobra es el marcador, no el xG.</p>
 <p>Eso sí, el xG es un buen complemento si quieres revisar un pick por tu cuenta: si un equipo lleva semanas marcando mucho más de lo que genera, es una señal para ir con cuidado.</p>"""))
     return out
+
+
+# ---------------- Ampliaciones con datos que se recalculan cada día ----------------
+def _antes_de_sportia(body, extra):
+    """Mete `extra` justo antes de la última sección (la de «cómo lo usamos en Sportia»)."""
+    i = body.rfind("<h2>")
+    return body[:i] + extra + body[i:]
+
+
+def ampliar(out, ligas, s, done, fnum, e, fecha_larga):
+    """ligas: {nombre: partidos} (hubs.partidos). Añade secciones y FAQ a las guías ya creadas."""
+    import contenido as C
+    import datetime as dt
+    hoy = dt.date.today()
+    g = {x["slug"]: x for x in out}
+    st = {n: C.temporadas(ms, hoy) for n, ms in ligas.items() if ms}
+    st = {n: v for n, v in st.items() if v[0]}
+    pc = lambda v: f"{fnum(v, 1)} %"
+    temp = C.nombre_temporada(next(iter(st.values()))[2]) if st else ""
+
+    # ---- Gestión del bank ----
+    b = g.get("gestion-del-bank")
+    if b:
+        kelly = (1.80 * 0.61 - 1) / 0.80 * 100
+        x = f"""<h2>Tres formas de gestionar el bank: fija, porcentual y Kelly</h2>
+<p>Hay tres sistemas habituales. Cambian en <b>cómo se calcula lo que apuestas</b> en cada pick; las reglas de arriba valen para los tres.</p>
+{_tabla(["Sistema", "Cómo funciona", "A favor", "En contra"],
+        [["Stake fijo", "La unidad vale siempre lo mismo, pase lo que pase", "Muy fácil de seguir", "No se adapta: en una mala racha arriesgas lo mismo con menos bank"],
+         ["Porcentual", "La unidad es un % del bank y se recalcula cada mes", "Se encoge sola cuando el bank baja", "Hay que recalcular y apuntarlo"],
+         ["Criterio de Kelly", "Apuestas un % según la ventaja sobre la cuota", "En teoría, el que más hace crecer el bank", "Exige saber la probabilidad real y pide stakes muy altos"]])}
+<p>Kelly se calcula así: (cuota × probabilidad − 1) / (cuota − 1). Con una cuota de 1,80 y un 61 % de probabilidad, sale un <b>{fnum(kelly, 1)} % del bank</b> en una sola apuesta. Es demasiado: si la probabilidad estaba mal calculada por poco, el bank sufre mucho.</p>
+<p>Por eso quien usa Kelly apuesta solo una fracción, como un cuarto (aquí, un {fnum(kelly / 4, 1)} %). Para la mayoría, el sistema <b>porcentual del 1-2 %</b> es el más sensato: es simple y protege el bank sin pensar.</p>
+"""
+        if s["picks"]:
+            fin, caida = C.bank_simulado(s, fnum)
+            desde = fecha_larga(min(r["fecha"] for r in done))
+            x += f"""<h2>El bank de Sportia, en números</h2>
+<p>Si hubieras seguido todos los picks de Sportia desde el {desde} con un bank de <b>100 u</b> (unidades del 1 %), hoy tendrías <b class="{'pos' if fin >= 100 else 'neg'}">{fnum(fin)} u</b>. {f"La mayor caída desde un máximo, al cierre de cada día, ha sido de {fnum(caida)} u." if caida > 0 else "De momento, ningún día ha cerrado por debajo del máximo anterior: las rachas malas llegarán, y para eso está el bank."}</p>
+<p>Este dato se actualiza cada día con el <a href="/historico/">histórico</a>. Con {s['picks']} picks resueltos todavía es una muestra corta: lo importante no es el número de hoy, sino que el bank aguante cuando lleguen las rachas malas.</p>
+"""
+        x += f"""<h2>Qué hacer en una mala racha</h2>
+<p>Lo primero es <b>no cambiar nada en caliente</b>: ni subir el stake ni buscar partidos para recuperar. Lo segundo, tener decidido de antemano cuándo parar.</p>
+<ul><li><b>Pon un límite de pérdida mensual</b>, por ejemplo el 20 % del bank. Si lo tocas, paras hasta el mes siguiente.</li>
+<li><b>Revisa el registro</b>: si los fallos están dentro de lo normal para esas cuotas, el plan sigue; si has roto alguna regla, el problema no son los picks.</li>
+<li><b>Usa los límites de depósito</b> de tu casa de apuestas. Todas las casas con licencia en España están obligadas a ofrecerlos.</li></ul>
+<p>Si la racha te afecta fuera de las apuestas, para. Puedes pedir la autoprohibición en el Registro General de Interdicciones de Acceso al Juego (RGIAJ) desde <a href="https://www.ordenacionjuego.es">ordenacionjuego.es</a>.</p>
+
+<h2>Cómo apuntar tus apuestas</h2>
+<p>Basta una hoja de cálculo con <b>siete columnas</b>: fecha, partido, mercado, cuota, stake, resultado y unidades. Es lo mismo que publicamos en nuestro histórico.</p>
+<p>Con eso ya puedes calcular lo único que importa a largo plazo: el <b>yield</b>, que es el beneficio dividido entre todo lo apostado. Un 60 % de acierto puede dar pérdidas si las cuotas son bajas; el yield no engaña.</p>
+"""
+        b["body"] = _antes_de_sportia(b["body"], x)
+        b["faq"].append(("¿Qué es el criterio de Kelly?", "Una fórmula que calcula qué porcentaje del bank apostar según la ventaja sobre la cuota: (cuota × probabilidad − 1) / (cuota − 1). Suele dar stakes muy altos, por eso se usa una fracción."))
+        b["faq"].append(("¿Qué hago si llevo varios fallos seguidos?", "No subas el stake. Comprueba que has seguido tus reglas y respeta tu límite de pérdida mensual. Si lo has tocado, para hasta el mes siguiente."))
+
+    # ---- Stake ----
+    sk = g.get("que-es-el-stake")
+    if sk:
+        x = f"""<h2>Stake y cuota: el acierto que necesitas para no perder</h2>
+<p>El stake dice cuánto arriesgas; la cuota, cuántas veces tienes que acertar para no perder. Por eso <b>a cuotas bajas un stake alto castiga mucho cada fallo</b>:</p>
+{_tabla(["Cuota", "Acierto necesario", "Con stake 4: un acierto suma", "Un fallo resta"],
+        [[fnum(c), f"{fnum(100 / c, 1)} %", f'<span class="pos">{fnum(4 * (c - 1), sign=True)} u</span>', '<span class="neg">−4,00 u</span>'] for c in (1.35, 1.50, 1.80, 2.00, 2.20)])}
+<p>A cuota 1,35, un fallo con stake 4 se come casi tres aciertos. Es una de las razones por las que no publicamos cuotas de 1,35 o menos salvo excepción.</p>
+
+<h2>Stake fijo o variable</h2>
+<p>Con <b>stake fijo</b> todos los picks llevan lo mismo, por ejemplo 2 u. Es lo más simple y evita errores, pero trata igual un pick muy claro que uno justo.</p>
+<p>Con <b>stake variable</b>, como el de Sportia, cada pick lleva más o menos según lo que dicen los datos. Solo funciona si la escala es corta y el criterio no cambia con el humor del día.</p>
+"""
+        sk["body"] = _antes_de_sportia(sk["body"], x)
+        sk["faq"].append(("¿Qué diferencia hay entre stake y unidad?", "La unidad es cuánto dinero vale 1 u (en Sportia, 100 €). El stake es cuántas unidades lleva un pick concreto: stake 3/10 son 3 unidades."))
+
+    # ---- Ambos marcan ----
+    am = g.get("ambos-marcan")
+    if am and st:
+        filas = []
+        for n, (a, p, d) in st.items():
+            eq = C.equipos_temporada(ligas[n], d)
+            top = max(eq.items(), key=lambda kv: (kv[1]["btts"] / kv[1]["n"], kv[0])) if eq else None
+            low = min(eq.items(), key=lambda kv: (kv[1]["btts"] / kv[1]["n"], kv[0])) if eq else None
+            filas.append([f"<b>{e(n)}</b>", pc(a["btts"]), pc(p["btts"]) if p else "—",
+                          f'{e(top[0])} ({top[1]["btts"]} de {top[1]["n"]})' if top else "—", f'{e(low[0])} ({low[1]["btts"]} de {low[1]["n"]})' if low else "—"])
+        x = f"""<h2>Ambos marcan en LaLiga y la Premier esta temporada</h2>
+<p>Este es el porcentaje de partidos con gol de los dos equipos en la temporada {temp}, comparado con la anterior, y los equipos que más y menos lo dan en sus partidos. Se actualiza cada día.</p>
+{_tabla(["Liga", temp, "Temporada pasada", "Más «sí»", "Más «no»"], filas)}
+<p>La media de la liga es solo el punto de partida. Para un pick hace falta que los dos equipos del partido estén muy por encima (para el «sí») o muy por debajo (para el «no») en su escenario.</p>
+
+<h2>Variantes de ambos marcan</h2>
+<p>Las casas ofrecen combinaciones del mercado que pagan más porque piden más:</p>
+{_tabla(["Variante", "Se cobra si…"],
+        [["Ambos marcan y más de 2,5", "Marcan los dos y hay 3 goles o más: un 1-1 no vale"],
+         ["Ambos marcan y gana el local", "Marcan los dos y gana el local: 2-1, 3-1, 3-2…"],
+         ["Ambos marcan en la primera parte", "Los dos marcan antes del descanso"],
+         ["Ambos marcan en las dos partes", "Los dos marcan en la primera y también en la segunda"]])}
+<p>Cada condición extra sube la cuota y baja la probabilidad. Solo merece la pena si los datos respaldan las dos condiciones por separado.</p>
+"""
+        am["body"] = _antes_de_sportia(am["body"], x)
+
+    # ---- Más/menos goles ----
+    mm = g.get("mas-menos-goles")
+    if mm and st:
+        x = f"""<h2>Cuántos goles hay en LaLiga y la Premier</h2>
+<p>El porcentaje de partidos que supera cada línea en la temporada {temp}. Sirve para saber de qué base parte la cuota en cada liga:</p>
+{_tabla(["Liga", "Goles por partido", "Más de 1,5", "Más de 2,5", "Más de 3,5"],
+        [[f"<b>{e(n)}</b>", fnum(a["goles"]), pc(a["o15"]), pc(a["o25"]), pc(a["o35"])] for n, (a, p, d) in st.items()])}
+<p>Cuando una liga supera el 50 % de «más de 2,5», el «menos» se paga más alto, pero eso no lo convierte en buena apuesta: lo que decide son los dos equipos del partido. Los datos de cada uno están en los hubs de <a href="/pronosticos/laliga/">LaLiga</a> y la <a href="/pronosticos/premier-league/">Premier League</a>.</p>
+
+<h2>Líneas asiáticas de goles: 2,25 y 2,75</h2>
+<p>Las líneas de cuarto parten la apuesta en dos mitades, como en el <a href="/guias/handicap-asiatico/">hándicap asiático</a>. Así quedan según los goles del partido:</p>
+{_tabla(["Línea", "2 goles", "3 goles", "4 goles o más"],
+        [["Más de 2,25", "Medio pierde, medio se devuelve", "Gana", "Gana"],
+         ["Más de 2,75", "Pierde", "Medio gana, medio se devuelve", "Gana"],
+         ["Menos de 2,25", "Medio gana, medio se devuelve", "Pierde", "Pierde"],
+         ["Menos de 2,75", "Gana", "Medio pierde, medio se devuelve", "Pierde"]])}
+<p>Con 0 o 1 gol, el «menos» gana entero y el «más» pierde entero en las dos líneas. Sirven para cubrirse del resultado justo en la frontera; a cambio, pagan menos que la línea de 2,5 en el lado que te protege.</p>
+"""
+        mm["body"] = _antes_de_sportia(mm["body"], x)
+        mm["faq"].append(("¿Qué significa más de 2,25 goles?", "Que la mitad de la apuesta va a más de 2 y la otra mitad a más de 2,5. Con 2 goles pierdes la mitad y te devuelven la otra; con 3 o más, ganas todo."))
+
+    # ---- Hándicap asiático ----
+    ha = g.get("handicap-asiatico")
+    if ha:
+        x = ""
+        if st:
+            x += f"""<h2>Cuántas veces gana el local por 2 goles o más</h2>
+<p>Es el dato que separa un hándicap −0,5 de un −1,5. En la temporada {temp}:</p>
+{_tabla(["Liga", "Local gana por 2+", "Local gana por 1", "Empate", "Gana el visitante"],
+        [[f"<b>{e(n)}</b>", pc(a["local2"]), pc(a["local1"]), pc(a["empate"]), pc(a["visit"])] for n, (a, p, d) in st.items()])}
+<p>{"Que el local gane por dos o más en menos de un tercio de los partidos" if max(a["local2"] for a, p, d in st.values()) < 100 / 3 else "Aun así, que el local gane por dos o más es menos habitual que cualquier otro resultado, y"} explica por qué el −1,5 paga tanto: hace falta un favorito muy claro y un rival que encaje fuera.</p>
+"""
+        x += f"""<h2>Hándicap asiático y hándicap europeo: diferencias</h2>
+{_tabla(["", "Hándicap asiático", "Hándicap europeo"],
+        [["Líneas", "Enteras, medias y de cuarto (−0,25, −0,75…)", "Solo enteras (−1, −2…)"],
+         ["Empate con el hándicap", "Se devuelve el dinero o la mitad", "Es un resultado más, con su cuota"],
+         ["Opciones", "Dos: un equipo u otro", "Tres: local, empate y visitante"],
+         ["Para qué sirve", "Ajustar el riesgo al margen de victoria", "Apostar a un margen concreto"]])}
+<p>Con el europeo −1, si tu equipo gana por 1 pierdes la apuesta, porque gana el «empate con hándicap». Con el asiático −1, te devuelven el dinero.</p>
+"""
+        ha["body"] = _antes_de_sportia(ha["body"], x)
+    return out

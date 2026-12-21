@@ -54,8 +54,11 @@ td{padding:10px 8px;border-bottom:1px solid #1c2160;vertical-align:top}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .step{background:var(--navy2);border-left:6px solid var(--lime);border-radius:14px;padding:20px}
 .step .n{font-family:'Archivo Black';color:var(--lime);font-size:38px}
-.comps{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
-.comps img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}
+.comps{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.comps img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+.complist{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:0!important;margin:16px 0}
+.complist li{display:flex;align-items:center;gap:10px;background:var(--navy2);border:2px solid #232a7a;border-radius:12px;padding:8px 12px;margin:0!important;font-size:15px!important}
+.complist img{width:28px;height:28px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
 .byline{color:var(--lav);font-size:14px;margin:10px 0 0}.byline a{color:var(--lav);text-decoration:underline}
 .box{background:var(--navy2);border:2px solid #232a7a;border-left:6px solid var(--lime);border-radius:14px;padding:18px 20px;margin:22px 0}
 .box.warn{border-left-color:var(--pink)}.box p{margin:6px 0}
@@ -116,6 +119,15 @@ footer a{color:#dfe3ff}
 <h3>Olvidar el contexto del partido</h3>
 <p>En eliminatorias de copa, un equipo con ventaja de la ida puede salir a no encajar. Los datos de liga no siempre se trasladan igual.</p>
 
+<h2>Ambos marcan en LaLiga y la Premier esta temporada</h2>
+<p>Este es el porcentaje de partidos con gol de los dos equipos en la temporada 2026-27, comparado con la anterior, y los equipos que más y menos lo dan en sus partidos. Se actualiza cada día.</p>
+<div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Liga</th><th>2026-27</th><th>Temporada pasada</th><th>Más «sí»</th><th>Más «no»</th></tr></thead><tbody><tr><td><b>LaLiga</b></td><td>58,0 %</td><td>56,6 %</td><td>Deportivo (13 de 16)</td><td>Getafe (4 de 16)</td></tr><tr><td><b>Premier League</b></td><td>51,3 %</td><td>56,1 %</td><td>Manchester City (10 de 15)</td><td>Brighton (3 de 15)</td></tr></tbody></table></div>
+<p>La media de la liga es solo el punto de partida. Para un pick hace falta que los dos equipos del partido estén muy por encima (para el «sí») o muy por debajo (para el «no») en su escenario.</p>
+
+<h2>Variantes de ambos marcan</h2>
+<p>Las casas ofrecen combinaciones del mercado que pagan más porque piden más:</p>
+<div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Variante</th><th>Se cobra si…</th></tr></thead><tbody><tr><td>Ambos marcan y más de 2,5</td><td>Marcan los dos y hay 3 goles o más: un 1-1 no vale</td></tr><tr><td>Ambos marcan y gana el local</td><td>Marcan los dos y gana el local: 2-1, 3-1, 3-2…</td></tr><tr><td>Ambos marcan en la primera parte</td><td>Los dos marcan antes del descanso</td></tr><tr><td>Ambos marcan en las dos partes</td><td>Los dos marcan en la primera y también en la segunda</td></tr></tbody></table></div>
+<p>Cada condición extra sube la cuota y baja la probabilidad. Solo merece la pena si los datos respaldan las dos condiciones por separado.</p>
 <h2>Cómo lo usamos en el método Sportia</h2>
 <p>Publicamos ambos marcan solo si <b>los dos equipos cumplen el pick en al menos 7 de sus últimos 11</b> en su escenario y en 4 de los últimos 6, y si las medias del rival acompañan. Si el pick es «no», al menos uno de los dos tiene que quedarse a cero con frecuencia, con datos de casa y fuera por separado. El resto de filtros está en <a href="/metodo/">el método Sportia</a>.</p>
 <h2>Preguntas frecuentes</h2><div class="faq"><h3>¿Cuentan los goles de la prórroga en ambos marcan?</h3><p>No, salvo que la casa diga lo contrario. Los mercados de goles se liquidan con el resultado al final de los 90 minutos más el descuento.</p><h3>¿Cuenta un gol en propia puerta?</h3><p>Sí. Cuenta para el equipo al que se le da el gol en el marcador, no para el que lo marca.</p><h3>¿Ambos marcan «no» es lo mismo que menos de 1,5 goles?</h3><p>No. Un 3-0 es «no» en ambos marcan y, a la vez, más de 1,5 goles.</p><h3>¿Qué pasa si el partido se suspende?</h3><p>Depende de las normas de cada casa. Lo habitual es anular la apuesta si no se juega en las 24-48 horas siguientes.</p></div>
