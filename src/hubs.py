@@ -42,7 +42,8 @@ def partidos(root, code):
             f = _fecha(r.get("Date", ""))
             if not f or r.get("FTHG", "") == "" or r.get("FTAG", "") == "":
                 continue
-            out.append({"f": f, "h": NOMBRES.get(r["HomeTeam"], r["HomeTeam"]), "a": NOMBRES.get(r["AwayTeam"], r["AwayTeam"]), "hg": int(r["FTHG"]), "ag": int(r["FTAG"])})
+            out.append({"f": f, "h": NOMBRES.get(r["HomeTeam"], r["HomeTeam"]), "a": NOMBRES.get(r["AwayTeam"], r["AwayTeam"]), "hg": int(r["FTHG"]), "ag": int(r["FTAG"]),
+                        **{k.lower(): int(r[k]) for k in ("HC", "AC", "HY", "AY") if (r.get(k) or "").isdigit()}})
     out.sort(key=lambda m: m["f"])
     return out
 

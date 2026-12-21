@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guias import guias, ampliar
 from hubs import HUBS, partidos, tabla_equipos
 import contenido
+from previas import calendario, previa, previas_publicadas
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://sportiapicks.com"
@@ -482,6 +483,7 @@ def build():
     # ---------- Hubs de competición ----------
     hoy_d = dt.date.today()
     temp_desde = dt.date(hoy_d.year if hoy_d.month >= 7 else hoy_d.year - 1, 7, 1)
+    todas_previas = []
     for h in HUBS:
         cr = [r for r in rows if r["competicion"] == h["comp"]]
         cd = [r for r in cr if r["estado"] in ("acierto", "fallo")]
@@ -507,6 +509,18 @@ def build():
 <h3 style="margin-top:22px">En casa</h3><div style="overflow-x:auto" class="tbl"><table>{cab}{casa}</table></div>
 <h3 style="margin-top:22px">Fuera</h3><div style="overflow-x:auto" class="tbl"><table>{cab}{fuera}</table></div>
 <p style="color:#dfe3ff;max-width:760px">Los equipos con «más de 2,5» y «ambos marcan» altos en los dos escenarios son los que más aparecen en nuestros picks de goles. La <a href="/guias/mas-menos-goles/">guía de más/menos goles</a> explica cómo se lee.</p>"""
+        # Previas de los próximos partidos de esta liga
+        prev_links = []
+        if ms and h["fd"]:
+            for pa in calendario(ROOT, h["fd"], hoy_d):
+                ruta, ti, de, bo, cr_, sc, purl = previa(pa, h, ms, rows, fnum, e, fecha_larga)
+                page(ruta, ti, de, bo, crumbs=cr_, schema=sc)
+                prev_links.append((pa, purl))
+        todas_previas.extend((h, pa, purl) for pa, purl in prev_links)
+        prev_html = ""
+        if prev_links:
+            prev_html = "<h2>Próximas previas</h2><ul class=\"prose\" style=\"padding-left:22px\">" + "".join(
+                f'<li style="color:#dfe3ff;margin:8px 0"><a href="/{u}">Pronóstico {e(pa["h"])} vs {e(pa["a"])}</a> · {pa["k"].strftime("%d/%m %H:%M")} h</li>' for pa, u in prev_links) + "</ul>"
         g_slug, g_txt = h["guia"]
         page(f"pronosticos/{h['slug']}/index.html", f"Pronósticos {h['nombre']}: picks con datos | Sportia",
              f"Pronósticos {h['nombre']} con datos: los últimos 11 de cada equipo en casa y fuera, picks con cuota y stake y resultados de cada uno en el histórico.",
@@ -515,6 +529,7 @@ def build():
 <p style="color:#dfe3ff;max-width:760px;margin:14px 0 22px">Los pronósticos de {e(h['nombre'])} de Sportia salen de los <b>últimos 11 partidos de cada equipo en su escenario</b>, la forma de los últimos 6 y las medias de la temporada. {resumen}</p>
 <h2>Picks de {e(h['nombre'])} en juego</h2>
 {pick_cards(cp, '/') if cp else '<p style="color:#dfe3ff">Ahora mismo no hay picks de ' + e(h['nombre']) + ' en juego. Llegan cada día al <a href="/telegram/">canal de Telegram</a> y se publican aquí.</p>'}
+{prev_html}
 {('<h2>Últimos resultados</h2>' + pick_cards(cd, '/', 6)) if cd else ''}
 {tabla}
 <div class="prose">{hub_html}<h2>Cómo elegimos los picks de {e(h['nombre'])}</h2>
@@ -532,6 +547,7 @@ def build():
 <p style="color:#dfe3ff;max-width:720px;margin:12px 0 22px">Los pronósticos de fútbol de hoy salen de <b>los últimos 11 partidos de cada equipo en su escenario</b>, la forma de los últimos 6 y las medias. Hasta 5 picks al día, con la cuota de Winamax y el stake, publicados a las 12:30 h en el canal de Telegram y aquí.</p>
 <div class="comps" style="margin-bottom:24px">{comps}</div>
 {pick_cards(hoy, '/') if hoy else '<p>Hoy todavía no hay pronósticos publicados.</p>'}
+{("<h2>Previas de los próximos días</h2><ul style=\"padding-left:22px\">" + "".join(f'<li style="color:#dfe3ff;margin:8px 0"><a href="/{u}">Pronóstico {e(pa["h"])} vs {e(pa["a"])}</a> · {e(hb["nombre"])} · {pa["k"].strftime("%d/%m %H:%M")} h</li>' for hb, pa, u in sorted(todas_previas, key=lambda x: x[1]["k"])) + "</ul>") if todas_previas else ""}
 <h2>Resultados recientes</h2>{pick_cards(done, '/', 6)}
 {pron_html}</div>""", crumbs=[("Pronósticos", "/pronosticos/")],
          schema=[webpage("pronosticos/", "Pronósticos de fútbol para hoy"), contenido.faq_schema(pron_faq)])
@@ -682,7 +698,7 @@ def build():
 
     # SEO
     # Sitemap: solo páginas de contenido. Las legales no entran (arquitectura) y /casino/ entrará cuando tenga contenido.
-    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/"] + [f"pronosticos/{h['slug']}/" for h in HUBS] + ["casas-de-apuestas/", "guias/", "guias/que-es-una-cuota/"] + [f"guias/{g['slug']}/" for g in GUIAS] + ["autor/alejandro-ruiz/"]
+    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/"] + [f"pronosticos/{h['slug']}/" for h in HUBS] + ["casas-de-apuestas/", "guias/", "guias/que-es-una-cuota/"] + [f"guias/{g['slug']}/" for g in GUIAS] + ["autor/alejandro-ruiz/"] + previas_publicadas(ROOT)
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{dt.date.today().isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
