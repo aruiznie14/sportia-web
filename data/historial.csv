@@ -10,10 +10,17 @@ fecha,hora,competicion,partido,pick,cuota,stake,casa,estado,marcador,unidades,fi
 2026-12-16,21:00,EFL Cup,Liverpool - Bournemouth,Más de 2.5,1.52,4,winamax.es,acierto,4-2,2.08,,,
 2026-12-16,19:00,Copa del Rey,Girona - Alavés,Menos de 3.5,1.37,4,winamax.es,acierto,0-3,1.48,,,
 2026-12-16,19:00,Copa del Rey,Reus - Real Sociedad,Más de 2.5,1.43,3,winamax.es,acierto,1-2,1.29,,,
-2026-12-17,21:00,Conference League,Atalanta - Mjallby,Más de 2.5,1.29,4,winamax.es,pendiente,,,,,"Más de 2,5 goles"
-2026-12-17,21:00,Conference League,Ajax - Getafe,1,1.48,3,winamax.es,pendiente,,,,,Gana el Ajax
-2026-12-17,21:00,Conference League,Panathinaikos - Brighton,Ambos marcan: No,2.15,2,winamax.es,pendiente,,,,,Ambos marcan: NO
-2026-12-17,21:00,Copa del Rey,Granada - Athletic Bilbao,Local marca,1.52,3,winamax.es,pendiente,,,,,Granada marca
-2026-12-17,19:00,Copa del Rey,Andorra - Tenerife,Visitante marca,1.56,2,winamax.es,pendiente,,,,,Tenerife marca
-2026-12-17,19:00,Copa del Rey,Cadiz - Sporting Gijon,Ambos marcan: No,1.92,2,winamax.es,pendiente,,,,,Ambos marcan: NO
-2026-12-17,21:00,Conference League + Conference League,Atalanta - Mjallby + Ajax - Getafe,Más de 2.5 + 1,1.91,2,winamax.es,pendiente,,,,,"Combinada: Atalanta más de 2,5 + gana el Ajax"
+2026-12-17,21:00,Conference League,Atalanta - Mjallby,Más de 2.5,1.29,4,winamax.es,acierto,4-0,1.16,,,"Más de 2,5 goles"
+2026-12-17,19:00,Copa del Rey,Andorra - Tenerife,Visitante marca,1.56,2,winamax.es,acierto,1-1,1.12,,,Tenerife marca
+2026-12-17,21:00,Conference League + Conference League,Atalanta - Mjallby + Ajax - Getafe,Más de 2.5 + 1,1.91,2,winamax.es,fallo,4-0 / 1-2,-2.00,,,"Combinada: Atalanta más de 2,5 + gana el Ajax"
+2026-12-18,20:30,Bundesliga,Bayern Múnich - Werder Bremen,Ambos marcan: Sí,1.50,3,winamax.es,fallo,2-0,-3.00,id1000003572513382,53,Ambos marcan: SÍ
+2026-12-18,20:45,Coupe de France,Aviron Bayonnais - Angers SCO,Ambos marcan: Sí,1.86,2,winamax.es,fallo,3-0,-2.00,id1000033576735554,55,Ambos marcan: SÍ
+2026-12-19,15:30,Bundesliga,Bayer Leverkusen - Eintracht Frankfurt,Tarjetas menos de 4.5,1.70,3,winamax.es,acierto,4-1,2.10,id1000003572513386,63,"Menos de 4,5 tarjetas"
+2026-12-19,16:00,Championship,Middlesbrough - Portsmouth,Visitante +1.5,1.64,3,winamax.es,acierto,1-0,1.92,id1000001872340184,64,"Portsmouth +1,5 (hándicap)"
+2026-12-19,18:30,LaLiga 2,Burgos - Girona,Local marca,1.36,4,winamax.es,acierto,3-1,1.44,id1000005472477698,65,Burgos marca
+2026-12-19,20:45,Serie A,Roma - Juventus Turín,Tarjetas menos de 4.5,1.62,3,winamax.es,acierto,0-3,1.86,id1000002371945500,66,"Menos de 4,5 tarjetas"
+2026-12-20,14:00,LaLiga,Rayo Vallecano - Málaga,Visitante +1.5,1.58,2,winamax.es,acierto,3-2,1.16,id1000000872478800,74,"Málaga +1,5 (hándicap)"
+2026-12-20,15:00,Premier League,Nottingham Forest - Everton,Visitante menos de 1.5,1.37,3,winamax.es,acierto,2-1,1.11,id1000001772221512,75,Everton marca menos de 2 goles
+2026-12-20,18:30,LaLiga 2,Andorra - Cádiz,Visitante +1.5,1.46,3,winamax.es,acierto,1-0,1.38,id1000005472477696,77,"Cádiz +1,5 (hándicap)"
+2026-12-20,18:30,LaLiga,Getafe - Levante,Visitante menos de 1.5,1.40,3,winamax.es,acierto,1-0,1.20,id1000000872478796,79,Levante marca menos de 2 goles
+2026-12-20,21:00,LaLiga 2,Castellón - Granada,Menos de 3.5,1.44,3,winamax.es,acierto,1-0,1.32,id1000005472477700,80,"Menos de 3,5 goles"
