@@ -12,6 +12,14 @@ HUBS = [
 ]
 
 
+# Nombres de football-data.co.uk → nombre corto habitual en España (Guía de redacción).
+NOMBRES = {"Alaves": "Alavés", "Ath Bilbao": "Athletic", "Ath Madrid": "Atlético", "Espanol": "Espanyol", "Sociedad": "Real Sociedad",
+           "Vallecano": "Rayo Vallecano", "La Coruna": "Deportivo", "Malaga": "Málaga", "Santander": "Racing", "Leganes": "Leganés",
+           "Cadiz": "Cádiz", "Almeria": "Almería", "Man City": "Manchester City", "Man United": "Manchester United",
+           "Nott'm Forest": "Nottingham Forest", "Hull": "Hull City", "Ipswich": "Ipswich Town", "Leeds": "Leeds United",
+           "Newcastle": "Newcastle United", "Coventry": "Coventry City"}
+
+
 def _fecha(s):
     for f in ("%d/%m/%Y", "%d/%m/%y"):
         try:
@@ -34,7 +42,7 @@ def partidos(root, code):
             f = _fecha(r.get("Date", ""))
             if not f or r.get("FTHG", "") == "" or r.get("FTAG", "") == "":
                 continue
-            out.append({"f": f, "h": r["HomeTeam"], "a": r["AwayTeam"], "hg": int(r["FTHG"]), "ag": int(r["FTAG"])})
+            out.append({"f": f, "h": NOMBRES.get(r["HomeTeam"], r["HomeTeam"]), "a": NOMBRES.get(r["AwayTeam"], r["AwayTeam"]), "hg": int(r["FTHG"]), "ag": int(r["FTAG"])})
     out.sort(key=lambda m: m["f"])
     return out
 
