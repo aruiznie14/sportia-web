@@ -35,15 +35,17 @@ CASAS = [
         "sede": "Domicilio social en París (Rue de Grenelle, 136 bis) y representación en España en el Paseo de la Castellana, 39, Madrid",
         "licencias": "Licencias generales de Apuestas y Otros juegos y singulares de Apuestas deportivas de contrapartida y Póquer. "
                      "Winamax publica los tipos de licencia en el pie de su web, pero no los números de registro.",
-        "deposito_min": None, "metodos": None, "retirada_publicada": None,
-        "app": "iPhone, iPad y Android",
+        "deposito_min": None, "metodos": "Retirada: transferencia bancaria (IBAN), PayPal, Skrill y Neteller (comprobado en la app). Depósito: pendiente de nuestra prueba",
+        "retirada_publicada": None,
+        "app": "iPhone, iPad y Android · 4,6 sobre 5 en la App Store con 21.000 valoraciones, n.º 5 en Deportes (21-12-2026)",
         "veredicto": ["Es nuestra casa de referencia: la cuota de cada pick de Sportia sale de Winamax.",
                       "Licencia DGOJ como Winamax, S.A., con cuenta única para apuestas, póker y casino.",
                       "Pendiente de nuestra prueba con dinero real: retirada, tiempos y atención al cliente."],
         "pros": ["Es la casa que usamos para fijar la cuota de todos nuestros picks, así que el histórico se puede reproducir en ella.",
                  "Permite anular una apuesta en los 2 minutos siguientes a hacerla, hasta 5 veces cada 24 horas.",
                  "Revisa la documentación en 72 horas como máximo, según su propia FAQ.",
-                 "App para iPhone, iPad y Android, además de la versión web."],
+                 "Cuatro vías de cobro: transferencia a tu IBAN, PayPal, Skrill y Neteller.",
+                 "Su app tiene un 4,6 sobre 5 en la App Store con 21.000 valoraciones y es la n.º 5 de Deportes."],
         "contras": ["No muestra los números de licencia en su web; hay que buscarlos en el registro de la DGOJ.",
                     "Hasta que envías el DNI o NIE no puedes retirar ni depositar más de 150 € en total. Se evita mandándolo nada más registrarte: a nosotros nos lo validaron en unos 70 minutos.",
                     "El cash out no se ofrece en mercados de goleadores, asistencias, tiros o pases, ni en apuestas con devolución si hay empate."],
@@ -352,7 +354,7 @@ def construir(page, rows, done, fnum, e, fecha_larga, byline, SITE, AUTHOR, ROOT
             m = c["medido"]
             prueba = (f"<h2>Lo que ya hemos medido</h2><p>Abrimos la cuenta el {fecha_larga(m['fecha'])}. Estos son los tiempos según los correos de la propia casa:</p><ul>"
                       + "".join(f"<li><b>{h}</b> · {e(t)}.</li>" for h, t in m["pasos"])
-                      + "</ul><p>Falta la retirada y la atención al cliente; con ellas cerraremos la prueba y la nota.</p>")
+                      + "</ul><p>Para cobrar, la app deja añadir como cuenta de retirada una transferencia a IBAN, PayPal, Skrill o Neteller. Aún no hemos hecho ninguna retirada: cuando la hagamos añadiremos el plazo real, la atención al cliente y la nota.</p>")
         if p:
             prueba = (f"<h2>Nuestra prueba</h2><p>La hice el {fecha_larga(p['fecha'])} con una cuenta nueva.</p><ul>"
                       f"<li><b>Registro:</b> {p['registro_min']} minutos.</li><li><b>Verificación:</b> {e(p['verificacion'])}.</li>"
