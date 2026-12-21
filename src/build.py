@@ -5,6 +5,7 @@ Uso: python3 src/build.py"""
 import csv, re, datetime as dt, html, json, os, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guias import guias
+from hubs import HUBS, partidos, tabla_equipos
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://sportiapicks.com"
@@ -156,7 +157,8 @@ GATE_JS = """
 
 # ---------------- menú, migas y schema ----------------
 # Menú según la arquitectura: silo de apuestas (Pronósticos, Casas, Guías), silo de casino y marca (Histórico, Método).
-MENU = [("Pronósticos", "/pronosticos/", [("Pronósticos de hoy", "/pronosticos/")]),
+MENU = [("Pronósticos", "/pronosticos/", [("Pronósticos de hoy", "/pronosticos/"), ("LaLiga", "/pronosticos/laliga/"),
+                                          ("Premier League", "/pronosticos/premier-league/"), ("Champions League", "/pronosticos/champions-league/")]),
         ("Casas de apuestas", "/casas-de-apuestas/", []),
         ("Guías", "/guias/", []),
         ("Casino", "/casino/", [("Casinos online en España", "/casino/")]),
@@ -318,7 +320,8 @@ def chart(curve):
 # ---------------- páginas ----------------
 def build():
     rows, done, s = load()
-    comps = "".join(f'<img src="/assets/img/lg/{LOGO[k]}.png" alt="{k}" title="{k}">' for k in HOME_COMPS)
+    HUB_URL = {h["comp"]: f"/pronosticos/{h['slug']}/" for h in HUBS}
+    comps = "".join((f'<a href="{HUB_URL[k]}" title="Pronósticos {k}">' if k in HUB_URL else "") + f'<img src="/assets/img/lg/{LOGO[k]}.png" alt="{k}" title="{k}">' + ("</a>" if k in HUB_URL else "") for k in HOME_COMPS)
     hoy = s["pendientes"]
     page("index.html", "Sportia Picks · Pronósticos de fútbol con datos",
          "Pronósticos de fútbol con datos: los últimos 11 partidos de cada equipo en su escenario, la forma reciente y las medias. Histórico público con aciertos y fallos.",
@@ -464,6 +467,49 @@ def build():
          crumbs=[("Sobre Sportia", "/sobre-sportia/"), ("Alejandro Ruiz", "/autor/alejandro-ruiz/")],
          schema=[dict(AUTHOR, jobTitle="Editor de Sportia Picks", description=AUTHOR_BIO),
                  {"@type": "ProfilePage", "url": SITE + "/autor/alejandro-ruiz/", "mainEntity": {"@id": AUTHOR["@id"]}}])
+
+    # ---------- Hubs de competición ----------
+    hoy_d = dt.date.today()
+    temp_desde = dt.date(hoy_d.year if hoy_d.month >= 7 else hoy_d.year - 1, 7, 1)
+    for h in HUBS:
+        cr = [r for r in rows if r["competicion"] == h["comp"]]
+        cd = [r for r in cr if r["estado"] in ("acierto", "fallo")]
+        cp = [r for r in cr if r["estado"] in ("", "pendiente")]
+        u = sum(r["u"] for r in cd); st = sum(r["stake_f"] for r in cd); ok = sum(r["estado"] == "acierto" for r in cd)
+        resumen = (f"En el histórico llevamos <b>{len(cd)} {'pick' if len(cd) == 1 else 'picks'} de {h['nombre']} resueltos: {ok} {'acierto' if ok == 1 else 'aciertos'} y "
+                   f'<span class="{"pos" if u >= 0 else "neg"}">{fnum(u, sign=True)} u</span></b>, con un yield del {fnum(u / st * 100 if st else 0, 1, True)} %.'
+                   if cd else f"Todavía no hay picks de {h['nombre']} resueltos en el histórico: los primeros aparecerán aquí en cuanto se publiquen.")
+        ms = partidos(ROOT, h["fd"])
+        tabla = ""
+        if ms:
+            t = tabla_equipos(ms, temp_desde)
+            ult = ms[-1]["f"]
+            def fila(eq, x):
+                return (f"<tr><td><b>{e(eq)}</b></td><td>{x['v']}-{x['e']}-{x['d']}</td><td>{fnum(x['gf'])}</td><td>{fnum(x['gc'])}</td>"
+                        f"<td>{x['o25']} de {x['n']}</td><td>{x['btts']} de {x['n']}</td></tr>")
+            cab = "<tr><th>Equipo</th><th>V-E-D</th><th>Goles a favor</th><th>Goles en contra</th><th>Más de 2,5</th><th>Ambos marcan</th></tr>"
+            casa = "".join(fila(k, v["casa"]) for k, v in sorted(t.items(), key=lambda kv: (-kv[1].get("casa", {"v": 0})["v"], kv[0])) if "casa" in v)
+            fuera = "".join(fila(k, v["fuera"]) for k, v in sorted(t.items(), key=lambda kv: (-kv[1].get("fuera", {"v": 0})["v"], kv[0])) if "fuera" in v)
+            tabla = f"""<h2>Los últimos 11 de cada equipo en {e(h['nombre'])}</h2>
+<p style="color:#dfe3ff;max-width:760px">Es la base de cada pick: los últimos 11 partidos de cada equipo en su escenario, con medias de goles por partido. Datos hasta el {fecha_larga(ult.isoformat())}.</p>
+<h3 style="margin-top:22px">En casa</h3><div style="overflow-x:auto" class="tbl"><table>{cab}{casa}</table></div>
+<h3 style="margin-top:22px">Fuera</h3><div style="overflow-x:auto" class="tbl"><table>{cab}{fuera}</table></div>
+<p style="color:#dfe3ff;max-width:760px">Los equipos con «más de 2,5» y «ambos marcan» altos en los dos escenarios son los que más aparecen en nuestros picks de goles. La <a href="/guias/mas-menos-goles/">guía de más/menos goles</a> explica cómo se lee.</p>"""
+        g_slug, g_txt = h["guia"]
+        page(f"pronosticos/{h['slug']}/index.html", f"Pronósticos {h['nombre']}: picks con datos | Sportia",
+             f"Pronósticos {h['nombre']} con datos: los últimos 11 de cada equipo en casa y fuera, picks con cuota y stake y resultados de cada uno en el histórico.",
+             f"""<div class="wrap"><h1 style="margin-top:20px">Pronósticos <span class="accent">{e(h['nombre'])}</span></h1>
+{byline()}
+<p style="color:#dfe3ff;max-width:760px;margin:14px 0 22px">Los pronósticos de {e(h['nombre'])} de Sportia salen de los <b>últimos 11 partidos de cada equipo en su escenario</b>, la forma de los últimos 6 y las medias de la temporada. {resumen}</p>
+<h2>Picks de {e(h['nombre'])} en juego</h2>
+{pick_cards(cp, '/') if cp else '<p style="color:#dfe3ff">Ahora mismo no hay picks de ' + e(h['nombre']) + ' en juego. Llegan cada día al <a href="/telegram/">canal de Telegram</a> y se publican aquí.</p>'}
+{('<h2>Últimos resultados</h2>' + pick_cards(cd, '/', 6)) if cd else ''}
+{tabla}
+<div class="prose"><h2>Cómo elegimos los picks de {e(h['nombre'])}</h2>
+<p>Un partido de {e(h['nombre'])} solo tiene pick si los dos equipos lo cumplen en al menos 7 de sus últimos 11 y 4 de sus últimos 6, y si los datos lo ven al menos 5 puntos más probable que la cuota de Winamax. Los cuatro filtros están en <a href="/metodo/">el método Sportia</a>.</p>
+<p>Más: <a href="/pronosticos/">pronósticos de hoy de todas las competiciones</a> · <a href="/historico/">histórico de pronósticos</a> · <a href="/guias/{g_slug}/">guía de {g_txt}</a>.</p></div></div>""",
+             crumbs=[("Pronósticos", "/pronosticos/"), (h["nombre"], f"/pronosticos/{h['slug']}/")],
+             schema=[webpage(f"pronosticos/{h['slug']}/", f"Pronósticos {h['nombre']}")])
 
     page("pronosticos/index.html", "Pronósticos de fútbol para hoy · Sportia Picks",
          "Pronósticos de fútbol para hoy con datos: LaLiga, Premier League, Serie A, Champions, Copa del Rey y más. Análisis de los últimos 11 partidos de cada equipo.",
@@ -619,7 +665,7 @@ def build():
 
     # SEO
     # Sitemap: solo páginas de contenido. Las legales no entran (arquitectura) y /casino/ entrará cuando tenga contenido.
-    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/", "casas-de-apuestas/", "guias/", "guias/que-es-una-cuota/"] + [f"guias/{g['slug']}/" for g in GUIAS] + ["autor/alejandro-ruiz/"]
+    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/"] + [f"pronosticos/{h['slug']}/" for h in HUBS] + ["casas-de-apuestas/", "guias/", "guias/que-es-una-cuota/"] + [f"guias/{g['slug']}/" for g in GUIAS] + ["autor/alejandro-ruiz/"]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{dt.date.today().isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
