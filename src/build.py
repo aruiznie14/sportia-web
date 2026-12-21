@@ -2,7 +2,7 @@
 """Generador de sportiapicks.com (web estática para GitHub Pages).
 Lee data/historial.csv (y data/hoy.json si existe) y escribe las páginas HTML en la raíz del repo.
 Uso: python3 src/build.py"""
-import csv, datetime as dt, html, json, os
+import csv, datetime as dt, html, json, os, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://sportiapicks.com"
@@ -68,7 +68,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(3,5,41,.94);backdrop-fil
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Archivo Black';letter-spacing:1.5px;font-size:20px;color:#fff}
 .brand img{width:36px;height:36px}
-.menu{display:flex;gap:22px;flex-wrap:wrap}.menu a{color:#dfe3ff;font-weight:600;font-size:15px}
+.menu{display:flex;gap:22px;align-items:center}.menu a,.menu summary{color:#dfe3ff;font-weight:600;font-size:15px;cursor:pointer}
+.menu a[aria-current],.menu .on>summary{color:var(--lime)}
+.dd{position:relative}.dd summary{list-style:none}.dd summary::-webkit-details-marker{display:none}.dd summary::after{content:" ▾";font-size:12px}
+.dd .sub{position:absolute;top:34px;left:-14px;min-width:230px;background:var(--navy2);border:2px solid #232a7a;border-radius:14px;padding:8px;display:flex;flex-direction:column}
+.dd .sub a{padding:8px 10px;border-radius:8px}.dd .sub a:hover{background:#151a5c;text-decoration:none}
+.burger{display:none;background:none;border:2px solid #232a7a;color:#fff;border-radius:10px;padding:6px 10px;font-size:20px;cursor:pointer}
+.crumbs{font-size:14px;color:var(--lav);padding-top:22px}.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs li+li::before{content:"›";margin-right:6px;color:#5a63a8}.crumbs a{color:var(--lav)}.crumbs [aria-current]{color:#fff}
 .btn{display:inline-block;background:var(--lime);color:var(--navy);font-weight:800;padding:12px 20px;border-radius:12px;border:3px solid var(--navy);box-shadow:5px 5px 0 var(--pink)}
 .btn:hover{text-decoration:none;transform:translate(-1px,-1px)}
 h1,h2,h3{font-family:'Archivo Black';text-transform:uppercase;line-height:1.05}
@@ -116,7 +123,9 @@ footer a{color:#dfe3ff}
 #gate .box p{font-weight:700;margin:10px 0}
 #gate button{font:700 16px Helvetica,Arial,sans-serif;padding:12px 22px;margin:8px;border:3px solid #000;cursor:pointer}
 #gate .yes{background:#000;color:#fff}#gate .no{background:#fff;color:#000}
-@media(max-width:760px){.menu{display:none}th:nth-child(2),td:nth-child(2){display:none}}
+@media(max-width:860px){.burger{display:block}.menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--navy);border-bottom:2px solid #232a7a;flex-direction:column;align-items:flex-start;padding:14px 20px;gap:12px}
+.menu.open{display:flex}.dd .sub{position:static;border:0;padding:4px 0 0 12px;min-width:0}.nav .btn{padding:8px 12px;font-size:14px;white-space:nowrap;box-shadow:3px 3px 0 var(--pink);margin-left:auto}.burger{order:3}}
+@media(max-width:760px){th:nth-child(2),td:nth-child(2){display:none}}
 """
 
 GATE_JS = """
@@ -138,8 +147,73 @@ GATE_JS = """
 </script>"""
 
 
-def page(path, title, desc, body, canonical=None):
-    msg = DGOJ[hash(path) % len(DGOJ)]
+# ---------------- menú, migas y schema ----------------
+# Menú según la arquitectura: silo de apuestas (Pronósticos, Casas, Guías), silo de casino y marca (Histórico, Método).
+MENU = [("Pronósticos", "/pronosticos/", [("Pronósticos de hoy", "/pronosticos/")]),
+        ("Casas de apuestas", "/casas-de-apuestas/", []),
+        ("Guías", "/guias/", []),
+        ("Casino", "/casino/", [("Casinos online en España", "/casino/")]),
+        ("Histórico", "/historico/", []),
+        ("Método", "/metodo/", [])]
+
+MENU_JS = """<script>
+(function(){var b=document.querySelector('.burger'),m=document.getElementById('menu');
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(ev){document.querySelectorAll('.dd[open]').forEach(function(d){if(!d.contains(ev.target))d.removeAttribute('open')})});})();
+</script>"""
+
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Sportia Picks", "url": SITE + "/",
+       "logo": SITE + "/assets/img/mark.png", "sameAs": [TG, IG]}
+AUTHOR = {"@type": "Person", "@id": SITE + "/autor/alejandro-ruiz/#person", "name": "Alejandro Ruiz",
+          "url": SITE + "/autor/alejandro-ruiz/", "worksFor": {"@id": SITE + "/#org"}}
+
+
+def url_of(path):
+    return "/" + path.replace("index.html", "")
+
+
+def menu(path):
+    here = url_of(path)
+    out = []
+    for name, href, sub in MENU:
+        on = here.startswith(href)
+        cur = ' aria-current="page"' if here == href else ""
+        if sub and len(sub) > 1:
+            links = "".join(f'<a href="{h}"' + (' aria-current="page"' if here == h else "") + f'>{e(n)}</a>' for n, h in sub)
+            out.append(f'<details class="dd{" on" if on else ""}"><summary>{e(name)}</summary><div class="sub">{links}</div></details>')
+        else:
+            out.append(f'<a href="{href}"{cur}>{e(name)}</a>')
+    return '<nav class="menu" id="menu" aria-label="Menú principal">' + "".join(out) + "</nav>"
+
+
+def breadcrumbs(crumbs):
+    if not crumbs:
+        return ""
+    items = [("Inicio", "/")] + crumbs
+    li = []
+    for i, (n, h) in enumerate(items):
+        li.append(f'<li aria-current="page">{e(n)}</li>' if i == len(items) - 1 else f'<li><a href="{h}">{e(n)}</a></li>')
+    return f'<nav class="crumbs wrap" aria-label="Migas de pan"><ol>{"".join(li)}</ol></nav>'
+
+
+def jsonld(path, crumbs, extra):
+    graph = [ORG]
+    if path == "index.html":
+        graph.append({"@type": "WebSite", "@id": SITE + "/#website", "name": "Sportia Picks", "url": SITE + "/",
+                      "inLanguage": "es-ES", "publisher": {"@id": SITE + "/#org"}})
+    if crumbs:
+        items = [("Inicio", "/")] + crumbs
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + h} for i, (n, h) in enumerate(items)]})
+    graph += extra or []
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    return '<script type="application/ld+json">' + data.replace("</", "<\\/") + "</script>"
+
+
+def page(path, title, desc, body, canonical=None, crumbs=None, schema=None):
+    """crumbs: [(nombre, ruta)] sin «Inicio»; el último es la página actual.
+    schema: lista de objetos JSON-LD extra (Person, Article…)."""
+    msg = DGOJ[zlib.crc32(path.encode()) % len(DGOJ)]
     pre = "/"
     doc = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -150,15 +224,16 @@ def page(path, title, desc, body, canonical=None):
 <link rel="icon" href="{pre}assets/img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body>
+<style>{CSS}</style>
+{jsonld(path, crumbs, schema)}</head><body>
 <header><div class="wrap nav"><a class="brand" href="/"><img src="{pre}assets/img/mark.png" alt="">SPORTIA</a>
-<nav class="menu"><a href="/pronosticos/">Pronósticos</a><a href="/historico/">Histórico</a>
-<a href="/metodo/">Método</a><a href="/casas-de-apuestas/">Casas de apuestas</a><a href="/guias/">Guías</a></nav>
+{menu(path)}
+<button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
 <a class="btn" href="{TG}" target="_blank" rel="noopener">Telegram gratis</a></div></header>
-<main>{body}</main>
+<main>{breadcrumbs(crumbs)}{body}</main>
 <footer><div class="wrap"><div class="cols">
 <div><div class="brand"><img src="{pre}assets/img/mark.png" alt="">SPORTIA</div><p style="margin-top:10px">Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo, xG y ataque contra defensa.</p></div>
-<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/autor/alejandro-ruiz/">Equipo editorial</a></div>
+<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/guias/">Guías de apuestas</a><br><a href="/casino/">Casino online</a><br><a href="/autor/alejandro-ruiz/">Equipo editorial</a></div>
 <div><b>Legal</b><br><a href="/juego-responsable/">Juego responsable</a><br><a href="/aviso-legal/">Aviso legal</a><br><a href="/privacidad/">Privacidad y cookies</a></div>
 <div><b>Síguenos</b><br><a href="{TG}">Telegram</a><br><a href="{IG}">Instagram</a></div></div>
 <div class="rg"><span class="b18">+18</span><span>Contenido informativo para mayores de 18 años. Las apuestas conllevan riesgo de pérdida. Juega solo en operadores con licencia en España. Ayuda: <a href="https://www.juegoseguro.es">juegoseguro.es</a> · <a href="https://www.ordenacionjuego.es">ordenacionjuego.es</a></span></div>
@@ -169,6 +244,7 @@ def page(path, title, desc, body, canonical=None):
 <button class="yes">Sí, soy mayor de 18</button><button class="no">No</button>
 <p style="font-size:13px;margin-top:14px">Solo para mayores de 18 años · <a href="https://www.juegoseguro.es" style="color:#000">www.juegoseguro.es</a></p></div></div>
 {GATE_JS % json.dumps(DGOJ, ensure_ascii=False)}
+{MENU_JS}
 </body></html>"""
     out = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -243,16 +319,16 @@ def build():
 <td class="{'pos' if r['u'] >= 0 else 'neg'}">{fnum(r['u'], sign=True) if r['estado'] in ('acierto', 'fallo') else '—'}</td></tr>""" for r in rows)
     page("historico/index.html", "Histórico de pronósticos · Sportia Picks",
          "Todos los pronósticos de Sportia Picks con su resultado, cuota, stake y unidades. Transparencia total: aciertos y fallos.",
-         f"""<div class="wrap"><h1 style="margin-top:48px">Histórico <span class="accent">completo</span></h1>
-<p style="color:#dfe3ff;max-width:720px;margin-top:12px">Todos los pronósticos publicados, sin borrar ninguno. Unidades: 1 u = 1 % del bank. Beneficio = stake × (cuota − 1) si acierta; −stake si falla. Actualizado el {fecha_larga(dt.date.today().isoformat())}.</p>
+         f"""<div class="wrap"><h1 style="margin-top:20px">Histórico <span class="accent">completo</span></h1>
+<p style="color:#dfe3ff;max-width:720px;margin-top:12px">Todos los pronósticos publicados, sin borrar ninguno. Unidades: 1 u = 100 €. Beneficio = stake × (cuota − 1) si acierta; −stake si falla. Actualizado el {fecha_larga(dt.date.today().isoformat())}.</p>
 {kpis(s)}<h2>Evolución</h2>{chart(s['curve'])}
 <h2>Todos los picks</h2><div class="filters"><button class="on" data-f="all">Todos</button><button data-f="acierto">Aciertos</button><button data-f="fallo">Fallos</button><button data-f="pendiente">Pendientes</button></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Fecha</th><th>Competición</th><th>Partido</th><th>Pick</th><th>Cuota</th><th>Stake</th><th>Estado</th><th>Unidades</th></tr></thead><tbody>{trs}</tbody></table></div></div>
-<script>document.querySelectorAll('.filters button').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.filters button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('tbody tr').forEach(function(t){{t.style.display=(f==='all'||t.dataset.e===f)?'':'none'}})}}}})</script>""")
+<script>document.querySelectorAll('.filters button').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.filters button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('tbody tr').forEach(function(t){{t.style.display=(f==='all'||t.dataset.e===f)?'':'none'}})}}}})</script>""", crumbs=[("Histórico", "/historico/")])
 
     page("metodo/index.html", "El método Sportia · Cómo analizamos cada partido",
          "Así analizamos los partidos en Sportia: los últimos 11 partidos de cada equipo, goles esperados (xG), ataque contra defensa y una regla de oro: sin ventaja no hay pronóstico.",
-         f"""<div class="wrap prose"><h1 style="margin-top:48px">El método <span class="accent">Sportia</span></h1>
+         f"""<div class="wrap prose"><h1 style="margin-top:20px">El método <span class="accent">Sportia</span></h1>
 <p>En Sportia no hay corazonadas. Cada pronóstico sale de un proceso fijo que aplicamos a todos los partidos, de cualquier competición.</p>
 <h2>01 · Los últimos 11</h2><p>Analizamos los <b>últimos 11 partidos</b> de cada equipo <b>en el mismo escenario</b>: los del local en su estadio y los del visitante fuera de casa. Once partidos son suficientes para ver una tendencia y lo bastante recientes para que reflejen el equipo de hoy, no el de hace seis meses.</p>
 <h2>02 · Lo que mereció (xG)</h2><p>El marcador engaña. Un 1-0 con 0,4 goles esperados no es lo mismo que con 2,5. Usamos el <b>xG</b> (goles esperados) para detectar equipos que rinden mejor —o peor— de lo que dicen sus resultados.</p>
@@ -260,60 +336,71 @@ def build():
 <h2>04 · El precio justo</h2><p>Comparamos nuestra probabilidad con la de las casas de referencia del mercado. Solo publicamos un pick cuando la cuota disponible está a la altura de lo que dicen los datos.</p>
 <h2>05 · Sin ventaja, no hay pick</h2><p>Si los números no dan una ventaja clara, el partido no se toca. Hay días con pocos pronósticos, o ninguno: también es parte del método.</p>
 <h2>Gestión del stake</h2><p>Cada pick lleva un <b>stake del 1 al 10</b> según la confianza. Llevamos la contabilidad en unidades y la publicamos entera en el <a href="/historico/">histórico</a>.</p>
-<p><a class="btn" href="{TG}">Recibe los picks en Telegram</a></p></div>""")
+<p><a class="btn" href="{TG}">Recibe los picks en Telegram</a></p></div>""", crumbs=[("Método", "/metodo/")])
 
     page("autor/alejandro-ruiz/index.html", "Alejandro Ruiz · Editor de Sportia Picks",
          "Alejandro Ruiz, editor de Sportia Picks. Más de siete años en el sector del iGaming, especializado en contenido y análisis de fútbol.",
-         """<div class="wrap prose"><h1 style="margin-top:48px">Alejandro <span class="accent">Ruiz</span></h1>
+         """<div class="wrap prose"><h1 style="margin-top:20px">Alejandro <span class="accent">Ruiz</span></h1>
 <p><b>Editor y redactor de Sportia Picks.</b></p>
 <p>Alejandro lleva desde 2019 trabajando en el sector del juego online, tanto en operador como en afiliación, especializado en contenido y SEO para el mercado español. Exjugador de fútbol en categorías semiprofesionales, supervisa la metodología de Sportia y revisa los análisis antes de su publicación.</p>
 <p>En Sportia se encarga de que cada pronóstico siga el método (últimos 11 partidos, xG y ataque contra defensa) y de que el histórico sea completo y verificable.</p>
-<p>Contacto: <a href="https://t.me/sportia_contacto">@sportia_contacto</a> en Telegram.</p></div>""")
+<p>Contacto: <a href="https://t.me/sportia_contacto">@sportia_contacto</a> en Telegram.</p></div>""", crumbs=[("Autor", "/autor/alejandro-ruiz/")], schema=[dict(AUTHOR, jobTitle="Editor", description="Editor y redactor de Sportia Picks.")])
 
     page("pronosticos/index.html", "Pronósticos de fútbol para hoy · Sportia Picks",
          "Pronósticos de fútbol para hoy con datos: LaLiga, Premier League, Serie A, Champions, Copa del Rey y más. Análisis de los últimos 11 partidos de cada equipo.",
-         f"""<div class="wrap"><h1 style="margin-top:48px">Pronósticos <span class="accent">de hoy</span></h1>
+         f"""<div class="wrap"><h1 style="margin-top:20px">Pronósticos <span class="accent">de hoy</span></h1>
 <p style="color:#dfe3ff;max-width:720px;margin:12px 0 22px">Los pronósticos del día con su análisis. Se publican cada mañana en el canal de Telegram y aquí.</p>
 <div class="comps" style="margin-bottom:24px">{comps}</div>
 {pick_cards(hoy, '/') if hoy else '<p>Hoy todavía no hay pronósticos publicados.</p>'}
-<h2>Resultados recientes</h2>{pick_cards(done, '/', 6)}</div>""")
+<h2>Resultados recientes</h2>{pick_cards(done, '/', 6)}</div>""", crumbs=[("Pronósticos", "/pronosticos/")])
 
     page("casas-de-apuestas/index.html", "Casas de apuestas legales en España · Sportia Picks",
          "Casas de apuestas con licencia de la DGOJ en España: cómo comprobar la licencia, qué mirar en una casa y nuestras recomendaciones.",
-         """<div class="wrap prose"><h1 style="margin-top:48px">Casas de apuestas <span class="accent">legales en España</span></h1>
+         """<div class="wrap prose"><h1 style="margin-top:20px">Casas de apuestas <span class="accent">legales en España</span></h1>
 <p>En España solo pueden operar las casas con licencia de la <b>Dirección General de Ordenación del Juego (DGOJ)</b>. Antes de registrarte en cualquiera, comprueba que aparece en el <a href="https://www.ordenacionjuego.es/operadores-juego/operadores-licencia/operadores">listado oficial de operadores con licencia</a> y que su web muestra el sello de "Juego seguro".</p>
 <h2>Qué mirar en una casa de apuestas</h2><ul>
 <li><b>Licencia DGOJ</b> visible en la web (dominio .es).</li>
 <li><b>Cuotas</b>: una diferencia de pocas centésimas, repetida en cientos de apuestas, cambia el resultado final.</li>
 <li><b>Mercados de fútbol</b>: goles, córners, tarjetas, jugadores…</li>
 <li><b>Herramientas de juego responsable</b>: límites de depósito, autoexclusión y registro de actividad.</li></ul>
-<h2>Nuestras recomendaciones</h2><p>Estamos preparando las fichas de análisis de cada casa con licencia. Mientras tanto, en nuestros pronósticos indicamos siempre la cuota de referencia en el momento de la publicación.</p></div>""")
+<h2>Nuestras recomendaciones</h2><p>Estamos preparando las fichas de análisis de cada casa con licencia. Mientras tanto, en nuestros pronósticos indicamos siempre la cuota de referencia en el momento de la publicación.</p></div>""", crumbs=[("Casas de apuestas", "/casas-de-apuestas/")])
 
     page("guias/index.html", "Guías de apuestas deportivas · Sportia Picks",
          "Guías para entender las apuestas deportivas con cabeza: qué es una cuota, qué es el stake, qué es el xG y cómo gestionar un bank.",
-         """<div class="wrap prose"><h1 style="margin-top:48px">Guías <span class="accent">Sportia</span></h1>
+         """<div class="wrap prose"><h1 style="margin-top:20px">Guías <span class="accent">Sportia</span></h1>
 <h2>Qué es una cuota y cómo se lee</h2><p>La cuota decimal indica cuánto se devuelve por cada euro: una cuota de 1,50 devuelve 1,50 € por euro (0,50 € de beneficio). Su inversa es la probabilidad que le da la casa: 1 / 1,50 = 66,7 %. Si nuestros datos ven más probable el resultado de lo que dice la cuota, ahí hay valor.</p>
-<h2>Qué es el stake</h2><p>El stake mide la confianza en un pronóstico, del 1 al 10. En Sportia 1 unidad equivale al 1 % del bank: un stake 3 supone arriesgar el 3 %. Así una mala racha nunca te saca del juego.</p>
+<h2>Qué es el stake</h2><p>El stake mide la confianza en un pronóstico, del 1 al 10. En Sportia 1 unidad equivale a 100 €: un stake 3 supone 300 €. Así una mala racha nunca te saca del juego.</p>
 <h2>Qué es el xG (goles esperados)</h2><p>El xG asigna a cada disparo la probabilidad de acabar en gol según su posición, el tipo de remate y la jugada. Sumando el xG de un partido sabes cuántos goles "mereció" cada equipo, más allá del marcador.</p>
 <h2>Cómo gestionar un bank</h2><ul><li>Define un bank que puedas permitirte perder y no lo amplíes para recuperar pérdidas.</li><li>Apuesta siempre en unidades, nunca por impulso.</li><li>Lleva un registro de todo, igual que hacemos en nuestro <a href="/historico/">histórico</a>.</li></ul>
-<p>Si sientes que el juego deja de ser un entretenimiento, pide ayuda en <a href="https://www.juegoseguro.es">juegoseguro.es</a>.</p></div>""")
+<p>Si sientes que el juego deja de ser un entretenimiento, pide ayuda en <a href="https://www.juegoseguro.es">juegoseguro.es</a>.</p></div>""", crumbs=[("Guías", "/guias/")])
+
+    page("casino/index.html", "Casinos online legales en España · Sportia Picks",
+         "Casinos online con licencia de la DGOJ en España: cómo comprobar la licencia y qué mirar antes de jugar.",
+         """<div class="wrap prose"><h1 style="margin-top:20px">Casinos online <span class="accent">legales en España</span></h1>
+<p>En España solo pueden ofrecer casino online los operadores con licencia de la <b>Dirección General de Ordenación del Juego (DGOJ)</b>. Antes de jugar, comprueba que el casino aparece en el <a href="https://www.ordenacionjuego.es/operadores-juego/operadores-licencia/operadores">listado oficial de operadores con licencia</a>.</p>
+<h2>Qué mirar en un casino online</h2><ul>
+<li><b>Licencia DGOJ</b> y dominio .es.</li>
+<li><b>RTP</b> publicado de cada juego: el porcentaje teórico que devuelve a largo plazo.</li>
+<li><b>Herramientas de juego responsable</b>: límites de depósito y de tiempo, y autoexclusión.</li></ul>
+<h2>Próximamente</h2><p>Estamos preparando las reviews de los casinos con licencia y las secciones de tragaperras y ruleta. Mientras tanto, recuerda que el casino es entretenimiento, no una forma de ganar dinero: lee nuestra página de <a href="/juego-responsable/">juego responsable</a>.</p></div>""", crumbs=[("Casino", "/casino/")])
 
     page("juego-responsable/index.html", "Juego responsable · Sportia Picks", "Información sobre juego responsable, riesgos del juego y dónde pedir ayuda.",
-         """<div class="wrap prose"><h1 style="margin-top:48px">Juego <span class="accent">responsable</span></h1>
+         """<div class="wrap prose"><h1 style="margin-top:20px">Juego <span class="accent">responsable</span></h1>
 <p>Sportia es un proyecto informativo de análisis de fútbol para <b>mayores de 18 años</b>. Apostar conlleva riesgo de perder dinero: según la DGOJ, la probabilidad de ser un jugador que pierde dinero es del 75 % y las pérdidas del total de jugadores superan en 4 veces sus ganancias.</p>
 <ul><li>Apuesta solo dinero que puedas permitirte perder.</li><li>Fija límites de depósito y tiempo en tu casa de apuestas.</li><li>Nunca intentes recuperar pérdidas apostando más.</li><li>Si el juego te genera ansiedad o problemas, para y pide ayuda.</li></ul>
-<p>Recursos: <a href="https://www.juegoseguro.es">www.juegoseguro.es</a> · Registro General de Interdicciones de Acceso al Juego (RGIAJ) en <a href="https://www.ordenacionjuego.es">ordenacionjuego.es</a>.</p></div>""")
+<p>Recursos: <a href="https://www.juegoseguro.es">www.juegoseguro.es</a> · Registro General de Interdicciones de Acceso al Juego (RGIAJ) en <a href="https://www.ordenacionjuego.es">ordenacionjuego.es</a>.</p></div>""", crumbs=[("Juego responsable", "/juego-responsable/")])
     page("aviso-legal/index.html", "Aviso legal · Sportia Picks", "Aviso legal de Sportia Picks.",
-         """<div class="wrap prose"><h1 style="margin-top:48px">Aviso <span class="accent">legal</span></h1>
+         """<div class="wrap prose"><h1 style="margin-top:20px">Aviso <span class="accent">legal</span></h1>
 <p>Sportia Picks es un sitio web informativo sobre análisis de fútbol. Los pronósticos publicados son opiniones basadas en datos y no garantizan ningún resultado. Contenido dirigido exclusivamente a mayores de 18 años.</p>
 <p>Este sitio puede contener enlaces a operadores de juego con licencia en España. Sportia Picks no organiza ni explota juegos de azar.</p>
-<p>Contacto: <a href="https://t.me/sportia_contacto">@sportia_contacto</a>.</p></div>""")
+<p>Contacto: <a href="https://t.me/sportia_contacto">@sportia_contacto</a>.</p></div>""", crumbs=[("Aviso legal", "/aviso-legal/")])
     page("privacidad/index.html", "Privacidad y cookies · Sportia Picks", "Política de privacidad y cookies de Sportia Picks.",
-         """<div class="wrap prose"><h1 style="margin-top:48px">Privacidad <span class="accent">y cookies</span></h1>
-<p>Este sitio no recoge datos personales mediante formularios. Solo guarda en tu navegador una preferencia local (que has confirmado ser mayor de edad) para no repetirte el aviso de edad. No usamos cookies publicitarias ni de seguimiento.</p></div>""")
+         """<div class="wrap prose"><h1 style="margin-top:20px">Privacidad <span class="accent">y cookies</span></h1>
+<p>Este sitio no recoge datos personales mediante formularios. Solo guarda en tu navegador una preferencia local (que has confirmado ser mayor de edad) para no repetirte el aviso de edad. No usamos cookies publicitarias ni de seguimiento.</p></div>""", crumbs=[("Privacidad y cookies", "/privacidad/")])
 
     # SEO
-    urls = ["", "historico/", "metodo/", "pronosticos/", "casas-de-apuestas/", "guias/", "autor/alejandro-ruiz/", "juego-responsable/"]
+    # Sitemap: solo páginas de contenido. Las legales no entran (arquitectura) y /casino/ entrará cuando tenga contenido.
+    urls = ["", "historico/", "metodo/", "pronosticos/", "casas-de-apuestas/", "guias/", "autor/alejandro-ruiz/"]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{dt.date.today().isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

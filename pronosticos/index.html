@@ -17,7 +17,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(3,5,41,.94);backdrop-fil
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Archivo Black';letter-spacing:1.5px;font-size:20px;color:#fff}
 .brand img{width:36px;height:36px}
-.menu{display:flex;gap:22px;flex-wrap:wrap}.menu a{color:#dfe3ff;font-weight:600;font-size:15px}
+.menu{display:flex;gap:22px;align-items:center}.menu a,.menu summary{color:#dfe3ff;font-weight:600;font-size:15px;cursor:pointer}
+.menu a[aria-current],.menu .on>summary{color:var(--lime)}
+.dd{position:relative}.dd summary{list-style:none}.dd summary::-webkit-details-marker{display:none}.dd summary::after{content:" ▾";font-size:12px}
+.dd .sub{position:absolute;top:34px;left:-14px;min-width:230px;background:var(--navy2);border:2px solid #232a7a;border-radius:14px;padding:8px;display:flex;flex-direction:column}
+.dd .sub a{padding:8px 10px;border-radius:8px}.dd .sub a:hover{background:#151a5c;text-decoration:none}
+.burger{display:none;background:none;border:2px solid #232a7a;color:#fff;border-radius:10px;padding:6px 10px;font-size:20px;cursor:pointer}
+.crumbs{font-size:14px;color:var(--lav);padding-top:22px}.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs li+li::before{content:"›";margin-right:6px;color:#5a63a8}.crumbs a{color:var(--lav)}.crumbs [aria-current]{color:#fff}
 .btn{display:inline-block;background:var(--lime);color:var(--navy);font-weight:800;padding:12px 20px;border-radius:12px;border:3px solid var(--navy);box-shadow:5px 5px 0 var(--pink)}
 .btn:hover{text-decoration:none;transform:translate(-1px,-1px)}
 h1,h2,h3{font-family:'Archivo Black';text-transform:uppercase;line-height:1.05}
@@ -65,13 +72,16 @@ footer a{color:#dfe3ff}
 #gate .box p{font-weight:700;margin:10px 0}
 #gate button{font:700 16px Helvetica,Arial,sans-serif;padding:12px 22px;margin:8px;border:3px solid #000;cursor:pointer}
 #gate .yes{background:#000;color:#fff}#gate .no{background:#fff;color:#000}
-@media(max-width:760px){.menu{display:none}th:nth-child(2),td:nth-child(2){display:none}}
-</style></head><body>
+@media(max-width:860px){.burger{display:block}.menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--navy);border-bottom:2px solid #232a7a;flex-direction:column;align-items:flex-start;padding:14px 20px;gap:12px}
+.menu.open{display:flex}.dd .sub{position:static;border:0;padding:4px 0 0 12px;min-width:0}.nav .btn{padding:8px 12px;font-size:14px;white-space:nowrap;box-shadow:3px 3px 0 var(--pink);margin-left:auto}.burger{order:3}}
+@media(max-width:760px){th:nth-child(2),td:nth-child(2){display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://sportiapicks.com/#org", "name": "Sportia Picks", "url": "https://sportiapicks.com/", "logo": "https://sportiapicks.com/assets/img/mark.png", "sameAs": ["https://t.me/sportiapicks", "https://instagram.com/sportiapicks"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://sportiapicks.com/"}, {"@type": "ListItem", "position": 2, "name": "Pronósticos", "item": "https://sportiapicks.com/pronosticos/"}]}]}</script></head><body>
 <header><div class="wrap nav"><a class="brand" href="/"><img src="/assets/img/mark.png" alt="">SPORTIA</a>
-<nav class="menu"><a href="/pronosticos/">Pronósticos</a><a href="/historico/">Histórico</a>
-<a href="/metodo/">Método</a><a href="/casas-de-apuestas/">Casas de apuestas</a><a href="/guias/">Guías</a></nav>
+<nav class="menu" id="menu" aria-label="Menú principal"><a href="/pronosticos/" aria-current="page">Pronósticos</a><a href="/casas-de-apuestas/">Casas de apuestas</a><a href="/guias/">Guías</a><a href="/casino/">Casino</a><a href="/historico/">Histórico</a><a href="/metodo/">Método</a></nav>
+<button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
 <a class="btn" href="https://t.me/sportiapicks" target="_blank" rel="noopener">Telegram gratis</a></div></header>
-<main><div class="wrap"><h1 style="margin-top:48px">Pronósticos <span class="accent">de hoy</span></h1>
+<main><nav class="crumbs wrap" aria-label="Migas de pan"><ol><li><a href="/">Inicio</a></li><li aria-current="page">Pronósticos</li></ol></nav><div class="wrap"><h1 style="margin-top:20px">Pronósticos <span class="accent">de hoy</span></h1>
 <p style="color:#dfe3ff;max-width:720px;margin:12px 0 22px">Los pronósticos del día con su análisis. Se publican cada mañana en el canal de Telegram y aquí.</p>
 <div class="comps" style="margin-bottom:24px"><img src="/assets/img/lg/esp.1.png" alt="LaLiga" title="LaLiga"><img src="/assets/img/lg/eng.1.png" alt="Premier League" title="Premier League"><img src="/assets/img/lg/ita.1.png" alt="Serie A" title="Serie A"><img src="/assets/img/lg/ger.1.png" alt="Bundesliga" title="Bundesliga"><img src="/assets/img/lg/fra.1.png" alt="Ligue 1" title="Ligue 1"><img src="/assets/img/lg/uefa.champions.png" alt="Champions League" title="Champions League"><img src="/assets/img/lg/uefa.europa.png" alt="Europa League" title="Europa League"><img src="/assets/img/lg/esp.copa_del_rey.png" alt="Copa del Rey" title="Copa del Rey"></div>
 <div class="cards"><div class="card"><div class="comp"><img src="/assets/img/lg/uefa.europa.conf.png" alt="Conference League">Conference League · 17/12 21:00</div>
@@ -104,7 +114,7 @@ footer a{color:#dfe3ff}
 <div class="meta"><span>Cuota 1,88 · Stake 3/10</span><span><span class="tag ok">✓ Acierto</span> · <b class="pos">+2,64 u</b></span></div></div></div></div></main>
 <footer><div class="wrap"><div class="cols">
 <div><div class="brand"><img src="/assets/img/mark.png" alt="">SPORTIA</div><p style="margin-top:10px">Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo, xG y ataque contra defensa.</p></div>
-<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/autor/alejandro-ruiz/">Equipo editorial</a></div>
+<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/guias/">Guías de apuestas</a><br><a href="/casino/">Casino online</a><br><a href="/autor/alejandro-ruiz/">Equipo editorial</a></div>
 <div><b>Legal</b><br><a href="/juego-responsable/">Juego responsable</a><br><a href="/aviso-legal/">Aviso legal</a><br><a href="/privacidad/">Privacidad y cookies</a></div>
 <div><b>Síguenos</b><br><a href="https://t.me/sportiapicks">Telegram</a><br><a href="https://instagram.com/sportiapicks">Instagram</a></div></div>
 <div class="rg"><span class="b18">+18</span><span>Contenido informativo para mayores de 18 años. Las apuestas conllevan riesgo de pérdida. Juega solo en operadores con licencia en España. Ayuda: <a href="https://www.juegoseguro.es">juegoseguro.es</a> · <a href="https://www.ordenacionjuego.es">ordenacionjuego.es</a></span></div>
@@ -130,5 +140,10 @@ footer a{color:#dfe3ff}
    r.style.display='flex'; var t=setTimeout(function(){r.style.display='none'},5000);
    r.querySelector('.yes').onclick=function(){clearTimeout(t);r.style.display='none'}; }
 })();
+</script>
+<script>
+(function(){var b=document.querySelector('.burger'),m=document.getElementById('menu');
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(ev){document.querySelectorAll('.dd[open]').forEach(function(d){if(!d.contains(ev.target))d.removeAttribute('open')})});})();
 </script>
 </body></html>
