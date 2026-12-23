@@ -7,7 +7,7 @@ import datetime as dt
 COMPETICIONES = ["LaLiga", "Premier League", "Serie A", "Bundesliga", "Ligue 1", "Champions League", "Europa League",
                  "Conference League", "Copa del Rey", "LaLiga 2", "Championship", "League One", "Serie B", "2. Bundesliga",
                  "Ligue 2", "Liga Portugal", "Eredivisie", "FA Cup", "EFL Cup", "Coppa Italia", "DFB Pokal", "Coupe de France"]
-N_COMPETICIONES = 38
+N_COMPETICIONES = 53
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
@@ -207,6 +207,8 @@ def mercado(txt):
         return "Combinadas y crear apuesta"
     if "tarjeta" in t:
         return "Tarjetas"
+    if "1ª parte" in t or "descanso" in t:
+        return "Primera parte"
     if "córner" in t or "corner" in t:
         return "Córners"
     if t.startswith("ambos marcan"):
@@ -257,7 +259,7 @@ def pronosticos_extra(rows, done, hub_url, logo_html, fnum, e):
                   "Hay como mucho 5 al día, con cuotas entre 1,40 y 2,20. Si ningún partido pasa los filtros, ese día no hay pick."))
     faq = [("¿Los pronósticos de Sportia son gratis?", "Sí. Se publican gratis en el canal de Telegram y en esta web, con su resultado y su balance."),
            ("¿Cuántos pronósticos hay al día?", "Como máximo 5. Hay días con menos o con ninguno, porque solo se publica lo que pasa los cuatro filtros del método."),
-           ("¿De qué competiciones hay pronósticos?", f"De una lista de {N_COMPETICIONES}: LaLiga, Premier League, Serie A, Bundesliga, Ligue 1, competiciones europeas, copas y ligas secundarias como LaLiga 2, la Championship, la Serie B o la Eredivisie."),
+           ("¿De qué competiciones hay pronósticos?", f"De una lista de {N_COMPETICIONES}: LaLiga, Premier League, Serie A, Bundesliga, Ligue 1, competiciones europeas, copas y ligas secundarias como LaLiga 2, la Championship, la Serie B o la Eredivisie. También ligas de otros países, como la MLS, México, Argentina, Brasil, Noruega o Polonia."),
            ("¿Qué stake se usa?", "Entre 2/10 y 4/10, según la probabilidad que ven los datos. 1 u = 100 €, y el stake no se sube nunca para recuperar un fallo.")]
     out.append(_faq_html(faq, e))
     return '<div class="prose">' + "".join(out) + "</div>", faq

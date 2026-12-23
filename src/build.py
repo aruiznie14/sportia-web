@@ -291,7 +291,7 @@ def comp_logo(c, pre):
 def pick_cards(rows, pre, limit=None):
     out = []
     for r in rows[:limit] if limit else rows:
-        st = {"acierto": '<span class="tag ok">✓ Acierto</span>', "fallo": '<span class="tag ko">✗ Fallo</span>'}.get(r["estado"], '<span class="tag pe">Pendiente</span>')
+        st = {"acierto": '<span class="tag ok">✓ Acierto</span>', "fallo": '<span class="tag ko">✗ Fallo</span>', "nulo": '<span class="tag pe">Nulo</span>'}.get(r["estado"], '<span class="tag pe">Pendiente</span>')
         u = f' · <b class="{"pos" if r["u"] >= 0 else "neg"}">{fnum(r["u"], sign=True)} u</b>' if r["estado"] in ("acierto", "fallo") else ""
         out.append(f"""<div class="card"><div class="comp">{comp_logo(r['competicion'], pre)}{e(r['competicion'])} · {r['fecha'][8:]}/{r['fecha'][5:7]} {e(r.get('hora') or '')}</div>
 <div class="m">{e(r['partido'])}{(' · ' + e(r['marcador'])) if r.get('marcador') else ''}</div><div class="p">{e(r['txt'])}</div>
@@ -350,7 +350,7 @@ def build():
 
     trs = "".join(f"""<tr data-e="{r['estado'] or 'pendiente'}"><td>{r['fecha'][8:]}/{r['fecha'][5:7]}/{r['fecha'][2:4]}</td><td>{comp_logo(r['competicion'], '/').replace('<img', '<img style="width:20px;height:20px;background:#fff;border-radius:5px;padding:2px;vertical-align:middle;margin-right:6px"')}{e(r['competicion'])}</td>
 <td><b>{e(r['partido'])}</b>{('<br><span style="color:#A9B1E6">' + e(r['marcador']) + '</span>') if r.get('marcador') else ''}</td><td>{e(r['txt'])}</td><td>{fnum(r['cuota_f'])}</td><td>{int(r['stake_f'])}</td>
-<td>{ {'acierto': '<span class="tag ok">Acierto</span>', 'fallo': '<span class="tag ko">Fallo</span>'}.get(r['estado'], '<span class="tag pe">Pendiente</span>') }</td>
+<td>{ {'acierto': '<span class="tag ok">Acierto</span>', 'fallo': '<span class="tag ko">Fallo</span>', 'nulo': '<span class="tag pe">Nulo</span>'}.get(r['estado'], '<span class="tag pe">Pendiente</span>') }</td>
 <td class="{'pos' if r['u'] >= 0 else 'neg'}">{fnum(r['u'], sign=True) if r['estado'] in ('acierto', 'fallo') else '—'}</td></tr>""" for r in rows)
     # ---------- Histórico ----------
     by_comp = {}
