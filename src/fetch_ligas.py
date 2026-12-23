@@ -54,7 +54,45 @@ def main():
     except Exception as ex:
         print(f"Calendario: no descargado ({ex})")
         fallos += 1
+    # Calendario de ESPN para las previas: football-data.co.uk publica fixtures.csv solo con 2-3 días y tarde
+    # (en Navidad no traía la jornada del 26-12). ESPN tiene el calendario completo.
+    try:
+        n = calendario_espn(out)
+        print(f"Calendario ESPN: {n} partidos")
+    except Exception as ex:
+        print(f"Calendario ESPN: no descargado ({ex})")
     sys.exit(1 if fallos == len(LIGAS) * 2 + 1 else 0)
+
+
+ESPN = {"SP1": "esp.1", "E0": "eng.1"}
+
+
+def calendario_espn(out, dias=4):
+    """Guarda data/ligas/calendario_espn.csv: Div, inicio en UTC (ISO), local y visitante con el nombre de ESPN."""
+    import json
+    filas = []
+    hoy = dt.datetime.now(dt.timezone.utc).date()
+    for div, lg in ESPN.items():
+        for i in range(dias + 1):
+            d = (hoy + dt.timedelta(days=i)).strftime("%Y%m%d")
+            url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={d}"
+            data = None
+            for _ in range(3):  # ESPN a veces devuelve una respuesta vacía: se reintenta
+                try:
+                    data = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))
+                    break
+                except Exception:
+                    data = None
+            for ev in (data or {}).get("events", []):
+                c = ev["competitions"][0]
+                t = {x["homeAway"]: x["team"]["displayName"] for x in c["competitors"]}
+                if c["status"]["type"].get("state") == "pre" and t.get("home") and t.get("away"):
+                    filas.append([div, ev["date"], t["home"], t["away"]])
+    with open(os.path.join(out, "calendario_espn.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["Div", "Inicio", "Local", "Visitante"])
+        w.writerows(sorted(set(map(tuple, filas))))
+    return len(filas)
 
 
 if __name__ == "__main__":

@@ -516,7 +516,8 @@ def build():
         # Previas de los próximos partidos de esta liga
         prev_links = []
         if ms and h["fd"]:
-            for pa in calendario(ROOT, h["fd"], hoy_d):
+            eqs_liga = {m["h"] for m in ms if m["f"] >= temp_desde} | {m["a"] for m in ms if m["f"] >= temp_desde}
+            for pa in calendario(ROOT, h["fd"], hoy_d, equipos=eqs_liga):
                 ruta, ti, de, bo, cr_, sc, purl = previa(pa, h, ms, rows, fnum, e, fecha_larga)
                 page(ruta, ti, de, bo, crumbs=cr_, schema=sc)
                 prev_links.append((pa, purl))
