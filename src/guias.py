@@ -132,7 +132,7 @@ def guias(rows, done, s, fnum, e, fecha_larga):
 <p>Si el dinero de apostar sale de la misma cuenta que el alquiler, no hay bank. Hay un riesgo sin límite.</p>
 
 <h2>Cómo lo llevamos en Sportia</h2>
-<p>Contamos todo en unidades fijas: <b>1 u = 100 €</b>, con stakes entre 2/10 y 4/10 y como mucho 5 picks al día. Cada resultado va al <a href="/historico/">histórico</a> en cuanto acaba el partido, gane o pierda. Cómo elegimos cada stake lo explica la <a href="/guias/que-es-el-stake/">guía del stake</a>.</p>
+<p>Contamos todo en unidades fijas: <b>1 u = 100 €</b>, con stakes entre 2/10 y 4/10. Cada resultado va al <a href="/historico/">histórico</a> en cuanto acaba el partido, gane o pierda. Cómo elegimos cada stake lo explica la <a href="/guias/que-es-el-stake/">guía del stake</a>.</p>
 <div class="box warn"><p><b>Ojo:</b> ninguna gestión del bank convierte las apuestas en una forma de ganar dinero. Si el juego deja de ser un entretenimiento, para y pide ayuda en <a href="https://www.juegoseguro.es">juegoseguro.es</a>.</p></div>"""))
 
     # ---------------- 3. Ambos marcan ----------------
