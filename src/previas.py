@@ -3,6 +3,9 @@ caja resumen, últimos 11 del local en casa y del visitante fuera, ataque contra
 Solo usa datos reales: data/ligas/*.csv (football-data.co.uk) y data/historial.csv. Sin pick publicado, la previa lo dice.
 La URL es fija por enfrentamiento (sin fecha), como pide la arquitectura: cada vez que se repite el partido se actualiza."""
 import csv, datetime as dt, os, re, unicodedata
+from zoneinfo import ZoneInfo
+
+MADRID = ZoneInfo("Europe/Madrid")
 
 from hubs import NOMBRES, _fecha
 
@@ -19,7 +22,7 @@ def slug(t):
     return _norm(t).replace(" ", "-")
 
 
-def calendario(root, codigo, hoy, dias=3):
+def calendario(root, codigo, hoy, dias=3, equipos=None):
     """Partidos de la liga entre hoy y hoy + dias (hora de Madrid)."""
     fn = os.path.join(root, "data", "ligas", "fixtures.csv")
     if not os.path.exists(fn):
@@ -39,7 +42,48 @@ def calendario(root, codigo, hoy, dias=3):
         if hoy <= k.date() <= hoy + dt.timedelta(days=dias):
             out.append({"k": k, "h": NOMBRES.get(r["HomeTeam"], r["HomeTeam"]), "a": NOMBRES.get(r["AwayTeam"], r["AwayTeam"]),
                         "h_raw": r["HomeTeam"], "a_raw": r["AwayTeam"]})
+    # Calendario de ESPN (más completo y con más antelación); se añade lo que no esté ya
+    vistos = {(m["k"].date(), m["h"], m["a"]) for m in out}
+    for m in _calendario_espn(root, codigo, hoy, dias, equipos):
+        if (m["k"].date(), m["h"], m["a"]) not in vistos:
+            out.append(m)
     return sorted(out, key=lambda m: m["k"])
+
+
+# Nombres de ESPN que la coincidencia automática resolvería mal o no resolvería
+ESPN_NOMBRES = {"Deportivo Alavés": "Alavés", "Alavés": "Alavés", "Deportivo La Coruña": "Deportivo", "Atlético Madrid": "Atlético",
+                "Athletic Club": "Athletic", "Real Betis": "Betis", "Celta Vigo": "Celta", "Racing Santander": "Racing",
+                "Brighton & Hove Albion": "Brighton", "Tottenham Hotspur": "Tottenham", "AFC Bournemouth": "Bournemouth",
+                "Wolverhampton Wanderers": "Wolves", "West Ham United": "West Ham", "Real Oviedo": "Oviedo"}
+
+
+def _resolver(nombre, equipos):
+    """Nombre de ESPN → nombre del equipo en nuestros datos (o None si no hay coincidencia clara)."""
+    if nombre in ESPN_NOMBRES and ESPN_NOMBRES[nombre] in equipos:
+        return ESPN_NOMBRES[nombre]
+    if nombre in equipos:
+        return nombre
+    n = _norm(nombre)
+    cands = [eq for eq in equipos if _norm(eq) and (_norm(eq) in n or n in _norm(eq))]
+    return max(cands, key=lambda eq: len(_norm(eq))) if len(cands) >= 1 else None
+
+
+def _calendario_espn(root, codigo, hoy, dias, equipos):
+    fn = os.path.join(root, "data", "ligas", "calendario_espn.csv")
+    if not os.path.exists(fn) or not equipos:
+        return []
+    out = []
+    for r in csv.DictReader(open(fn, encoding="utf-8")):
+        if r.get("Div") != codigo:
+            continue
+        try:
+            k = dt.datetime.fromisoformat(r["Inicio"].replace("Z", "+00:00")).astimezone(MADRID).replace(tzinfo=None)
+        except ValueError:
+            continue
+        h, a = _resolver(r["Local"], equipos), _resolver(r["Visitante"], equipos)
+        if h and a and h != a and hoy <= k.date() <= hoy + dt.timedelta(days=dias):
+            out.append({"k": k, "h": h, "a": a, "h_raw": r["Local"], "a_raw": r["Visitante"]})
+    return out
 
 
 def _claves(nombre, raw):
@@ -212,7 +256,7 @@ def previa(p, hub, ms, rows, fnum, e, fecha_larga):
     if len(title) > 60:
         title = f"Pronóstico {h} vs {a} | Sportia"
     desc = f"Pronóstico {h} vs {a} ({hub['nombre']}, {p['k'].strftime('%d/%m')}): {clave}"[:155]
-    schema = [{"@type": "SportsEvent", "name": f"{h} vs {a}", "startDate": p["k"].strftime("%Y-%m-%dT%H:%M:00+01:00"),
+    schema = [{"@type": "SportsEvent", "name": f"{h} vs {a}", "startDate": p["k"].replace(tzinfo=MADRID).isoformat(timespec="minutes"),
                "sport": "Fútbol", "location": {"@type": "Place", "name": f"Estadio de {h}"},
                "homeTeam": {"@type": "SportsTeam", "name": h}, "awayTeam": {"@type": "SportsTeam", "name": a},
                "superEvent": {"@type": "SportsEvent", "name": hub["nombre"]}},
