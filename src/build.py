@@ -406,7 +406,7 @@ def build():
 
 <h2>Sin 5 puntos de ventaja, no hay pick</h2>
 <p>Pasamos la cuota a probabilidad: una cuota de 1,80 equivale a un 55,6 %. Si los datos le dan al pick un 61 %, hay <b>5,4 puntos de ventaja</b> y se publica. Con un 58 %, no.</p>
-<p>Por eso hay días con pocos picks, o con ninguno. El máximo es 5 al día.</p>
+<p>Por eso hay días con muchos picks, con pocos o con ninguno. No hay un número fijo: como mucho dos por partido y de mercados distintos.</p>
 
 <h2>Cuotas, stake y unidades</h2>
 <p>Usamos siempre la cuota de <b>Winamax</b>; si no tiene el mercado, la de Codere o bwin. Publicamos picks entre <b>1,40 y 2,20</b>: por debajo de 1,35 no sale nada salvo excepción, porque un solo fallo borra varios aciertos.</p>
@@ -420,16 +420,16 @@ def build():
 
     # ---------- Telegram ----------
     tg_faq = [("¿El canal de Telegram es gratis?", "Sí. Los picks, los resultados y el balance se publican gratis en el canal."),
-              ("¿Cuántos picks hay al día?", "Como máximo 5. Si ningún partido pasa los filtros del método, ese día no hay pick."),
+              ("¿Cuántos picks hay al día?", "No hay un número fijo: se publican todos los que pasan los filtros del método, con un máximo de dos por partido. Los fines de semana salen más y entre semana, menos. Si ningún partido los pasa, ese día no hay pick."),
               ("¿Qué cuota se publica?", "La de Winamax en el momento de publicar; si no tiene el mercado, la de Codere o bwin."),
               ("¿Se borran los fallos?", "No. Cada resultado se publica en respuesta a su pick y se apunta en el histórico de la web.")]
     tg_html, tg_faq_extra = contenido.telegram_extra(done, s, fnum, e)
     tg_faq += tg_faq_extra
     page("telegram/index.html", "Canal de Telegram de pronósticos gratis | Sportia",
-         f"Canal de Telegram de pronósticos gratis: hasta 5 picks al día con datos, resultados de cada pick y balance. {s['picks']} picks resueltos y {fnum(s['units'], sign=True)} u en el histórico.",
+         f"Canal de Telegram de pronósticos gratis: picks diarios con datos, resultados de cada pick y balance. {s['picks']} picks resueltos y {fnum(s['units'], sign=True)} u en el histórico.",
          f"""<div class="wrap prose"><h1 style="margin-top:20px">Canal de Telegram de <span class="accent">pronósticos gratis</span></h1>
 {byline()}
-<p>El canal de Telegram de Sportia publica <b>gratis hasta 5 pronósticos de fútbol al día</b>, con su cuota y su stake, y el resultado de cada uno en cuanto acaba el partido. Llevamos {s['picks']} picks resueltos y <b class="{'pos' if s['units'] >= 0 else 'neg'}">{fnum(s['units'], sign=True)} u</b>.</p>
+<p>El canal de Telegram de Sportia publica <b>gratis los pronósticos de fútbol del día</b>, con su cuota y su stake, y el resultado de cada uno en cuanto acaba el partido. Llevamos {s['picks']} picks resueltos y <b class="{'pos' if s['units'] >= 0 else 'neg'}">{fnum(s['units'], sign=True)} u</b>.</p>
 <p><a class="btn" href="{TG}" target="_blank" rel="noopener">Entrar en t.me/sportiapicks</a></p>
 <h2>Qué llega al canal cada día</h2>
 <div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Cuándo</th><th>Qué</th></tr></thead><tbody>
@@ -576,10 +576,10 @@ def build():
 
     pron_html, pron_faq = contenido.pronosticos_extra(rows, done, HUB_URL, lambda c: comp_logo(c, "/"), fnum, e)
     page("pronosticos/index.html", "Pronósticos de fútbol para hoy · Sportia Picks",
-         f"Pronósticos de fútbol para hoy con datos de {contenido.N_COMPETICIONES} competiciones: LaLiga, Premier, Serie A, Champions, copas y ligas secundarias. Hasta 5 picks al día con cuota y stake.",
+         f"Pronósticos de fútbol para hoy con datos de {contenido.N_COMPETICIONES} competiciones: LaLiga, Premier, Serie A, Champions, copas y ligas secundarias. Todos los picks del día, con cuota y stake.",
          f"""<div class="wrap"><h1 style="margin-top:20px">Pronósticos <span class="accent">de hoy</span></h1>
 {byline()}
-<p style="color:#dfe3ff;max-width:720px;margin:12px 0 22px">Los pronósticos de fútbol de hoy salen de <b>los últimos 11 partidos de cada equipo en su escenario</b>, la forma de los últimos 6 y las medias. Hasta 5 picks al día, con la cuota de Winamax y el stake, publicados a las 12:30 h en el canal de Telegram y aquí.</p>
+<p style="color:#dfe3ff;max-width:720px;margin:12px 0 22px">Los pronósticos de fútbol de hoy salen de <b>los últimos 11 partidos de cada equipo en su escenario</b>, la forma de los últimos 6 y las medias. Se publican todos los que pasan los filtros, con la cuota de Winamax y el stake, a las 12:30 h en el canal de Telegram y aquí.</p>
 <div class="comps" style="margin-bottom:24px">{comps}</div>
 {pick_cards(hoy, '/') if hoy else '<p>Hoy todavía no hay pronósticos publicados.</p>'}
 {("<h2>Previas de los próximos días</h2><ul style=\"padding-left:22px\">" + "".join(f'<li style="color:#dfe3ff;margin:8px 0"><a href="/{u}">Pronóstico {e(pa["h"])} vs {e(pa["a"])}</a> · {e(hb["nombre"])} · {pa["k"].strftime("%d/%m %H:%M")} h</li>' for hb, pa, u in sorted(todas_previas, key=lambda x: x[1]["k"])) + "</ul>") if todas_previas else ""}
