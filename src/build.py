@@ -6,7 +6,8 @@ import csv, re, datetime as dt, html, json, os, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from casas import construir as casas_construir, sitemap_urls as casas_sitemap
 from guias import guias, ampliar
-from hubs import HUBS, partidos, tabla_equipos
+from hubs import HUBS, NOMBRES, partidos, tabla_equipos
+from equipos import clasificacion, ficha, url_equipo
 import contenido
 from previas import calendario, previa, previas_publicadas
 
@@ -164,7 +165,7 @@ GATE_JS = """
 # ---------------- menú, migas y schema ----------------
 # Menú según la arquitectura: silo de apuestas (Pronósticos, Casas, Guías), silo de casino y marca (Histórico, Método).
 MENU = [("Pronósticos", "/pronosticos/", [("Pronósticos de hoy", "/pronosticos/"), ("LaLiga", "/pronosticos/laliga/"),
-                                          ("Premier League", "/pronosticos/premier-league/"), ("Champions League", "/pronosticos/champions-league/")]),
+                                          ("Premier League", "/pronosticos/premier-league/"), ("Champions League", "/pronosticos/champions-league/"), ("Estadísticas de equipos", "/equipos/")]),
         ("Casas de apuestas", "/casas-de-apuestas/", [("Comparativa de casas", "/casas-de-apuestas/"), ("Winamax", "/casas-de-apuestas/winamax/"),
                                                       ("Codere", "/casas-de-apuestas/codere/"), ("bwin", "/casas-de-apuestas/bwin/")]),
         ("Guías", "/guias/", []),
@@ -265,7 +266,7 @@ def page(path, title, desc, body, canonical=None, crumbs=None, schema=None):
 <main>{breadcrumbs(crumbs)}{body}</main>
 <footer><div class="wrap"><div class="cols">
 <div><div class="brand"><img src="{pre}assets/img/mark.png" alt="">SPORTIA</div><p style="margin-top:10px">Pronósticos de fútbol basados en datos: los últimos 11 partidos de cada equipo en su escenario, la forma de los últimos 6 y las medias de la temporada.</p></div>
-<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/guias/">Guías de apuestas</a><br><a href="/casino/">Casino online</a><br><a href="/telegram/">Canal de Telegram</a><br><a href="/sobre-sportia/">Sobre Sportia</a><br><a href="/autor/alejandro-ruiz/">Alejandro Ruiz, editor</a></div>
+<div><b>Secciones</b><br><a href="/pronosticos/">Pronósticos de hoy</a><br><a href="/historico/">Histórico de resultados</a><br><a href="/metodo/">El método Sportia</a><br><a href="/guias/">Guías de apuestas</a><br><a href="/equipos/">Estadísticas de equipos</a><br><a href="/casino/">Casino online</a><br><a href="/telegram/">Canal de Telegram</a><br><a href="/sobre-sportia/">Sobre Sportia</a><br><a href="/autor/alejandro-ruiz/">Alejandro Ruiz, editor</a></div>
 <div><b>Legal</b><br><a href="/juego-responsable/">Juego responsable</a><br><a href="/aviso-legal/">Aviso legal</a><br><a href="/privacidad/">Privacidad y cookies</a></div>
 <div><b>Síguenos</b><br><a href="{TG}">Telegram</a><br><a href="{IG}">Instagram</a></div></div>
 <div class="rg"><span class="b18">+18</span><span>Contenido informativo para mayores de 18 años. Las apuestas conllevan riesgo de pérdida. Juega solo en operadores con licencia en España. Ayuda: <a href="https://www.juegoseguro.es">juegoseguro.es</a> · <a href="https://www.ordenacionjuego.es">ordenacionjuego.es</a></span></div>
@@ -486,6 +487,7 @@ def build():
     hoy_d = dt.date.today()
     temp_desde = dt.date(hoy_d.year if hoy_d.month >= 7 else hoy_d.year - 1, 7, 1)
     todas_previas = []
+    todos_equipos = []
     for h in HUBS:
         cr = [r for r in rows if r["competicion"] == h["comp"]]
         cd = [r for r in cr if r["estado"] in ("acierto", "fallo")]
@@ -501,7 +503,7 @@ def build():
             t = tabla_equipos(ms, temp_desde)
             ult = ms[-1]["f"]
             def fila(eq, x):
-                return (f"<tr><td><b>{e(eq)}</b></td><td>{x['v']}-{x['e']}-{x['d']}</td><td>{fnum(x['gf'])}</td><td>{fnum(x['gc'])}</td>"
+                return (f"<tr><td><b><a href=\"/{url_equipo(eq)}\" style=\"color:#fff\">{e(eq)}</a></b></td><td>{x['v']}-{x['e']}-{x['d']}</td><td>{fnum(x['gf'])}</td><td>{fnum(x['gc'])}</td>"
                         f"<td>{x['o25']} de {x['n']}</td><td>{x['btts']} de {x['n']}</td></tr>")
             cab = "<tr><th>Equipo</th><th>V-E-D</th><th>Goles a favor</th><th>Goles en contra</th><th>Más de 2,5</th><th>Ambos marcan</th></tr>"
             casa = "".join(fila(k, v["casa"]) for k, v in sorted(t.items(), key=lambda kv: (-kv[1].get("casa", {"v": 0})["v"], kv[0])) if "casa" in v)
@@ -519,6 +521,17 @@ def build():
                 page(ruta, ti, de, bo, crumbs=cr_, schema=sc)
                 prev_links.append((pa, purl))
         todas_previas.extend((h, pa, purl) for pa, purl in prev_links)
+        # Fichas de equipo de esta liga (equipos de la temporada actual)
+        if ms:
+            cl = clasificacion(ms, temp_desde)
+            inv = {}
+            for raw, nom in NOMBRES.items():
+                inv.setdefault(nom, []).append(raw)
+            for eq in sorted(cl, key=lambda k: cl[k]["pos"]):
+                pe = [(pa, u) for pa, u in prev_links if eq in (pa["h"], pa["a"])]
+                ruta, ti, de, bo, cr_, sc = ficha(eq, inv.get(eq, []) + [eq], h, ms, cl, rows, pe, fnum, e, fecha_larga, hoy_d)
+                page(ruta, ti, de, bo, crumbs=cr_, schema=sc)
+                todos_equipos.append((h, eq, cl[eq]))
         prev_html = ""
         if prev_links:
             prev_html = "<h2>Próximas previas</h2><ul class=\"prose\" style=\"padding-left:22px\">" + "".join(
@@ -540,6 +553,26 @@ def build():
 <p>Más: <a href="/pronosticos/">pronósticos de hoy de todas las competiciones</a> · <a href="/historico/">histórico de pronósticos</a> · <a href="/guias/{g_slug}/">guía de {g_txt}</a>.</p></div></div>""",
              crumbs=[("Pronósticos", "/pronosticos/"), (h["nombre"], f"/pronosticos/{h['slug']}/")],
              schema=[webpage(f"pronosticos/{h['slug']}/", f"Pronósticos {h['nombre']}"), contenido.faq_schema(hub_faq)])
+
+    # Índice de equipos
+    bloques = ""
+    for h in HUBS:
+        eqs = [(eq, c) for hh, eq, c in todos_equipos if hh is h]
+        if not eqs:
+            continue
+        filas = "".join(f'<tr><td>{c["pos"]}</td><td><b><a href="/{url_equipo(eq)}" style="color:#fff">{e(eq)}</a></b></td><td>{c["pj"]}</td>'
+                        f'<td>{c["v"]}-{c["e"]}-{c["d"]}</td><td>{c["gf"]}-{c["gc"]}</td><td><b>{c["pts"]}</b></td></tr>' for eq, c in eqs)
+        bloques += (f'<h2>{e(h["nombre"])}</h2><div style="overflow-x:auto" class="tbl"><table><thead><tr><th>Pos.</th><th>Equipo</th><th>PJ</th>'
+                    f'<th>V-E-D</th><th>Goles</th><th>Puntos</th></tr></thead><tbody>{filas}</tbody></table></div>')
+    if bloques:
+        page("equipos/index.html", "Estadísticas de equipos de LaLiga y Premier | Sportia",
+             "Estadísticas de cada equipo de LaLiga y Premier League: clasificación, últimos 11 en casa y fuera, goles, más de 2,5, ambos marcan y forma.",
+             f"""<div class="wrap"><h1 style="margin-top:20px">Estadísticas <span class="accent">de equipos</span></h1>
+{byline()}
+<p style="color:#dfe3ff;max-width:760px;margin:14px 0 10px">Cada equipo de LaLiga y Premier League tiene su ficha con <b>sus últimos 11 partidos en casa y fuera</b>, la forma de los últimos 6 y sus próximos partidos. Es la misma base de datos con la que elegimos los picks.</p>
+{bloques}
+<p style="color:#dfe3ff;margin-top:18px">Clasificación calculada con los resultados de esta temporada (3 puntos por victoria; desempate por diferencia de goles). Cómo usamos estos datos: <a href="/metodo/">el método Sportia</a>.</p></div>""",
+             crumbs=[("Equipos", "/equipos/")])
 
     pron_html, pron_faq = contenido.pronosticos_extra(rows, done, HUB_URL, lambda c: comp_logo(c, "/"), fnum, e)
     page("pronosticos/index.html", "Pronósticos de fútbol para hoy · Sportia Picks",
@@ -692,7 +725,7 @@ def build():
 
     # SEO
     # Sitemap: solo páginas de contenido. Las legales no entran (arquitectura) y /casino/ entrará cuando tenga contenido.
-    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/"] + [f"pronosticos/{h['slug']}/" for h in HUBS] + ["casas-de-apuestas/"] + casas_sitemap() + ["guias/", "guias/que-es-una-cuota/"] + [f"guias/{g['slug']}/" for g in GUIAS] + ["autor/alejandro-ruiz/"] + previas_publicadas(ROOT)
+    urls = ["", "historico/", "metodo/", "telegram/", "sobre-sportia/", "pronosticos/"] + [f"pronosticos/{h['slug']}/" for h in HUBS] + ["casas-de-apuestas/"] + casas_sitemap() + ["guias/", "guias/que-es-una-cuota/"] + [f"guias/{g['slug']}/" for g in GUIAS] + ["autor/alejandro-ruiz/"] + previas_publicadas(ROOT) + (["equipos/"] + [url_equipo(eq) for _, eq, _ in todos_equipos] if todos_equipos else [])
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{dt.date.today().isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
