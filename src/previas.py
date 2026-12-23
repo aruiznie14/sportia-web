@@ -201,8 +201,8 @@ def previa(p, hub, ms, rows, fnum, e, fecha_larga):
 <p class="byline">Por <a href="/autor/alejandro-ruiz/">Alejandro Ruiz</a> · Actualizado el {fecha_larga(dt.date.today().isoformat())} · Datos de football-data.co.uk</p>
 <p>El pronóstico del {e(h)} vs {e(a)} parte de los <b>últimos 11 partidos de {e(h)} en casa y de {e(a)} fuera</b>. {e(h)} suma {sh['v']} victorias, {sh['e']} empates y {sh['d']} derrotas en casa; {e(a)}, {sa['v']}-{sa['e']}-{sa['d']} fuera.</p>
 {caja}
-<h2>{e(h)} en casa: sus últimos {sh['n']}</h2>{_resumen(h, sh, "casa", fnum, e)}{_tabla_partidos(mh, h, "casa", fecha_larga, e)}
-<h2>{e(a)} fuera: sus últimos {sa['n']}</h2>{_resumen(a, sa, "fuera", fnum, e)}{_tabla_partidos(ma, a, "fuera", fecha_larga, e)}
+<h2>{e(h)} en casa: sus últimos {sh['n']}</h2>{_resumen(h, sh, "casa", fnum, e)}<p><a href="/equipos/{slug(h)}/">Estadísticas completas de {e(h)}</a></p>{_tabla_partidos(mh, h, "casa", fecha_larga, e)}
+<h2>{e(a)} fuera: sus últimos {sa['n']}</h2>{_resumen(a, sa, "fuera", fnum, e)}<p><a href="/equipos/{slug(a)}/">Estadísticas completas de {e(a)}</a></p>{_tabla_partidos(ma, a, "fuera", fecha_larga, e)}
 <h2>Ataque contra defensa</h2>{ataque}
 {cara_html}
 <h2>Nuestro pronóstico</h2>{nuestro}
