@@ -7,7 +7,7 @@ import datetime as dt
 COMPETICIONES = ["LaLiga", "Premier League", "Serie A", "Bundesliga", "Ligue 1", "Champions League", "Europa League",
                  "Conference League", "Copa del Rey", "LaLiga 2", "Championship", "League One", "Serie B", "2. Bundesliga",
                  "Ligue 2", "Liga Portugal", "Eredivisie", "FA Cup", "EFL Cup", "Coppa Italia", "DFB Pokal", "Coupe de France"]
-N_COMPETICIONES = 32
+N_COMPETICIONES = 53
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
@@ -161,7 +161,7 @@ def hub_extra(h, ms, rows, done, hoy, fnum, e, fecha_larga):
         out.append(_p(f"No hay un mercado fijo para cada liga: sale el que pasa los filtros ese día. Estos son los que más revisamos en {nombre} y el dato de partida de cada uno:"))
         out.append(_tabla(["Mercado", "Ocurre esta temporada", "Qué tiene que pasar para que haya pick"],
                           [["Más de 2,5 goles", f'{fnum(act["o25"], 1)} %', "Local en casa y visitante fuera, los dos con 3 goles o más en 7 de sus últimos 11"],
-                           ["Menos de 3,5 goles", f'{fnum(100 - act["o35"], 1)} %', "Dos equipos con partidos cerrados en su escenario y la cuota por encima de 1,50"],
+                           ["Menos de 3,5 goles", f'{fnum(100 - act["o35"], 1)} %', "Dos equipos con partidos cerrados en su escenario y la cuota en 1,40 o más"],
                            ["Ambos marcan", f'{fnum(act["btts"], 1)} %', "Los dos marcan y encajan: el rival encaja al menos 1 gol de media"],
                            ["Doble oportunidad (1X)", f'{fnum(act["local"] + act["empate"], 1)} %', "Local que no pierde en casa y visitante que no gana fuera"]]))
         out.append(_p("La columna central es la media de toda la liga. Un pick necesita mucho más: que los dos equipos concretos estén por encima de esa media y que la cuota de Winamax pague más de lo que dicen los datos."))
@@ -207,6 +207,8 @@ def mercado(txt):
         return "Combinadas y crear apuesta"
     if "tarjeta" in t:
         return "Tarjetas"
+    if "1ª parte" in t or "descanso" in t:
+        return "Primera parte"
     if "córner" in t or "corner" in t:
         return "Córners"
     if t.startswith("ambos marcan"):
@@ -254,10 +256,10 @@ def pronosticos_extra(rows, done, hub_url, logo_html, fnum, e):
                   "La <a href=\"/guias/que-es-una-cuota/\">guía de las cuotas</a> explica por qué."))
     out.append("<h2>Cuándo salen los pronósticos de hoy</h2>")
     out.append(_p("Los picks del día se publican a las <b>12:30 h (hora peninsular)</b> en el <a href=\"/telegram/\">canal de Telegram</a> y en esta página. "
-                  "Hay como mucho 5 al día, con cuotas entre 1,50 y 2,20. Si ningún partido pasa los filtros, ese día no hay pick."))
+                  "Hay como mucho 5 al día, con cuotas entre 1,40 y 2,20. Si ningún partido pasa los filtros, ese día no hay pick."))
     faq = [("¿Los pronósticos de Sportia son gratis?", "Sí. Se publican gratis en el canal de Telegram y en esta web, con su resultado y su balance."),
            ("¿Cuántos pronósticos hay al día?", "Como máximo 5. Hay días con menos o con ninguno, porque solo se publica lo que pasa los cuatro filtros del método."),
-           ("¿De qué competiciones hay pronósticos?", f"De una lista de {N_COMPETICIONES}: LaLiga, Premier League, Serie A, Bundesliga, Ligue 1, competiciones europeas, copas y ligas secundarias como LaLiga 2, la Championship, la Serie B o la Eredivisie."),
+           ("¿De qué competiciones hay pronósticos?", f"De una lista de {N_COMPETICIONES}: LaLiga, Premier League, Serie A, Bundesliga, Ligue 1, competiciones europeas, copas y ligas secundarias como LaLiga 2, la Championship, la Serie B o la Eredivisie. También ligas de otros países, como la MLS, México, Argentina, Brasil, Noruega o Polonia."),
            ("¿Qué stake se usa?", "Entre 2/10 y 4/10, según la probabilidad que ven los datos. 1 u = 100 €, y el stake no se sube nunca para recuperar un fallo.")]
     out.append(_faq_html(faq, e))
     return '<div class="prose">' + "".join(out) + "</div>", faq
