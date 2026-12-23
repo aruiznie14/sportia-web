@@ -163,7 +163,7 @@ def previa(p, hub, ms, rows, fnum, e, fecha_larga):
                  f"para {h} en casa y {sa['o25']} de {sa['n']} para {a} fuera.")
 
     if pk:
-        est = {"acierto": '<span class="tag ok">✓ Acierto</span>', "fallo": '<span class="tag ko">✗ Fallo</span>'}.get(pk["estado"], '<span class="tag pe">En juego</span>')
+        est = {"acierto": '<span class="tag ok">✓ Acierto</span>', "fallo": '<span class="tag ko">✗ Fallo</span>', "nulo": '<span class="tag pe">Nulo</span>'}.get(pk["estado"], '<span class="tag pe">En juego</span>')
         caja_pick = (f"<p><b>Pick:</b> <span class=\"accent\">{e(pk['txt'])}</span> · cuota {fnum(pk['cuota_f'])} · stake {int(pk['stake_f'])}/10 {est}</p>")
     else:
         caja_pick = "<p><b>Pick:</b> no hemos publicado pick para este partido. Si sale, llegará al <a href=\"/telegram/\">canal de Telegram</a> y se apuntará aquí.</p>"
