@@ -22,7 +22,7 @@ LOGO = {"LaLiga": "esp.1", "Premier League": "eng.1", "Serie A": "ita.1", "Bunde
         "Champions League": "uefa.champions", "Europa League": "uefa.europa", "Copa del Rey": "esp.copa_del_rey",
         "Conference League": "uefa.europa.conf", "EFL Cup": "eng.league_cup", "FA Cup": "eng.fa", "Coppa Italia": "ita.coppa_italia",
         "LaLiga 2": "esp.2", "Championship": "eng.2", "League One": "eng.3", "Serie B": "ita.2", "2. Bundesliga": "ger.2", "Ligue 2": "fra.2", "DFB Pokal": "ger.dfb_pokal", "Coupe de France": "fra.coupe_de_france", "Liga Portugal": "por.1", "Eredivisie": "ned.1"}
-HOME_COMPS = contenido.COMPETICIONES  # las que tienen logo; el sistema analiza 32
+HOME_COMPS = contenido.COMPETICIONES  # las que tienen logo; el sistema analiza 38
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
 
@@ -408,12 +408,12 @@ def build():
 <p>Por eso hay días con pocos picks, o con ninguno. El máximo es 5 al día.</p>
 
 <h2>Cuotas, stake y unidades</h2>
-<p>Usamos siempre la cuota de <b>Winamax</b>; si no tiene el mercado, la de Codere o bwin. Publicamos picks entre <b>1,50 y 2,20</b>: por debajo de 1,35 no sale nada salvo excepción, porque un solo fallo borra varios aciertos.</p>
+<p>Usamos siempre la cuota de <b>Winamax</b>; si no tiene el mercado, la de Codere o bwin. Publicamos picks entre <b>1,40 y 2,20</b>: por debajo de 1,35 no sale nada salvo excepción, porque un solo fallo borra varios aciertos.</p>
 <p>El stake va de <b>2/10 a 4/10</b> según la probabilidad que ven los datos, y 1 u = 100 €. Tras un fallo no se sube el stake para recuperar: el siguiente pick lleva el que le toca por sus datos.</p>
 <div class="box warn"><p><b>Ojo:</b> el método filtra partidos, no garantiza resultados. Hay picks que cumplen los cuatro filtros y fallan, y salen en el <a href="/historico/">histórico</a> igual que los aciertos.</p></div>
 
 <h2>De dónde salen los datos</h2>
-<p>Los partidos de las dos últimas temporadas salen de football-data.co.uk, y los resultados, córners y tarjetas, de ESPN. Cada día revisamos las 15 competiciones con más partidos de una lista de 32, también las secundarias, que es donde la cuota suele tardar más en ajustarse.</p>
+<p>Los partidos de las dos últimas temporadas salen de football-data.co.uk, y los resultados, córners y tarjetas, de ESPN. Cada día revisamos las 15 competiciones con más partidos de una lista de 38, también las secundarias, que es donde la cuota suele tardar más en ajustarse.</p>
 <p>Esto no es opinión. Es estadística. Los picks llegan cada día al <a href="/telegram/">canal de Telegram de Sportia</a> y se apuntan en el <a href="/historico/">histórico de pronósticos</a>.</p></div>""",
          crumbs=[("Método", "/metodo/")], schema=[webpage("metodo/", "El método Sportia")])
 
@@ -599,7 +599,7 @@ def build():
     ej_rows = "".join(f"""<tr><td>{r['fecha'][8:]}/{r['fecha'][5:7]}</td><td><b>{e(r['partido'])}</b> ({e(r['marcador'])})</td><td>{e(r['txt'])}</td><td>{fnum(r['cuota_f'])}</td><td>{int(r['stake_f'])}/10 · {int(r['stake_f'] * 100)} €</td>
 <td class="{'pos' if r['u'] >= 0 else 'neg'}">{fnum(r['u'], sign=True)} u</td></tr>""" for r in ej)
     hull = ej[0] if ej else None
-    rango = [r for r in done if 1.50 <= r["cuota_f"] <= 2.20]
+    rango = [r for r in done if 1.40 <= r["cuota_f"] <= 2.20]
     faq_c = [("¿Qué es una cuota de 2,00?", "Es una cuota que duplica lo apostado: con 10 € recuperas 20 €, de los que 10 € son beneficio. Equivale a una probabilidad del 50 %."),
              ("¿Qué cuota es buena?", "La que paga más de lo que dicen los datos. Una cuota de 1,60 es buena si el resultado ocurre un 70 % de las veces, y una de 3,00 es mala si solo ocurre un 25 %."),
              ("¿Una cuota baja es una apuesta segura?", "No. Una cuota de 1,30 sigue fallando casi una de cada cuatro veces según la propia casa (un 23 %), y un fallo con stake alto borra varios aciertos."),
@@ -654,7 +654,7 @@ def build():
 
 <h2>Cómo usamos la cuota en el método Sportia</h2>
 <p>Cada pick pasa una prueba: los datos tienen que verlo <b>al menos 5 puntos más probable que la cuota</b>. Si Winamax paga 1,80 (55,6 %) y los últimos 11 y los últimos 6 apuntan a un 61 %, se publica. Si apuntan a un 58 %, no.</p>
-<p>Publicamos entre 1,50 y 2,20, con la cuota de Winamax o, si no tiene el mercado, la de Codere o bwin. De los {s['picks']} picks resueltos del histórico, {len(rango)} están en ese rango, y la cuota media es de <b>{fnum(s['cuota_media'])}</b>. Los filtros completos están en <a href="/metodo/">el método Sportia</a>.</p>
+<p>Publicamos entre 1,40 y 2,20, con la cuota de Winamax o, si no tiene el mercado, la de Codere o bwin. De los {s['picks']} picks resueltos del histórico, {len(rango)} están en ese rango, y la cuota media es de <b>{fnum(s['cuota_media'])}</b>. Los filtros completos están en <a href="/metodo/">el método Sportia</a>.</p>
 
 <h2>Preguntas frecuentes</h2><div class="faq">{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq_c)}</div>
 <p>Sigue con las guías de <a href="/guias/que-es-el-stake/">qué es el stake</a> y <a href="/guias/gestion-del-bank/">cómo gestionar un bank</a>. Y si quieres ver cuotas reales cada día, están en el <a href="/telegram/">canal de Telegram de Sportia</a>.</p></div>""",
