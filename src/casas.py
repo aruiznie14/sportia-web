@@ -54,7 +54,7 @@ CASAS = [
              "La empresa titular es Winamax, S.A., con sede en París y representación en Madrid, y figura en el buscador de la DGOJ con el dominio winamax.es.</p>"
              "<p>En Sportia la usamos como casa de referencia: la cuota que ves en cada pick de Telegram y del <a href=\"/historico/\">histórico</a> es la de Winamax en el momento de publicar. "
              "{picks_txt} Usar siempre la misma casa hace que el histórico se pueda reproducir: cualquiera que hubiera seguido los picks en Winamax habría obtenido las mismas cuotas. "
-             "Si Winamax no tiene el mercado, publicamos con Codere o bwin y lo indicamos.</p>"
+             "Winamax cubre todas las competiciones y mercados que analizamos, así que no necesitamos una segunda casa.</p>"
              "<p>Que sea nuestra referencia no quiere decir que siempre pague más. En la comparativa de esta página, bwin dio mejor precio en la mayoría de resultados, y lo contamos igual.</p>"),
             ("Cuotas de Winamax, actualizadas cada día", "{CUOTAS_WMX}{CUOTAS_JORNADA}"
              "<p>Winamax presume en su web de un estudio de Odoxa de 2023 que la sitúa como la mejor cuota en el 37 % de los partidos analizados. Nuestras tablas no la ponen tan arriba en 1X2, donde bwin suele pagar algo más, "
@@ -124,7 +124,7 @@ CASAS = [
                   ("Empresa", "Codere Online, S.A.U. (Melilla)")],
         "veredicto": ["Es la mejor de las tres en atención, con teléfono gratuito y chat las 24 horas, y en pagos: once métodos de depósito y retiradas por transferencia rápida en minutos.",
                       "Sus cuotas son las más irregulares de las tres: afina mucho el partido estrella de cada jornada y deja más margen en el resto.",
-                      "Es nuestra primera alternativa cuando Winamax no ofrece el mercado del pick."],
+                      "Si tienes cuenta en ella, sirve para comparar: en el partido grande de cada jornada a veces paga más que Winamax."],
         "pros": ["Teléfono gratuito y chat las 24 horas, los 7 días de la semana.",
                  "Once formas de depositar, sin comisión por su parte, y transferencia rápida desde 1 €.",
                  "Retiradas por transferencia rápida en menos de 2 minutos con la mayoría de bancos, y por PayPal en 8 horas como máximo.",
@@ -138,7 +138,7 @@ CASAS = [
             ("Qué es Codere",
              "<p>Codere es un grupo de juego con origen en España y salas y locales de apuestas físicos, que lleva desde 2008 en el juego online español. La web la explota Codere Online, S.A.U., con sede en Melilla, "
              "y aparece en el buscador de la DGOJ con tres dominios: codere.es, codereapuestas.es y m.apuestas.codere.es.</p>"
-             "<p>En nuestros picks es la primera alternativa: si Winamax no ofrece un mercado, la cuota publicada es la de Codere. Es la única de las tres con red de locales propios, algo que se nota en extras como la Tarjeta Codere.</p>"),
+             "<p>No la usamos para publicar los picks, que van siempre con la cuota de Winamax, pero la analizamos porque lleva en el mercado español desde 2008. Es la única de las tres con red de locales propios, algo que se nota en extras como la Tarjeta Codere.</p>"),
             ("Cuotas de Codere frente a otras casas",
              "<p>Codere no aparece en ninguna fuente pública de cuotas que podamos descargar cada día gratis, así que la comparamos a mano, poniendo sus cuotas 1X2 de LaLiga al lado de las de Winamax y bwin a la misma hora. "
              "En esas comparaciones, en el partido estrella de la jornada, el que más se apuesta, Codere bajó mucho el margen y dio la mejor cuota de las tres; en el resto su margen fue más alto que el de Winamax y bwin y rara vez fue la que más pagaba.</p>"
@@ -209,7 +209,7 @@ CASAS = [
             ("Qué es bwin",
              "<p>bwin es una de las marcas con más años en el mercado español regulado: sus licencias son de la primera hornada de 2011. La explota ElectraWorks (Ceuta), S.A., del grupo británico Entain, "
              "que también tiene partycasino.es y partypoker.es con las mismas licencias. En el buscador de la DGOJ aparece como ElectraWorks Ceuta, S.A. con los tres dominios.</p>"
-             "<p>En nuestros picks es la segunda alternativa, después de Winamax y Codere. Y es la única de las tres cuyas cuotas se pueden medir cada día con datos públicos, porque football-data.co.uk recoge sus cuotas de cierre.</p>"),
+             "<p>No la usamos para publicar los picks, que van siempre con la cuota de Winamax, pero es la casa con la que más la comparamos. Y es la única de las tres cuyas cuotas se pueden medir cada día con datos públicos, porque football-data.co.uk recoge sus cuotas de cierre.</p>"),
             ("Cuotas de bwin, actualizadas cada día",
              "<p>bwin es la única de las tres cuyas cuotas recoge una fuente pública, football-data.co.uk, así que podemos medirla partido a partido sin copiar nada a mano. Primero, la jornada en curso:</p>{CUOTAS_JORNADA}"
              "<p>Cuando la comparamos con Winamax y Codere a la misma hora, bwin suele dar la mejor cuota en la mayoría de resultados, sobre todo en empates y en favoritos claros. Frente a Bet365, en cambio, suele quedar un poco por detrás.</p>"
@@ -609,15 +609,15 @@ def construir(page, rows, done, fnum, e, fecha_larga, byline, SITE, AUTHOR, ROOT
     faq = [("¿Cuántas casas de apuestas legales hay en España?", f"A {LICENCIAS_COMPROBADAS}, el buscador de la DGOJ muestra {len(OPERADORES_DGOJ) + 1} empresas con licencia de apuestas deportivas de contrapartida; {len(OPERADORES_DGOJ)} tienen web de juego activa."),
            ("¿Cómo sé si una casa de apuestas es legal?", "Su dominio termina en .es, muestra el sello de juego seguro y la empresa aparece en el buscador de operadores con licencia de ordenacionjuego.es."),
            ("¿Qué casa de apuestas paga mejores cuotas?", "De las tres que analizamos, bwin suele tener el margen más bajo en 1X2. Cambia por partido y por mercado, así que conviene comparar: la tabla de esta página se actualiza cada día."),
-           ("¿Por qué Sportia usa Winamax para las cuotas?", "Porque una sola casa de referencia hace que el histórico se pueda comparar día a día. Si no tiene el mercado, usamos Codere o bwin, y si otra casa paga más, lo decimos."),
+           ("¿Por qué Sportia usa Winamax para las cuotas?", "Porque una sola casa de referencia hace que el histórico se pueda comparar día a día, y Winamax cubre todas las competiciones y mercados que analizamos. Si otra casa paga más, lo decimos."),
            ("¿Sportia cobra de las casas?", "Hoy no tenemos acuerdos con ninguna. Si en el futuro los hay, los enlaces irán marcados y cada página lo avisará. El análisis no depende de la casa.")]
     faq_html = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faq)
     page("casas-de-apuestas/index.html", "Casas de apuestas legales en España: comparativa y opiniones | Sportia",
          "Comparativa de casas de apuestas con licencia DGOJ: Winamax, Codere y bwin con cuotas actualizadas cada día, pagos, atención y nota. Y la lista oficial de operadores legales.",
          f"""<div class="wrap prose"><h1 style="margin-top:20px">Casas de apuestas <span class="accent">legales en España</span></h1>
 {byline()}
-<p>En España solo pueden ofrecer apuestas las empresas con licencia de la <b>Dirección General de Ordenación del Juego (DGOJ)</b>. Aquí analizamos a fondo las tres casas que usamos para publicar nuestros picks, con datos que se pueden comprobar: licencia, cuotas que se actualizan cada día, pagos y atención al cliente.</p>
-<h2>Las casas que usamos, con nota</h2><p>Cada pick de Sportia se publica con la cuota de <b>Winamax</b>. Si Winamax no ofrece ese mercado, usamos <b>Codere</b> y, después, <b>bwin</b>. Así quedan después de analizarlas:</p>
+<p>En España solo pueden ofrecer apuestas las empresas con licencia de la <b>Dirección General de Ordenación del Juego (DGOJ)</b>. Aquí analizamos a fondo nuestra casa de referencia y otras dos que conviene comparar, con datos que se pueden comprobar: licencia, cuotas que se actualizan cada día, pagos y atención al cliente.</p>
+<h2>Las casas que analizamos, con nota</h2><p>Cada pick de Sportia se publica con la cuota de <b>Winamax</b>. Analizamos también <b>Codere</b> y <b>bwin</b> para que puedas comparar. Así quedan después de analizarlas:</p>
 <table class="tbl"><thead><tr><th>Casa</th><th>Empresa con licencia</th><th>Cuotas</th><th>Pagos</th><th>Atención</th><th>Nota</th></tr></thead><tbody>{filas}</tbody></table>
 <p>bwin gana en cuotas y herramientas, Codere en atención y pagos, y Winamax en app y en lo rápido que valida la cuenta. Que Winamax sea nuestra referencia no la hace la mejor en todo, y lo decimos.</p>
 <h2>Qué casa paga más: cuotas actualizadas cada día</h2>{b_jor}
