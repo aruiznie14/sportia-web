@@ -179,6 +179,13 @@ def guia_mercado(txt):
     return "que-es-una-cuota", "qué es una cuota"
 
 
+# Datos reales de cada liga para el schema del partido (sin superEvent: Google lo lee como otro evento)
+LIGA_SCHEMA = {
+    "E0": {"pais": "GB", "url": "https://www.premierleague.com/", "logo": "eng.1"},
+    "SP1": {"pais": "ES", "url": "https://www.laliga.com/", "logo": "esp.1"},
+}
+
+
 def previa(p, hub, ms, rows, fnum, e, fecha_larga):
     """Devuelve (ruta, title, desc, body, crumbs, schema_extra, url) de la previa."""
     h, a = p["h"], p["a"]
@@ -256,10 +263,18 @@ def previa(p, hub, ms, rows, fnum, e, fecha_larga):
     if len(title) > 60:
         title = f"Pronóstico {h} vs {a} | Sportia"
     desc = f"Pronóstico {h} vs {a} ({hub['nombre']}, {p['k'].strftime('%d/%m')}): {clave}"[:155]
-    schema = [{"@type": "SportsEvent", "name": f"{h} vs {a}", "startDate": p["k"].replace(tzinfo=MADRID).isoformat(timespec="minutes"),
-               "sport": "Fútbol", "location": {"@type": "Place", "name": f"Estadio de {h}"},
-               "homeTeam": {"@type": "SportsTeam", "name": h}, "awayTeam": {"@type": "SportsTeam", "name": a},
-               "superEvent": {"@type": "SportsEvent", "name": hub["nombre"]}},
+    liga = LIGA_SCHEMA.get(hub["fd"], {})
+    local, visit = {"@type": "SportsTeam", "name": h}, {"@type": "SportsTeam", "name": a}
+    evento = {"@type": "SportsEvent", "name": f"{h} vs {a}", "description": f"Pronóstico y estadísticas del {h} vs {a} de {hub['nombre']}. {clave}",
+              "startDate": p["k"].replace(tzinfo=MADRID).isoformat(timespec="minutes"),
+              "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "sport": "Fútbol", "location": {"@type": "Place", "name": f"Estadio de {h}",
+                                               "address": {"@type": "PostalAddress", "addressCountry": liga.get("pais", "")}},
+              "homeTeam": local, "awayTeam": visit, "competitor": [local, visit], "performer": [local, visit]}
+    if liga:
+        evento["organizer"] = {"@type": "SportsOrganization", "name": hub["nombre"], "url": liga["url"]}
+        evento["image"] = f"https://sportiapicks.com/assets/img/lg/{liga['logo']}.png"
+    schema = [evento,
               {"@type": "Article", "headline": f"Pronóstico {h} vs {a}: {titulo_ang}", "author": {"@id": "https://sportiapicks.com/autor/alejandro-ruiz/#person"},
                "publisher": {"@id": "https://sportiapicks.com/#org"}, "dateModified": dt.date.today().isoformat(), "inLanguage": "es-ES",
                "url": f"https://sportiapicks.com/{url}"}]
