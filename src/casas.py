@@ -588,7 +588,7 @@ def construir(page, rows, done, fnum, e, fecha_larga, byline, SITE, AUTHOR, ROOT
 </div>"""
         schema = [{"@type": "Review", "@id": f"{SITE}/{url}#review", "name": f"{c['nombre']} opiniones", "inLanguage": "es-ES",
                    "itemReviewed": {"@type": "Organization", "name": c["nombre"], "legalName": c["empresa"], "url": c["web"]},
-                   "author": {"@id": AUTHOR["@id"]}, "publisher": {"@id": SITE + "/#org"}, "dateModified": hoy.isoformat(),
+                   "author": {k: AUTHOR[k] for k in ("@type", "@id", "name", "url")}, "publisher": {"@id": SITE + "/#org"}, "dateModified": hoy.isoformat(),
                    "reviewRating": {"@type": "Rating", "ratingValue": round(n, 1), "bestRating": 10, "worstRating": 0}},
                   {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]}]
         desc = f"Opiniones de {c['nombre']} ({fnum(n, 1)}/10): cuotas comparadas, métodos de pago y plazos, mercados, atención al cliente, licencia DGOJ y registro paso a paso."
