@@ -183,6 +183,8 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Sportia Picks", 
        "logo": SITE + "/assets/img/mark.png", "sameAs": [TG, IG]}
 AUTHOR = {"@type": "Person", "@id": SITE + "/autor/alejandro-ruiz/#person", "name": "Alejandro Ruiz",
           "url": SITE + "/autor/alejandro-ruiz/", "worksFor": {"@id": SITE + "/#org"}}
+# Referencia al autor dentro de Article/Review: Google pide @type y name aunque haya @id.
+AUTHOR_REF = {k: AUTHOR[k] for k in ("@type", "@id", "name", "url")}
 
 
 # Bio confirmada por Alejandro (21-12-2026). Sin la frase de exjugador de fútbol.
@@ -197,7 +199,7 @@ def byline():
 
 def webpage(url, name):
     return {"@type": "WebPage", "@id": f"{SITE}/{url}#webpage", "url": f"{SITE}/{url}", "name": name,
-            "inLanguage": "es-ES", "isPartOf": {"@id": SITE + "/#website"}, "author": {"@id": AUTHOR["@id"]},
+            "inLanguage": "es-ES", "isPartOf": {"@id": SITE + "/#website"}, "author": AUTHOR_REF,
             "publisher": {"@id": SITE + "/#org"}, "dateModified": dt.date.today().isoformat()}
 
 
@@ -607,7 +609,7 @@ def build():
 <p>Más guías: {rel}. Los picks del día, con su cuota y su stake, llegan al <a href="/telegram/">canal de Telegram de Sportia</a>.</p></div>""",
              crumbs=[("Guías", "/guias/"), (g["crumb"], "/" + url)],
              schema=[{"@type": "Article", "@id": f"{SITE}/{url}#article", "headline": re.sub("<[^>]+>", "", g["h1"]),
-                      "url": f"{SITE}/{url}", "inLanguage": "es-ES", "author": {"@id": AUTHOR["@id"]},
+                      "url": f"{SITE}/{url}", "inLanguage": "es-ES", "author": AUTHOR_REF,
                       "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-12-21", "dateModified": dt.date.today().isoformat()},
                      AUTHOR,
                      {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]}])
@@ -694,7 +696,7 @@ def build():
 <p>Sigue con las guías de <a href="/guias/que-es-el-stake/">qué es el stake</a> y <a href="/guias/gestion-del-bank/">cómo gestionar un bank</a>. Y si quieres ver cuotas reales cada día, están en el <a href="/telegram/">canal de Telegram de Sportia</a>.</p></div>""",
          crumbs=[("Guías", "/guias/"), ("Qué es una cuota", "/guias/que-es-una-cuota/")],
          schema=[{"@type": "Article", "@id": SITE + "/guias/que-es-una-cuota/#article", "headline": "Qué es una cuota y cómo se lee",
-                  "url": SITE + "/guias/que-es-una-cuota/", "inLanguage": "es-ES", "author": {"@id": AUTHOR["@id"]},
+                  "url": SITE + "/guias/que-es-una-cuota/", "inLanguage": "es-ES", "author": AUTHOR_REF,
                   "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-12-21", "dateModified": dt.date.today().isoformat()},
                  AUTHOR,
                  {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_c]}])

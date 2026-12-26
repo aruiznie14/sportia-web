@@ -275,7 +275,7 @@ def previa(p, hub, ms, rows, fnum, e, fecha_larga):
         evento["organizer"] = {"@type": "SportsOrganization", "name": hub["nombre"], "url": liga["url"]}
         evento["image"] = f"https://sportiapicks.com/assets/img/lg/{liga['logo']}.png"
     schema = [evento,
-              {"@type": "Article", "headline": f"Pronóstico {h} vs {a}: {titulo_ang}", "author": {"@id": "https://sportiapicks.com/autor/alejandro-ruiz/#person"},
+              {"@type": "Article", "headline": f"Pronóstico {h} vs {a}: {titulo_ang}", "author": {"@type": "Person", "@id": "https://sportiapicks.com/autor/alejandro-ruiz/#person", "name": "Alejandro Ruiz", "url": "https://sportiapicks.com/autor/alejandro-ruiz/"},
                "publisher": {"@id": "https://sportiapicks.com/#org"}, "dateModified": dt.date.today().isoformat(), "inLanguage": "es-ES",
                "url": f"https://sportiapicks.com/{url}"}]
     crumbs = [("Pronósticos", "/pronosticos/"), (hub["nombre"], f"/pronosticos/{hub['slug']}/"), (f"{h} vs {a}", "/" + url)]
