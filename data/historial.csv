@@ -37,12 +37,8 @@ fecha,hora,competicion,partido,pick,cuota,stake,casa,estado,marcador,unidades,fi
 2026-12-26,13:30,National League,Eastleigh - Worthing,Ambos marcan: Sí,1.46,3,winamax.es,fallo,1-0,-3.00,id1000017372740964,118,Ambos marcan: SÍ
 2026-12-26,16:00,League Two,Bristol Rovers - Walsall,Local menos de 1.5,1.64,2,winamax.es,acierto,1-2,1.28,id1000002572342504,119,Bristol Rovers marca menos de 2 goles
 2026-12-26,16:00,Premier League,Fulham - Brighton & Hove Albion,1ª parte: 1X,1.56,3,winamax.es,fallo,0-4,-3.00,id1000001772221524,120,Fulham o empate al descanso
-2026-12-26,16:00,League One,Mansfield Town - Barnsley,1ª parte: 12,1.50,3,winamax.es,fallo,1-3,-3.00,id1000002472341514,121,Mansfield Town o Barnsley al descanso
 2026-12-26,18:30,Premier League,Hull City - Liverpool,Local marca,1.41,3,winamax.es,acierto,1-1,1.23,id1000001772221526,122,Hull City marca
-2026-12-26,16:00,Championship,Cardiff City - Millwall,Más de 2.5,1.41,3,winamax.es,fallo,0-1,-3.00,id1000001872340204,123,"Más de 2,5 goles"
 2026-12-26,16:00,National League,Harrogate Town - Halifax Town,Visitante no marca en la 1ª parte,1.68,2,winamax.es,acierto,1-3,1.36,id1000017372740968,124,Halifax Town no marca en la 1ª parte
-2026-12-26,16:00,National League,Scunthorpe United - Altrincham,Ambos marcan: Sí,1.47,3,winamax.es,fallo,0-3,-3.00,id1000017372740974,125,Ambos marcan: SÍ
-2026-12-26,16:00,Premiership escocesa,St. Johnstone - Aberdeen,1X,1.42,3,winamax.es,fallo,2-3,-3.00,id1000003672201800,126,St. Johnstone o empate
 2026-12-26,16:00,National League,Solihull Moors - Tamworth,Ambos marcan: Sí,1.49,3,winamax.es,acierto,3-1,1.47,id1000017372740976,127,Ambos marcan: SÍ
 2026-12-26,16:00,Premier League,Ipswich Town - Brentford,Local +1.5,1.46,3,winamax.es,acierto,0-0,1.38,id1000001772221528,128,"Ipswich Town +1,5 (hándicap)"
 2026-12-26,13:30,Championship,Bolton Wanderers - Burnley,Ambos marcan: Sí,1.50,3,winamax.es,acierto,2-1,1.50,id1000001872340202,129,Ambos marcan: SÍ
@@ -55,5 +51,16 @@ fecha,hora,competicion,partido,pick,cuota,stake,casa,estado,marcador,unidades,fi
 2026-12-26,20:00,Hockey femenino (PWHL),Montréal Victoire - Ottawa Charge,Visitante +1.5,1.43,2,winamax.es,acierto,2-3,0.86,id1504185775359458,136,"Ottawa Charge +1,5 (hándicap)"
 2026-12-26,01:00,NHL,Boston Bruins - New York Islanders,Visitante +1.5,1.42,2,winamax.es,fallo,5-2,-2.00,id1500023472910044,137,"New York Islanders +1,5 (hándicap)"
 2026-12-26,01:00,NHL,Minnesota Wild - Winnipeg Jets,Visitante +1.5,1.64,2,winamax.es,acierto,2-3,1.28,id1500023472910056,138,"Winnipeg Jets +1,5 (hándicap)"
-2026-12-26,02:00,NHL,Washington Capitals - Columbus Blue Jackets,Visitante +1.5,1.62,2,winamax.es,fallo,6-4,-2.00,id1500023472910050,139,"Columbus Blue Jackets +1,5 (hándicap)"
 2026-12-26,04:00,NHL,San Jose Sharks - Vegas Golden Knights,Local +1.5,1.54,2,winamax.es,acierto,4-3,1.08,id1500023472910062,140,"San Jose Sharks +1,5 (hándicap)"
+2026-12-27,20:00,Premier League,Crystal Palace - Arsenal,Local +1.5,1.76,2,winamax.es,pendiente,,,id1000001772221520,163,"Crystal Palace +1,5 (hándicap)"
+2026-12-27,18:30,Pro League belga,Gent - Royal Antwerpen,Visitante +1.5,1.46,3,winamax.es,pendiente,,,id1000003872366542,164,"Royal Antwerpen +1,5 (hándicap)"
+2026-12-27,19:00,NFL,New York Jets - New England Patriots,Más de 40.5,1.78,2,winamax.es,pendiente,,,id1400003171516188,165,"Más de 40,5 puntos"
+2026-12-27,19:00,NFL,New York Jets - New England Patriots,Visitante +2.5,1.94,2,winamax.es,pendiente,,,id1400003171516188,166,"New England Patriots +2,5 (hándicap)"
+2026-12-27,19:00,NFL,Atlanta Falcons - Tampa Bay Buccaneers,Más de 41.5,1.86,2,winamax.es,pendiente,,,id1400003171516198,167,"Más de 41,5 puntos"
+2026-12-27,21:30,NBA,Houston Rockets - Oklahoma City Thunder,Visitante +15.5,1.90,2,winamax.es,pendiente,,,id1100013273720074,168,"Oklahoma City Thunder +15,5 (hándicap)"
+2026-12-27,21:30,NBA,Houston Rockets - Oklahoma City Thunder,Más de 217.5,1.84,2,winamax.es,pendiente,,,id1100013273720074,169,"Más de 217,5 puntos"
+2026-12-27,00:00,NBA,Cleveland Cavaliers - Washington Wizards,Visitante +11.5,1.90,2,winamax.es,pendiente,,,id1100013273720076,170,"Washington Wizards +11,5 (hándicap)"
+2026-12-27,00:00,NBA,Miami Heat - Charlotte Hornets,Visitante +9.5,1.88,2,winamax.es,pendiente,,,id1100013273720078,171,"Charlotte Hornets +9,5 (hándicap)"
+2026-12-27,00:00,NBA,New York Knicks - Brooklyn Nets,Visitante +10.5,1.90,2,winamax.es,pendiente,,,id1100013273720080,172,"Brooklyn Nets +10,5 (hándicap)"
+2026-12-27,01:00,NHL,New York Islanders - Ottawa Senators,Local +1.5,1.58,2,winamax.es,pendiente,,,id1500023472910070,173,"New York Islanders +1,5 (hándicap)"
+2026-12-27,02:00,NHL,Anaheim Ducks - Colorado Avalanche,Local +1.5,1.58,2,winamax.es,pendiente,,,id1500023472910072,174,"Anaheim Ducks +1,5 (hándicap)"

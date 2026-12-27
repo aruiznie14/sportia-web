@@ -269,7 +269,7 @@ def pronosticos_extra(rows, done, hub_url, logo_html, fnum, e):
 def rachas(done):
     """(mejor racha de aciertos, peor racha de fallos) en orden cronológico."""
     best = worst = cur_ok = cur_ko = 0
-    for r in sorted(done, key=lambda r: (r["fecha"], r.get("hora") or "")):
+    for r in sorted(done, key=lambda r: (r["fecha"], (r.get("hora") or "") < "06:00", r.get("hora") or "")):  # lo de madrugada se juega al final del día
         if r["estado"] == "acierto":
             cur_ok += 1; cur_ko = 0
         else:
