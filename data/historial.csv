@@ -61,9 +61,9 @@ fecha,hora,competicion,partido,pick,cuota,stake,casa,estado,marcador,unidades,fi
 2026-12-27,00:00,NBA,New York Knicks - Brooklyn Nets,Visitante +10.5,1.90,2,winamax.es,acierto,115-106,1.80,id1100013273720080,172,"Brooklyn Nets +10,5 (hándicap)"
 2026-12-27,01:00,NHL,New York Islanders - Ottawa Senators,Local +1.5,1.58,2,winamax.es,acierto,2-1,1.16,id1500023472910070,173,"New York Islanders +1,5 (hándicap)"
 2026-12-27,02:00,NHL,Anaheim Ducks - Colorado Avalanche,Local +1.5,1.58,2,winamax.es,acierto,4-3,1.16,id1500023472910072,174,"Anaheim Ducks +1,5 (hándicap)"
-2026-12-28,16:00,National League,Halifax Town - Scunthorpe United,Local más de 1.5,1.49,3,winamax.es,pendiente,,,id1000017372740990,187,Halifax Town marca 2 o más goles
-2026-12-28,16:00,National League,Halifax Town - Scunthorpe United,1,1.64,2,winamax.es,pendiente,,,id1000017372740990,188,Gana el Halifax Town
-2026-12-28,16:00,National League,Woking - Yeovil Town,X2,1.60,2,winamax.es,pendiente,,,id1000017372741002,189,Yeovil Town o empate
-2026-12-28,20:00,NHL,Minnesota Wild - Vegas Golden Knights,Visitante +1.5,1.47,2,winamax.es,pendiente,,,id1500023472910092,190,"Vegas Golden Knights +1,5 (hándicap)"
-2026-12-28,02:00,NHL,Winnipeg Jets - San Jose Sharks,Visitante +1.5,1.46,2,winamax.es,pendiente,,,id1500023472910088,191,"San Jose Sharks +1,5 (hándicap)"
-2026-12-28,03:00,NBA,Phoenix Suns - Golden State Warriors,Visitante +9.5,1.92,2,winamax.es,pendiente,,,id1100013273720104,192,"Golden State Warriors +9,5 (hándicap)"
+2026-12-28,16:00,National League,Halifax Town - Scunthorpe United,Local más de 1.5,1.49,3,winamax.es,fallo,1-2,-3.00,id1000017372740990,187,Halifax Town marca 2 o más goles
+2026-12-28,16:00,National League,Halifax Town - Scunthorpe United,1,1.64,2,winamax.es,fallo,1-2,-2.00,id1000017372740990,188,Gana el Halifax Town
+2026-12-28,16:00,National League,Woking - Yeovil Town,X2,1.60,2,winamax.es,fallo,2-1,-2.00,id1000017372741002,189,Yeovil Town o empate
+2026-12-28,20:00,NHL,Minnesota Wild - Vegas Golden Knights,Visitante +1.5,1.47,2,winamax.es,acierto,4-3,0.94,id1500023472910092,190,"Vegas Golden Knights +1,5 (hándicap)"
+2026-12-28,02:00,NHL,Winnipeg Jets - San Jose Sharks,Visitante +1.5,1.46,2,winamax.es,acierto,0-5,0.92,id1500023472910088,191,"San Jose Sharks +1,5 (hándicap)"
+2026-12-28,03:00,NBA,Phoenix Suns - Golden State Warriors,Visitante +9.5,1.92,2,winamax.es,acierto,110-107,1.84,id1100013273720104,192,"Golden State Warriors +9,5 (hándicap)"
