@@ -67,18 +67,18 @@ fecha,hora,competicion,partido,pick,cuota,stake,casa,estado,marcador,unidades,fi
 2026-12-28,20:00,NHL,Minnesota Wild - Vegas Golden Knights,Visitante +1.5,1.47,2,winamax.es,acierto,4-3,0.94,id1500023472910092,190,"Vegas Golden Knights +1,5 (hándicap)"
 2026-12-28,02:00,NHL,Winnipeg Jets - San Jose Sharks,Visitante +1.5,1.46,2,winamax.es,acierto,0-5,0.92,id1500023472910088,191,"San Jose Sharks +1,5 (hándicap)"
 2026-12-28,03:00,NBA,Phoenix Suns - Golden State Warriors,Visitante +9.5,1.92,2,winamax.es,acierto,110-107,1.84,id1100013273720104,192,"Golden State Warriors +9,5 (hándicap)"
-2026-12-29,20:45,Championship,Watford - Wolverhampton Wanderers,Local +1.5,1.45,3,winamax.es,pendiente,,,id1000001872340242,201,"Watford +1,5 (hándicap)"
-2026-12-29,20:45,League Two,Newport County - Shrewsbury Town,1ª parte: 12,1.66,2,winamax.es,pendiente,,,id1000002572342536,202,Newport County o Shrewsbury Town al descanso
-2026-12-29,20:45,Championship,Watford - Wolverhampton Wanderers,Menos de 3.5,1.47,3,winamax.es,pendiente,,,id1000001872340242,203,"Menos de 3,5 goles"
-2026-12-29,20:45,League One,Stockport County - Huddersfield Town,1ª parte: 12,1.60,2,winamax.es,pendiente,,,id1000002472341542,204,Stockport County o Huddersfield Town al descanso
-2026-12-29,20:45,League One,Stockport County - Huddersfield Town,Ambos marcan: Sí,1.64,2,winamax.es,pendiente,,,id1000002472341542,205,Ambos marcan: SÍ
-2026-12-29,20:45,League One,Bromley - Oxford United,Local no marca en la 1ª parte,1.50,3,winamax.es,pendiente,,,id1000002472341532,206,Bromley no marca en la 1ª parte
-2026-12-29,20:45,League Two,Swindon Town - Exeter City,Local menos de 1.5,1.48,3,winamax.es,pendiente,,,id1000002572342544,207,Swindon Town marca menos de 2 goles
-2026-12-29,20:45,Championship,Norwich City - Charlton Athletic,Local menos de 2.5,1.43,3,winamax.es,pendiente,,,id1000001872340236,208,Norwich City marca como mucho 2 goles
-2026-12-29,21:00,League One,Reading - Peterborough United,Visitante +1.5,1.60,2,winamax.es,pendiente,,,id1000002472341548,209,"Peterborough United +1,5 (hándicap)"
-2026-12-29,21:15,Premier League,Everton - Manchester City,Local +1.5,1.52,3,winamax.es,pendiente,,,id1000001772221542,210,"Everton +1,5 (hándicap)"
-2026-12-29,21:15,Premier League,Everton - Manchester City,Local marca,1.45,3,winamax.es,pendiente,,,id1000001772221542,211,Everton marca
-2026-12-29,01:00,NHL,Montreal Canadiens - Columbus Blue Jackets,Visitante +1.5,1.45,2,winamax.es,pendiente,,,id1500023472910094,212,"Columbus Blue Jackets +1,5 (hándicap)"
-2026-12-29,01:00,NHL,Tampa Bay Lightning - Nashville Predators,Visitante +1.5,1.49,2,winamax.es,pendiente,,,id1500023472910098,213,"Nashville Predators +1,5 (hándicap)"
-2026-12-29,02:00,NHL,Calgary Flames - San Jose Sharks,Visitante +1.5,1.40,2,winamax.es,pendiente,,,id1500023472910106,214,"San Jose Sharks +1,5 (hándicap)"
-2026-12-29,04:00,NBA,Portland Trail Blazers - Brooklyn Nets,Visitante +6.5,1.88,2,winamax.es,pendiente,,,id1100013273720122,215,"Brooklyn Nets +6,5 (hándicap)"
+2026-12-29,20:45,Championship,Watford - Wolverhampton Wanderers,Local +1.5,1.45,3,winamax.es,acierto,0-0,1.35,id1000001872340242,201,"Watford +1,5 (hándicap)"
+2026-12-29,20:45,League Two,Newport County - Shrewsbury Town,1ª parte: 12,1.66,2,winamax.es,fallo,0-0,-2.00,id1000002572342536,202,Newport County o Shrewsbury Town al descanso
+2026-12-29,20:45,Championship,Watford - Wolverhampton Wanderers,Menos de 3.5,1.47,3,winamax.es,acierto,0-0,1.41,id1000001872340242,203,"Menos de 3,5 goles"
+2026-12-29,20:45,League One,Stockport County - Huddersfield Town,1ª parte: 12,1.60,2,winamax.es,acierto,1-1,1.20,id1000002472341542,204,Stockport County o Huddersfield Town al descanso
+2026-12-29,20:45,League One,Stockport County - Huddersfield Town,Ambos marcan: Sí,1.64,2,winamax.es,acierto,1-1,1.28,id1000002472341542,205,Ambos marcan: SÍ
+2026-12-29,20:45,League One,Bromley - Oxford United,Local no marca en la 1ª parte,1.50,3,winamax.es,acierto,2-1,1.50,id1000002472341532,206,Bromley no marca en la 1ª parte
+2026-12-29,20:45,League Two,Swindon Town - Exeter City,Local menos de 1.5,1.48,3,winamax.es,acierto,0-1,1.44,id1000002572342544,207,Swindon Town marca menos de 2 goles
+2026-12-29,20:45,Championship,Norwich City - Charlton Athletic,Local menos de 2.5,1.43,3,winamax.es,acierto,1-0,1.29,id1000001872340236,208,Norwich City marca como mucho 2 goles
+2026-12-29,21:00,League One,Reading - Peterborough United,Visitante +1.5,1.60,2,winamax.es,acierto,1-2,1.20,id1000002472341548,209,"Peterborough United +1,5 (hándicap)"
+2026-12-29,21:15,Premier League,Everton - Manchester City,Local +1.5,1.52,3,winamax.es,acierto,0-0,1.56,id1000001772221542,210,"Everton +1,5 (hándicap)"
+2026-12-29,21:15,Premier League,Everton - Manchester City,Local marca,1.45,3,winamax.es,fallo,0-0,-3.00,id1000001772221542,211,Everton marca
+2026-12-29,01:00,NHL,Montreal Canadiens - Columbus Blue Jackets,Visitante +1.5,1.45,2,winamax.es,acierto,3-4,0.90,id1500023472910094,212,"Columbus Blue Jackets +1,5 (hándicap)"
+2026-12-29,01:00,NHL,Tampa Bay Lightning - Nashville Predators,Visitante +1.5,1.49,2,winamax.es,acierto,4-5,0.98,id1500023472910098,213,"Nashville Predators +1,5 (hándicap)"
+2026-12-29,02:00,NHL,Calgary Flames - San Jose Sharks,Visitante +1.5,1.40,2,winamax.es,fallo,5-1,-2.00,id1500023472910106,214,"San Jose Sharks +1,5 (hándicap)"
+2026-12-29,04:00,NBA,Portland Trail Blazers - Brooklyn Nets,Visitante +6.5,1.88,2,winamax.es,fallo,132-118,-2.00,id1100013273720122,215,"Brooklyn Nets +6,5 (hándicap)"
