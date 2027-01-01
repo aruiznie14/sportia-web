@@ -95,3 +95,10 @@ fecha,hora,competicion,partido,pick,cuota,stake,casa,estado,marcador,unidades,fi
 2026-12-31,00:00,NHL,Utah Mammoth - Colorado Avalanche,Local +1.5,1.40,2,winamax.es,acierto,2-1,0.80,id1500023472910140,253,"Utah Mammoth +1,5 (hándicap)"
 2026-12-31,02:15,NFL,Cincinnati Bengals - Baltimore Ravens,Visitante +11.5,1.80,2,winamax.es,acierto,37-30,1.60,id1400003171516206,254,"Baltimore Ravens +11,5 (hándicap)"
 2026-12-31,03:00,NBA,Phoenix Suns - New York Knicks,Local +2.5,1.86,2,winamax.es,acierto,121-102,1.72,id1100013273720156,255,"Phoenix Suns +2,5 (hándicap)"
+2027-01-01,16:00,League One,Wimbledon - Peterborough United,1ª parte: 12,1.58,3,winamax.es,pendiente,,,id1000002472341550,262,Wimbledon o Peterborough United al descanso
+2027-01-01,16:00,League One,Barnsley - Notts County,X2,1.46,3,winamax.es,pendiente,,,id1000002472341552,263,Notts County o empate
+2027-01-01,16:00,League One,Leyton Orient - Oxford United,1ª parte: 12,1.60,3,winamax.es,pendiente,,,id1000002472341560,264,Leyton Orient o Oxford United al descanso
+2027-01-01,16:00,League One,Wigan Athletic - Bradford City,1ª parte: 12,1.74,2,winamax.es,pendiente,,,id1000002472341570,265,Wigan Athletic o Bradford City al descanso
+2027-01-01,16:00,League One,Wigan Athletic - Bradford City,1ª parte más de 0.5,1.47,3,winamax.es,pendiente,,,id1000002472341570,266,"1ª parte: más de 0,5 goles"
+2027-01-01,20:00,NHL,Nashville Predators - Florida Panthers,Local +1.5,1.40,2,winamax.es,pendiente,,,id1500023472910142,268,"Nashville Predators +1,5 (hándicap)"
+2027-01-01,02:30,NBA,Houston Rockets - Dallas Mavericks,Visitante +14.5,1.84,2,winamax.es,pendiente,,,id1100013273720166,269,"Dallas Mavericks +14,5 (hándicap)"
