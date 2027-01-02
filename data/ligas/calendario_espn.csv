@@ -1,5 +1,4 @@
 Div,Inicio,Local,Visitante
-E0,2027-01-01T20:00Z,Leeds United,Everton
 E0,2027-01-02T12:30Z,Brighton & Hove Albion,Manchester United
 E0,2027-01-02T15:00Z,Arsenal,Ipswich Town
 E0,2027-01-02T15:00Z,Brentford,Crystal Palace
@@ -14,6 +13,10 @@ E0,2027-01-05T19:30Z,Brighton & Hove Albion,AFC Bournemouth
 E0,2027-01-05T19:30Z,Everton,Aston Villa
 E0,2027-01-05T19:30Z,Nottingham Forest,Hull City
 E0,2027-01-05T20:15Z,Sunderland,Liverpool
+E0,2027-01-06T19:30Z,Crystal Palace,Chelsea
+E0,2027-01-06T19:30Z,Fulham,Tottenham Hotspur
+E0,2027-01-06T19:30Z,Ipswich Town,Coventry City
+E0,2027-01-06T20:15Z,Leeds United,Manchester City
 SP1,2027-01-02T13:00Z,Rayo Vallecano,Atlético Madrid
 SP1,2027-01-02T15:15Z,Levante,Valencia
 SP1,2027-01-02T17:30Z,Real Sociedad,Osasuna
